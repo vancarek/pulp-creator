@@ -40,7 +40,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
 
   // 3. Archetype and its core characteristic.
   await page.getByRole("combobox").first().click();
-  await page.getByRole("option", { name: "Twardziel" }).click();
+  await page.getByRole("option", { name: "Bojownik o sprawę" }).click();
   await expect(page.getByText("KON w Pulp (na karcie Zewu: 55)")).toBeVisible();
   await page.getByRole("button", { name: "Dalej" }).click();
 

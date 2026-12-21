@@ -4,7 +4,7 @@
 import type { Page } from "@playwright/test";
 
 export async function goHome(page: Page) {
-  await page.goto("");
+  await page.goto("badacze");
 }
 
 export async function openCharacter(page: Page, slug: string) {

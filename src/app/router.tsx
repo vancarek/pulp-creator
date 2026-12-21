@@ -6,6 +6,11 @@ import { AppShell } from "./app-shell";
 const HomeView = lazy(() =>
   import("../views/home/home-view").then((m) => ({ default: m.HomeView })),
 );
+const ReferenceView = lazy(() =>
+  import("../views/reference/reference-view").then((m) => ({
+    default: m.ReferenceView,
+  })),
+);
 const PortraitView = lazy(() =>
   import("../views/portrait/portrait-view").then((m) => ({
     default: m.PortraitView,
@@ -27,6 +32,15 @@ export function AppRouter() {
         <Route element={<AppShell />}>
           <Route
             path="/"
+            element={
+              <Suspense>
+                <ReferenceView />
+              </Suspense>
+            }
+          />
+          {/* The character list is parked here until the characters come back to the front page. */}
+          <Route
+            path="/badacze"
             element={
               <Suspense>
                 <HomeView />
