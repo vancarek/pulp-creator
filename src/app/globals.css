@@ -7,8 +7,7 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
-  --font-sans:
-    "Source Sans 3 Variable", "Myriad Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display:
     "Barlow Condensed", "Myriad Pro Condensed", ui-sans-serif, sans-serif;
   --font-logo: "Rye", Georgia, serif;
@@ -80,8 +79,8 @@
   --ring: var(--navy);
 
   --rays: #f2d2a6;
-  --heading-fill: var(--pulp-red);
-  --heading-stroke: var(--navy);
+  --heading-fill: var(--navy);
+  --heading-stroke: var(--pulp-red);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -144,7 +143,8 @@
 
 @layer components {
   /* Section titles like "CECHY" / "UMIEJĘTNOŚCI": condensed black italic caps,
-     red with a navy outline and drop. */
+     navy with a red outline and drop in light mode (red with a dark drop in dark
+     mode). */
   .pulp-heading {
     font-family: var(--font-display);
     font-weight: 900;

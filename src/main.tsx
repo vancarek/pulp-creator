@@ -1,4 +1,4 @@
-import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/outfit";
 import "@fontsource/barlow-condensed/latin-700-italic.css";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-900-italic.css";

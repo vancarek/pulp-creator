@@ -8,7 +8,7 @@ test("the front page lists archetypes and talents", async ({ page }) => {
   await expect(page.getByText("Autsajder", { exact: true })).toBeVisible();
 
   // Filtering by core characteristic.
-  await page.getByRole("button", { name: "MOC", exact: true }).click();
+  await page.getByRole("button", { name: "Moc", exact: true }).click();
   await expect(page.getByText("Marzyciel", { exact: true })).toBeVisible();
   await expect(page.getByText("Osiłek", { exact: true })).toHaveCount(0);
 

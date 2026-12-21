@@ -7,9 +7,9 @@ export function AppShell() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:h-20">
           <Link
             to="/"
-            // Same style as the section headings; on the navy bar the outline
-            // and drop go a darker navy so they still read.
-            className="pulp-heading text-4xl leading-none [--heading-stroke:#15163a] sm:text-5xl"
+            // Same style as the section headings; on the navy bar the colours stay
+            // red with a darker navy outline and drop so they still read.
+            className="pulp-heading text-4xl leading-none [--heading-fill:var(--pulp-red)] [--heading-stroke:#15163a] sm:text-5xl"
           >
             Pulp Cthulhu
           </Link>

@@ -48,7 +48,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   components pick them up; don't hardcode colors in components.
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
   for headings/labels (stands in for Verlag Condensed / Myriad Pro Bold
-  Cond), Source Sans 3 for text (Myriad's open sibling), Rye for the logo.
+  Cond), Outfit for text, Rye for the logo.
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
   sheet exactly.
