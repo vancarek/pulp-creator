@@ -1,16 +1,261 @@
-// Pulp Cthulhu talents, to be filled in from the Polish edition. Summaries in
-// our own words: the rulebook's text is Chaosium's copyright and this repo is public.
+// The 40 Pulp talents from the Polish rulebook (chapter 2, tables 3–6). Names
+// as printed; summaries are our own short paraphrases: the rulebook's text is
+// Chaosium's copyright and this repo is public. Full wording: the book.
 
-export type TalentCategory =
-  "fizyczne" | "umysłowe" | "bojowe" | "różne" | "podstępne" | "magiczne";
+export type TalentCategory = "fizyczne" | "umysłowe" | "bojowe" | "użytkowe";
 
 export type TalentDef = {
   id: string;
   name: string;
   category: TalentCategory;
+  /** The 1K10 roll that picks it from its table. */
+  roll: number;
   summary: string;
 };
 
-export const TALENTS: TalentDef[] = [];
+export const TALENT_CATEGORIES: {
+  id: TalentCategory;
+  label: string;
+  table: number;
+}[] = [
+  { id: "fizyczne", label: "Fizyczne", table: 3 },
+  { id: "umysłowe", label: "Umysłowe", table: 4 },
+  { id: "bojowe", label: "Bojowe", table: 5 },
+  { id: "użytkowe", label: "Użytkowe", table: 6 },
+];
+
+const t = (
+  category: TalentCategory,
+  roll: number,
+  name: string,
+  summary: string,
+): TalentDef => ({
+  id: name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/ł/g, "l")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-"),
+  name,
+  category,
+  roll,
+  summary,
+});
+
+export const TALENTS: TalentDef[] = [
+  t("fizyczne", 1, "Bystry Wzrok", "Kostka premiowa do Spostrzegawczości."),
+  t(
+    "fizyczne",
+    2,
+    "Szybka Regeneracja",
+    "Naturalne leczenie daje do +3 PW dziennie.",
+  ),
+  t(
+    "fizyczne",
+    3,
+    "Widzenie w Ciemności",
+    "Mrok mniej utrudnia Spostrzegawczość, a strzelanie po ciemku nie daje kostki karnej.",
+  ),
+  t(
+    "fizyczne",
+    4,
+    "Żelazna Kondycja",
+    "Kostka premiowa do testów KON, także do Ruchu w pościgu.",
+  ),
+  t(
+    "fizyczne",
+    5,
+    "Ciężarowiec",
+    "Kostka premiowa do testów S przy podnoszeniu rzeczy i ludzi.",
+  ),
+  t(
+    "fizyczne",
+    6,
+    "Mocna Głowa",
+    "Za 5 Szczęścia unikasz skutków upicia się w sztok.",
+  ),
+  t(
+    "fizyczne",
+    7,
+    "Zahartowany",
+    "Za 10 Szczęścia zmniejszasz o połowę obrażenia i efekty trucizny lub choroby.",
+  ),
+  t(
+    "fizyczne",
+    8,
+    "Twardziel",
+    "Za 5 Szczęścia ignorujesz do 5 punktów obrażeń z jednej rundy walki.",
+  ),
+  t("fizyczne", 9, "Czuły Słuch", "Kostka premiowa do Nasłuchiwania."),
+  t("fizyczne", 10, "Bajerant", "Kostka premiowa do Uroku Osobistego."),
+
+  t(
+    "umysłowe",
+    1,
+    "Hart Ducha",
+    "Nie tracisz PP za atakowanie ludzi, widok ran ani trupa.",
+  ),
+  t(
+    "umysłowe",
+    2,
+    "Nerwy ze Stali",
+    "Szczęście zastępuje utratę PP: jeden punkt Szczęścia za jeden PP.",
+  ),
+  t("umysłowe", 3, "Silna Wola", "Kostka premiowa do testów MOC."),
+  t(
+    "umysłowe",
+    4,
+    "Pojętny Uczeń",
+    "Czytanie ksiąg mitów i innych zajmuje połowę czasu.",
+  ),
+  t(
+    "umysłowe",
+    5,
+    "Lingwista",
+    "Rozpoznajesz język mowy i pisma; kostka premiowa do Języka.",
+  ),
+  t(
+    "umysłowe",
+    6,
+    "Magiczna Intuicja",
+    "Nauka czarów trwa o połowę krócej; kostka premiowa do czarowania.",
+  ),
+  t(
+    "umysłowe",
+    7,
+    "Fotograficzna Pamięć",
+    "Zapamiętujesz mnóstwo szczegółów; kostka premiowa do Wiedzy.",
+  ),
+  t(
+    "umysłowe",
+    8,
+    "Wiedza Tajemna",
+    "Jedna specjalizacja Wiedzy Tajemnej (np. o Snach, Wampirach); wymaga punktów umiejętności.",
+  ),
+  t(
+    "umysłowe",
+    9,
+    "Moc Parapsychiczna",
+    "Jedna moc parapsychiczna: wróżbiarstwo, medium, czytanie aury, jasnowidzenie lub telekineza.",
+  ),
+  t(
+    "umysłowe",
+    10,
+    "Bystry Umysł",
+    "Szybko kojarzysz fakty; kostka premiowa do Inteligencji (nie Pomysłowości).",
+  ),
+
+  t("bojowe", 1, "Czujność", "Nie da się cię zaskoczyć w walce."),
+  t(
+    "bojowe",
+    2,
+    "Ciężka Ręka",
+    "Za 10 Szczęścia dodatkowa kostka obrażeń w walce wręcz.",
+  ),
+  t(
+    "bojowe",
+    3,
+    "Szybkie Przeładowanie",
+    "Dla wybranej Broni Palnej: bez kostki karnej za przeładowanie i strzał w jednej rundzie.",
+  ),
+  t(
+    "bojowe",
+    4,
+    "Niezwykła Zwinność",
+    "Szukanie osłony pod ostrzałem nie kosztuje akcji.",
+  ),
+  t(
+    "bojowe",
+    5,
+    "Celne Oko",
+    "Bez kostki karnej za mały cel ani za strzał do kogoś walczącego w zwarciu.",
+  ),
+  t(
+    "bojowe",
+    6,
+    "Pewna Postawa",
+    "W walce twoja Krzepa liczy się o 1 wyżej przy porównaniu z przeciwnikiem.",
+  ),
+  t(
+    "bojowe",
+    7,
+    "Szybki Atak",
+    "Za 10 Szczęścia dodatkowy atak w zwarciu w tej samej rundzie.",
+  ),
+  t(
+    "bojowe",
+    8,
+    "Szybkonogi",
+    "Za 10 Szczęścia na jedno starcie znosisz przewagę liczebną wroga.",
+  ),
+  t(
+    "bojowe",
+    9,
+    "Szybkie Dobywanie",
+    "Do kolejności działania liczysz +50 ZR, nawet gdy broń nie jest gotowa.",
+  ),
+  t(
+    "bojowe",
+    10,
+    "Rewolwerowiec",
+    "Bez kostki karnej za kolejne strzały z broni krótkiej.",
+  ),
+
+  t(
+    "użytkowe",
+    1,
+    "Zakapior",
+    "Łatwiejsze albo premiowane testy Zastraszania (decyduje Strażnik).",
+  ),
+  t(
+    "użytkowe",
+    2,
+    "Gadżet",
+    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91).",
+  ),
+  t(
+    "użytkowe",
+    3,
+    "Szczęściarz",
+    "Po odzyskaniu Szczęścia dostajesz dodatkowe +1K10.",
+  ),
+  t("użytkowe", 4, "Znajomość Mitów", "Zaczynasz z 10 punktami Mitów Cthulhu."),
+  t(
+    "użytkowe",
+    5,
+    "Szalona Nauka",
+    "Potrafisz budować i naprawiać urządzenia szalonej nauki (str. 91).",
+  ),
+  t(
+    "użytkowe",
+    6,
+    "Cień",
+    "Łatwiejsze albo premiowane Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+  ),
+  t(
+    "użytkowe",
+    7,
+    "Majsterkowicz",
+    "Łatwiejsze albo premiowane testy Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
+  ),
+  t(
+    "użytkowe",
+    8,
+    "Zwierzęcy Towarzysz",
+    "Zaczynasz z wiernym zwierzakiem; kostka premiowa do Tresury Zwierząt.",
+  ),
+  t(
+    "użytkowe",
+    9,
+    "Mistrz Kamuflażu",
+    "Za 10 Szczęścia kostka premiowa do Charakteryzacji i Aktorstwa (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+  ),
+  t(
+    "użytkowe",
+    10,
+    "Zaradność",
+    "Za 10 Szczęścia znajdujesz pod ręką coś przydatnego (latarkę, linę, broń).",
+  ),
+];
 
 export const findTalent = (id: string) => TALENTS.find((t) => t.id === id);

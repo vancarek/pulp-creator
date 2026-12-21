@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
-import { SKILLS } from "@/lib/rules/skills";
+import { findSkill, SKILLS } from "@/lib/rules/skills";
 import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
@@ -15,19 +15,18 @@ const STEP = 5;
 export function StepBonus({ state, dispatch }: StepProps) {
   const archetype = findArchetype(state.character.archetypeId);
   const left = pointsLeft(state);
-  // The archetype's own skills once they're filled in; every skill until then.
+  // The archetype's own skills; a specialization counts as its base skill.
   const allowed = archetype?.skills.length ? new Set(archetype.skills) : null;
   const skills = [
     ...SKILLS.map((s) => ({ id: s.id, name: s.name })),
     ...state.extra.map((s) => ({ id: s.id, name: s.label ?? s.id })),
-  ].filter((s) => !allowed || allowed.has(s.id));
+  ].filter((s) => !allowed || allowed.has(findSkill(s.id)?.id ?? s.id));
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground">
         Archetyp daje {ARCHETYPE_POINTS} punktów na swoje umiejętności.
-        {!allowed &&
-          " Lista umiejętności archetypów nie jest jeszcze uzupełniona, więc na razie wybór jest dowolny."}
+        {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </p>
       <div
         className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-lg border-2 border-navy bg-card px-4 py-2 shadow-[3px_3px_0_var(--navy)] sm:top-[calc(5rem+env(safe-area-inset-top))]"
