@@ -12,7 +12,10 @@ import {
 } from "@/components/ui/tabs";
 import type { CharacteristicKey } from "@/lib/character";
 import { ARCHETYPES, type ArchetypeDef } from "@/lib/rules/archetypes";
-import { CHARACTERISTICS } from "@/lib/rules/characteristics";
+import {
+  characteristicName,
+  CHARACTERISTICS,
+} from "@/lib/rules/characteristics";
 import { TALENT_CATEGORIES, TALENTS } from "@/lib/rules/talents";
 
 function Facts({ label, children }: { label: string; children: string }) {
@@ -25,12 +28,12 @@ function Facts({ label, children }: { label: string; children: string }) {
 }
 
 function ArchetypeCard({ archetype }: { archetype: ArchetypeDef }) {
-  const core = archetype.coreOptions.join(" lub ");
+  const core = archetype.coreOptions.map(characteristicName).join(" lub ");
   return (
     <Card className="border-l-8 border-l-pulp-red">
       <CardContent>
         <details className="group">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <summary className="flex cursor-pointer list-none flex-col items-start gap-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex-row sm:justify-between sm:gap-3">
             <span>
               <span className="pulp-heading block text-2xl">
                 {archetype.name}
@@ -92,10 +95,9 @@ function Archetypes() {
             size="sm"
             variant={core === c.key ? "default" : "outline"}
             aria-pressed={core === c.key}
-            title={c.name}
             onClick={() => setCore(core === c.key ? null : c.key)}
           >
-            {c.key}
+            {c.name}
           </Button>
         ))}
       </div>

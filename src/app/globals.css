@@ -7,8 +7,7 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
-  --font-sans:
-    "Source Sans 3 Variable", "Myriad Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display:
     "Barlow Condensed", "Myriad Pro Condensed", ui-sans-serif, sans-serif;
   --font-logo: "Rye", Georgia, serif;
