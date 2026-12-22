@@ -31,7 +31,7 @@
     { "id": "czytanie-z-ruchu-warg", "value": 1, "ticked": false },
     { "id": "elektryka", "value": 10, "ticked": false },
     { "id": "gadanina", "value": 5, "ticked": false },
-    { "id": "historia", "value": 65, "ticked": false },
+    { "id": "historia", "value": 5, "ticked": false },
     { "id": "jezdziectwo", "value": 5, "ticked": false },
     { "id": "korzystanie-z-bibliotek", "value": 85, "ticked": false },
     { "id": "korzystanie-z-komputerow", "value": 0, "ticked": false },
