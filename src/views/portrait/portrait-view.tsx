@@ -2,6 +2,7 @@ import { CheckCircleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 
+import { routes } from "@/app/routes";
 import { PortraitArt } from "@/components/portrait";
 import { Button } from "@/components/ui/button";
 import { ViewHeader } from "@/components/view-header";
@@ -24,7 +25,7 @@ export function PortraitView() {
   const character = characters.data.find((c) => c.slug === slug);
   if (!character) return <p>Nie ma postaci „{slug}”.</p>;
 
-  const sheet = `/p/${slug}`;
+  const sheet = routes.character(slug);
   const selected = picked === undefined ? character.portrait : picked;
   const taken = takenPortraits(characters.data, slug);
 
