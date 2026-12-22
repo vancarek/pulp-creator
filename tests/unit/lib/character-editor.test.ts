@@ -146,3 +146,91 @@ describe("finishEditing", () => {
     expect(done.weapons).toEqual([]);
   });
 });
+
+describe("editing again", () => {
+  const reopen = (...actions: EditorAction[]) =>
+    startEditing(finishEditing(edit(...actions)));
+
+  it("doesn't grant the archetype points twice", () => {
+    const state = reopen(
+      { type: "bonus", id: "unik", points: 10 },
+      { type: "bonus", id: "nauka-chemia", points: 20 },
+      { type: "bonus", id: "historia", points: 5 },
+    );
+    expect(pointsLeft(state)).toBe(65);
+    expect(sheetValue(state, "unik")).toBe(40);
+    expect(sheetValue(state, "nauka-chemia")).toBe(30);
+    expect(sheetValue(state, "historia")).toBe(5);
+    expect(finishEditing(state).skills).toEqual(
+      finishEditing(
+        edit(
+          { type: "bonus", id: "unik", points: 10 },
+          { type: "bonus", id: "nauka-chemia", points: 20 },
+          { type: "bonus", id: "historia", points: 5 },
+        ),
+      ).skills,
+    );
+  });
+
+  it("keeps a value below the base that the bonus lifts to it", () => {
+    const state = reopen(
+      { type: "skill", id: "historia", value: 0 },
+      { type: "bonus", id: "historia", points: 5 },
+    );
+    expect(sheetValue(state, "historia")).toBe(0);
+  });
+
+  it("returns the points when the archetype changes", () => {
+    const first: EditorAction = {
+      type: "field",
+      patch: { archetypeId: "pierwszy" },
+    };
+    const spent: EditorAction = { type: "bonus", id: "unik", points: 10 };
+    expect(pointsLeft(reopen(first, spent))).toBe(90);
+    const changed = editorReducer(reopen(first, spent), {
+      type: "field",
+      patch: { archetypeId: "drugi" },
+    });
+    expect(pointsLeft(changed)).toBe(100);
+    expect(sheetValue(changed, "unik")).toBe(40);
+  });
+});
+
+describe("core characteristic", () => {
+  const core = (key: "ZR" | "KON"): EditorAction => ({
+    type: "field",
+    patch: { coreCharacteristic: key },
+  });
+  const roll: EditorAction = { type: "characteristic", key: "ZR", value: 90 };
+  const sheet = edit().original;
+
+  it("restores the sheet's value when another one is chosen", () => {
+    const state = edit(core("ZR"), roll, core("KON"));
+    expect(state.character.characteristics).toEqual(sheet);
+  });
+
+  it("restores it after saving and editing again", () => {
+    const saved = finishEditing(
+      edit(core("ZR"), roll, { type: "bonus", id: "majetnosc", points: 5 }),
+    );
+    const state = startEditing(saved);
+    expect(state.original.ZR).toBe(sheet.ZR);
+    expect(state.character.characteristics.ZR).toBe(90);
+    expect(editorReducer(state, core("KON")).character.characteristics).toEqual(
+      sheet,
+    );
+  });
+
+  it("lets a skill at its base follow the characteristic back", () => {
+    const start = character({ skills: [] });
+    const saved = finishEditing(
+      [
+        core("ZR"),
+        roll,
+        { type: "bonus", id: "unik", points: 10 } as const,
+      ].reduce(editorReducer, startEditing(start)),
+    );
+    const state = editorReducer(startEditing(saved), core("KON"));
+    expect(sheetValue(state, "unik")).toBe(Math.floor(sheet.ZR / 2));
+  });
+});
