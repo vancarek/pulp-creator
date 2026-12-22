@@ -22,7 +22,7 @@ porównany z tym, co już działa.
 | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Archetypy (22) i talenty (40) z filtrem                        | ✅ na stronie głównej                                                    |
 | Edytor „Z Zewu do Pulp” (6 kroków), karta, druk, portrety, PWA | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
-| Przewodnik, przeskok lat, kreator nowej postaci, ściągawka     | ❌                                                                       |
+| Przewodnik, kreator nowej postaci, ściągawka, hasła i linki    | ❌                                                                       |
 
 ## Moduły
 
