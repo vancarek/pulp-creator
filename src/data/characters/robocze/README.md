@@ -1,9 +1,8 @@
-# Karty do uzupełnienia (konwersja z 1920 r.)
+# Przepisywanie kart (konwersja z 1920 r.)
 
-Cztery pliki robocze, po jednym na Badacza z karty „Zew Cthulhu 7. ed., 1920”:
-`harvey-smith`, `lawrence-oneal`, `dave-fitch`, `allan-cooper`. Pola idą w kolejności jak na
-papierowej karcie. Ten katalog **nie jest wczytywany przez aplikację**: postać pojawi się na
-`/app` dopiero, gdy przeniesiesz jej plik o jeden katalog wyżej (do `src/data/characters/`).
+Instrukcja dla kart „Zew Cthulhu 7. ed., 1920”. Pola idą w kolejności jak na papierowej karcie.
+Ten katalog **nie jest wczytywany przez aplikację**: postać pojawi się na `/app` dopiero, gdy
+jej plik trafi o jeden katalog wyżej (do `src/data/characters/`).
 
 Gdy plik jest gotowy: przenieś go, zrób PR i poczekaj na zielone CI. Test sprawdza, czy plik
 się wczytuje, a każda umiejętność ma znaną nazwę.

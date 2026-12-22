@@ -14,7 +14,11 @@ import { cn } from "@/lib/utils";
 export function PortraitView() {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
-  const characters = useAsync(() => characterStore.list(), [slug]);
+  // `get` also finds the unlisted sample; the list says which portraits are taken.
+  const characters = useAsync(
+    () => Promise.all([characterStore.list(), characterStore.get(slug)]),
+    [slug],
+  );
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
@@ -22,12 +26,12 @@ export function PortraitView() {
   if (characters.status === "error") {
     return <p className="text-destructive">{characters.error}</p>;
   }
-  const character = characters.data.find((c) => c.slug === slug);
+  const [all, character] = characters.data;
   if (!character) return <p>Nie ma postaci „{slug}”.</p>;
 
   const sheet = routes.character(slug);
   const selected = picked === undefined ? character.portrait : picked;
-  const taken = takenPortraits(characters.data, slug);
+  const taken = takenPortraits(all, slug);
 
   async function save() {
     if (!character) return;
