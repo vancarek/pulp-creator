@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 
+import { routes } from "@/app/routes";
 import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
@@ -18,7 +19,7 @@ export function EditView() {
 
   return (
     <section className="flex flex-col gap-4">
-      <ViewHeader backTo={`/p/${slug}`} backLabel="Wróć do karty">
+      <ViewHeader backTo={routes.character(slug)} backLabel="Wróć do karty">
         Z Zewu do Pulp
       </ViewHeader>
       <CharacterEditor key={slug} character={character.data} />

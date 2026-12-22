@@ -6,6 +6,7 @@ import {
 import { useReducer, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { routes } from "@/app/routes";
 import { Button } from "@/components/ui/button";
 import type { Character } from "@/lib/character";
 import {
@@ -48,7 +49,7 @@ export function CharacterEditor({ character }: { character: Character }) {
   async function save() {
     setSaving(true);
     await characterStore.save(finishEditing(state));
-    navigate(`/p/${character.slug}`);
+    navigate(routes.character(character.slug));
   }
 
   return (

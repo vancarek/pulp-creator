@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { routes } from "@/app/routes";
 import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/section-heading";
 import { Card } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export function HomeView() {
           {characters.data.map((character) => (
             <li key={character.slug}>
               <Link
-                to={`/p/${character.slug}`}
+                to={routes.character(character.slug)}
                 className="block rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <Card className="flex-row items-center gap-4 border-l-8 border-l-pulp-red px-4 transition-transform hover:-translate-y-0.5">
