@@ -11,14 +11,14 @@
   "residence": "",
   "birthplace": "",
   "characteristics": {
-    "S": 0,
-    "KON": 0,
-    "BC": 0,
-    "ZR": 0,
-    "WYG": 0,
-    "INT": 0,
-    "MOC": 0,
-    "WYK": 0
+    "S": 50,
+    "KON": 60,
+    "BC": 50,
+    "ZR": 80,
+    "WYG": 60,
+    "INT": 70,
+    "MOC": 35,
+    "WYK": 50
   },
   "luck": 0,
   "skills": [
