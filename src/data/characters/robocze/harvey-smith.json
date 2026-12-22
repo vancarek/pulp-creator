@@ -33,6 +33,24 @@
     { "id": "gadanina", "value": 5, "ticked": false },
     { "id": "historia", "value": 5, "ticked": false },
     { "id": "jezdziectwo", "value": 5, "ticked": false },
+    {
+      "id": "jezyk-obcy-francuski",
+      "label": "Język Obcy (francuski)",
+      "value": 41,
+      "ticked": false
+    },
+    {
+      "id": "jezyk-obcy-lacina",
+      "label": "Język Obcy (łacina)",
+      "value": 7,
+      "ticked": false
+    },
+    {
+      "id": "jezyk-ojczysty",
+      "label": "Język Ojczysty (angielski)",
+      "value": 80,
+      "ticked": false
+    },
     { "id": "korzystanie-z-bibliotek", "value": 85, "ticked": false },
     { "id": "korzystanie-z-komputerow", "value": 0, "ticked": false },
     { "id": "ksiegowosc", "value": 5, "ticked": false },
@@ -56,13 +74,31 @@
     { "id": "rzucanie", "value": 20, "ticked": false },
     { "id": "skakanie", "value": 20, "ticked": false },
     { "id": "spostrzegawczosc", "value": 78, "ticked": false },
+    {
+      "id": "sztuka-rzemioslo-pisarstwo",
+      "label": "Sztuka/Rzemiosło (pisarstwo)",
+      "value": 52,
+      "ticked": false
+    },
     { "id": "slusarstwo", "value": 1, "ticked": false },
     { "id": "tropienie", "value": 10, "ticked": false },
     { "id": "ukrywanie", "value": 20, "ticked": false },
     { "id": "unik", "value": 55, "ticked": false },
     { "id": "urok-osobisty", "value": 95, "ticked": false },
     { "id": "walka-wrecz", "value": 45, "ticked": false },
+    {
+      "id": "walka-wrecz-miecze",
+      "label": "Walka Wręcz (Miecze)",
+      "value": 80,
+      "ticked": false
+    },
     { "id": "wiedza-o-naturze", "value": 10, "ticked": false },
+    {
+      "id": "wiedza-boston",
+      "label": "Wiedza - Boston",
+      "value": 20,
+      "ticked": false
+    },
     { "id": "wspinaczka", "value": 20, "ticked": false },
     { "id": "wycena", "value": 5, "ticked": false },
     { "id": "zastraszanie", "value": 15, "ticked": false },
