@@ -6,3 +6,6 @@ z `src/lib/character.ts` (`slug` = nazwa pliku, `origin: "conversion"`). Gracz w
 zmienia. Pliki są publiczne razem z repo.
 
 Test `tests/unit/lib/bundled-characters.test.ts` pilnuje, że każdy plik się wczytuje.
+
+Karty do uzupełnienia (Harvey Smith, Lawrence O'Neal, Dave Fitch, Allan Cooper) są w
+`robocze/` razem z instrukcją. Aplikacja ich nie wczytuje, dopóki nie przeniesiesz pliku tutaj.

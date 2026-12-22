@@ -17,6 +17,7 @@ export type SkillDef = {
 };
 
 export const SKILLS: SkillDef[] = [
+  { id: "antropologia", name: "Antropologia", base: 1 },
   { id: "archeologia", name: "Archeologia", base: 1 },
   { id: "bron-dluga", name: "Broń Palna (Karabin/Strzelba)", base: 25 },
   { id: "bron-krotka", name: "Broń Palna (Krótka)", base: 20 },
