@@ -68,8 +68,8 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
 
 1. **Przeskok 1921 → 1937:** nic nie liczymy. Karta konwertowanej postaci zostaje taka, jak
    w Zewie, plus warstwa Pulp (archetyp, talenty, PW, Szczęście).
-2. **Poziom pulpy:** ustala MG, bazowy, **dwa talenty** dla każdego Bohatera. Aplikacja nie
-   oferuje wyboru poziomu.
+2. **Poziom pulpy:** ustala MG, bazowy, **dwa talenty** dla każdego Bohatera. Poziom nie
+   blokuje żadnego talentu, także Gadżetu i Szalonej Nauki. Aplikacja nie oferuje wyboru poziomu.
 3. **Linki i hasła: tak.** Każda postać ma stały link i hasło ustawione przez MG, żeby gracze
    nie edytowali cudzych kart. To etap 2 z `PLAN.md` (repo `pulp-data`, zaszyfrowane tokeny,
    odblokowanie hasłem, zapis przez API GitHuba). Kompromisy opisane tam (miękka izolacja,
@@ -92,5 +92,3 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
 ## Nadal otwarte
 
 - Źródła do modułów 1, 3 i 6 (patrz wyżej).
-- Czy „bazowy poziom pulpy” oznacza też brak szalonej nauki (talent Gadżet, Szalona Nauka)? Do
-  potwierdzenia, gdy dostaniemy rozdział o szalonej nauce.
