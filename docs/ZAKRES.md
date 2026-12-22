@@ -1,0 +1,94 @@
+# Zakres prac: docelowa aplikacja
+
+Uzupełnia [`PLAN.md`](./PLAN.md) (architektura, model danych, wygląd). Tu: **co ma robić
+gotowa aplikacja** i w jakiej kolejności to dowozimy. Wyszedł z notatnika NotebookLM; poniżej
+porównany z tym, co już działa.
+
+## Założenia
+
+- **Bez spoilerów.** Nic o fabule sesji: ani w aplikacji, ani w kodzie, danych, opisach
+  commitów i PR-ów (repo jest publiczne). Aplikacja służy tylko do przygotowania postaci
+  i obsługi zasad przy stole.
+- **Polski interfejs**, klimat lat 30., wygodny na komputerze (tworzenie postaci)
+  i na telefonie (ściągawka na sesji).
+- **Własne słowa.** Treść podręcznika jest chroniona prawami Chaosium, a repo jest publiczne.
+  Nazwy i liczby (listy umiejętności, talentów, limity) są w porządku; opisy i reguły
+  streszczamy swoimi słowami. Dłuższe fragmenty ewentualnie w prywatnym `pulp-data`.
+- Zasady z podręczników: tylko to, co dostarczy MG. Aplikacja niczego nie dopowiada od siebie.
+
+## Stan dzisiaj
+
+| Element                                                        | Stan                                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Archetypy (22) i talenty (40) z filtrem                        | ✅ na stronie głównej                                                    |
+| Edytor „Z Zewu do Pulp” (6 kroków), karta, druk, portrety, PWA | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
+| Przewodnik, kreator nowej postaci, ściągawka, hasła i linki    | ❌                                                                       |
+
+## Moduły
+
+### 1. Przewodnik: co się zmienia w Pulp Cthulhu
+
+Krótkie, własnymi słowami: archetypy, talenty, wytrzymałość i Szczęście, różnice względem
+zwykłego Zewu. Czytany przed kreatorem, dostępny też z menu.
+**Potrzebne:** rozdziały o systemie (Szczęście, PW, rozwój Bohatera) w formie, którą możemy
+streścić. Obecny PDF to tylko rozdział 2 do talentów.
+
+### 2. Kreator: ścieżka A, konwersja postaci z 1921 r.
+
+Podstawa już jest (edytor „Z Zewu do Pulp”). Dochodzi:
+
+- **bez przeskoku lat w liczbach:** nic nie przeliczamy (bez modyfikatorów wieku i punktów rozwoju), czas 1921 → 1937 jest tylko opisem w kroku fabularnym,
+- wspólny krok fabularny (niżej),
+- eksport (niżej) i włączenie kreatora z powrotem do nawigacji.
+
+### 3. Kreator: ścieżka B, nowa postać z 1937 r.
+
+Kroki z rozdziału 2: archetyp → cechy (rzut w aplikacji albo wpisanie) → talenty → zawód →
+umiejętności z licznikiem punktów → historia → ostatnie szlify, plus ekwipunek z epoki.
+Archetypy, talenty, cechy i PW są gotowe; **brakuje danych zawodów** (punkty zawodowe,
+umiejętności zawodowe) i listy ekwipunku.
+
+### 4. Wspólny krok fabularny
+
+Pole na 2–3 zdania: „Co Twoja postać robiła w latach 1921–1937?”. Trafia do karty
+i do eksportu, żeby MG miał materiał na wstęp.
+
+### 5. Eksport
+
+Widok do druku i „Zapisz jako PDF” (jest), plus **kopiuj jako tekst** do wysłania MG.
+Pobieranie PDF przez pdf-lib tylko jeśli druk z przeglądarki nie wystarczy.
+
+### 6. Ściągawka na sesję
+
+Jeden ekran, także do wydruku: wydawanie Szczęścia, poziomy sukcesu i testy forsowane, skrót
+walki i leczenia, testy Poczytalności. **Największe ryzyko prawne** (streszczenie reguł),
+więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te rozdziały podręcznika.
+
+## Decyzje MG
+
+1. **Przeskok 1921 → 1937:** nic nie liczymy. Karta konwertowanej postaci zostaje taka, jak
+   w Zewie, plus warstwa Pulp (archetyp, talenty, PW, Szczęście).
+2. **Poziom pulpy:** ustala MG, bazowy, **dwa talenty** dla każdego Bohatera. Poziom nie
+   blokuje żadnego talentu, także Gadżetu i Szalonej Nauki. Aplikacja nie oferuje wyboru poziomu.
+3. **Linki i hasła: tak.** Każda postać ma stały link i hasło ustawione przez MG, żeby gracze
+   nie edytowali cudzych kart. To etap 2 z `PLAN.md` (repo `pulp-data`, zaszyfrowane tokeny,
+   odblokowanie hasłem, zapis przez API GitHuba). Kompromisy opisane tam (miękka izolacja,
+   hasła do odgadnięcia offline) zostają w mocy.
+4. **Źródła podręcznika** (system gry, zawody, Poczytalność, ekwipunek) poda MG później.
+   Do tego czasu moduły 1, 3 i 6 są zablokowane.
+5. **Portrety zostają.** Na razie placeholdery; obrazy AI trafią do `pulp-data/portraits/`.
+
+## Proponowana kolejność
+
+1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, ze
+   wspólnym krokiem fabularnym i kopiowaniem tekstu. Na razie zapis lokalny.
+2. **Dane i hasła** (etap 2): `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem,
+   link do karty, portrety z repo. Bez tego karty żyją tylko w przeglądarce autora.
+3. **Ściągawka** (po dostarczeniu źródeł).
+4. **Przewodnik.**
+5. **Kreator ścieżki B** (po dostarczeniu danych zawodów i ekwipunku).
+6. Dopracowanie: wygląd, offline, ewentualnie PDF.
+
+## Nadal otwarte
+
+- Źródła do modułów 1, 3 i 6 (patrz wyżej).
