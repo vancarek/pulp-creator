@@ -3,12 +3,12 @@
   "origin": "conversion",
   "name": "Dave Fitch",
   "player": "",
-  "occupation": "",
+  "occupation": "Muzyk",
   "archetypeId": null,
   "coreCharacteristic": null,
   "age": 0,
-  "sex": "",
-  "residence": "",
+  "sex": "M",
+  "residence": "Boston",
   "birthplace": "",
   "characteristics": {
     "S": 50,
@@ -33,6 +33,12 @@
     { "id": "gadanina", "value": 55, "ticked": false },
     { "id": "historia", "value": 5, "ticked": false },
     { "id": "jezdziectwo", "value": 5, "ticked": false },
+    {
+      "id": "jezyk-ojczysty",
+      "label": "Język Ojczysty (angielski)",
+      "value": 50,
+      "ticked": false
+    },
     { "id": "korzystanie-z-bibliotek", "value": 20, "ticked": false },
     { "id": "korzystanie-z-komputerow", "value": 0, "ticked": false },
     { "id": "ksiegowosc", "value": 5, "ticked": false },
@@ -56,6 +62,13 @@
     { "id": "rzucanie", "value": 20, "ticked": false },
     { "id": "skakanie", "value": 20, "ticked": false },
     { "id": "spostrzegawczosc", "value": 57, "ticked": false },
+    {
+      "id": "sztuka-rzemioslo-trabka",
+      "label": "Sztuka/Rzemiosło (trąbka)",
+      "value": 96,
+      "ticked": false
+    },
+    { "id": "sztuka-przetrwania", "value": 30, "ticked": false },
     { "id": "slusarstwo", "value": 1, "ticked": false },
     { "id": "tropienie", "value": 10, "ticked": false },
     { "id": "ukrywanie", "value": 71, "ticked": false },
