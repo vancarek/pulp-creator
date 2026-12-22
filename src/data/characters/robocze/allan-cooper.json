@@ -3,13 +3,13 @@
   "origin": "conversion",
   "name": "Allan Cooper",
   "player": "",
-  "occupation": "",
+  "occupation": "Odkrywca",
   "archetypeId": null,
   "coreCharacteristic": null,
-  "age": 0,
-  "sex": "",
-  "residence": "",
-  "birthplace": "",
+  "age": 48,
+  "sex": "M",
+  "residence": "Boston",
+  "birthplace": "Salem",
   "characteristics": {
     "S": 80,
     "KON": 70,
@@ -33,6 +33,18 @@
     { "id": "gadanina", "value": 5, "ticked": false },
     { "id": "historia", "value": 65, "ticked": false },
     { "id": "jezdziectwo", "value": 5, "ticked": false },
+    {
+      "id": "jezyk-obcy-lacina",
+      "label": "Język Obcy (łacina)",
+      "value": 71,
+      "ticked": false
+    },
+    {
+      "id": "jezyk-ojczysty",
+      "label": "Język Ojczysty (angielski)",
+      "value": 52,
+      "ticked": false
+    },
     { "id": "korzystanie-z-bibliotek", "value": 30, "ticked": false },
     { "id": "korzystanie-z-komputerow", "value": 0, "ticked": false },
     { "id": "ksiegowosc", "value": 5, "ticked": false },
@@ -56,12 +68,25 @@
     { "id": "rzucanie", "value": 20, "ticked": false },
     { "id": "skakanie", "value": 60, "ticked": false },
     { "id": "spostrzegawczosc", "value": 52, "ticked": false },
+    { "id": "sztuka-przetrwania", "value": 60, "ticked": false },
     { "id": "slusarstwo", "value": 1, "ticked": false },
     { "id": "tropienie", "value": 50, "ticked": false },
     { "id": "ukrywanie", "value": 20, "ticked": false },
     { "id": "urok-osobisty", "value": 15, "ticked": false },
     { "id": "walka-wrecz", "value": 39, "ticked": false },
+    {
+      "id": "walka-wrecz-boks",
+      "label": "Walka Wręcz (Boks)",
+      "value": 6,
+      "ticked": false
+    },
     { "id": "wiedza-o-naturze", "value": 74, "ticked": false },
+    {
+      "id": "wiedza-boston",
+      "label": "Wiedza - Boston",
+      "value": 20,
+      "ticked": false
+    },
     { "id": "wspinaczka", "value": 20, "ticked": false },
     { "id": "wycena", "value": 5, "ticked": false },
     { "id": "zastraszanie", "value": 15, "ticked": false },
