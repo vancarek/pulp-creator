@@ -5,10 +5,10 @@ import { goHome, openCharacter } from "./utils";
 test("home lists the characters and opens one", async ({ page }) => {
   await goHome(page);
   await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
-  await page.getByRole("link", { name: /Eleanor Whitmore/ }).click();
-  await expect(page).toHaveURL(/\/p\/przyklad$/);
+  await page.getByRole("link", { name: /Harvey Smith/ }).click();
+  await expect(page).toHaveURL(/\/p\/harvey-smith$/);
   await expect(
-    page.getByRole("heading", { name: "Eleanor Whitmore" }),
+    page.getByRole("heading", { name: "Harvey Smith" }),
   ).toBeVisible();
 });
 
