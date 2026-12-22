@@ -37,7 +37,7 @@ streścić. Obecny PDF to tylko rozdział 2 do talentów.
 
 Podstawa już jest (edytor „Z Zewu do Pulp”). Dochodzi:
 
-- krok **przeskoku 1921 → 1937** według wytycznych MG,
+- **bez przeskoku lat w liczbach:** nic nie przeliczamy (bez modyfikatorów wieku i punktów rozwoju), czas 1921 → 1937 jest tylko opisem w kroku fabularnym,
 - wspólny krok fabularny (niżej),
 - eksport (niżej) i włączenie kreatora z powrotem do nawigacji.
 
@@ -64,24 +64,33 @@ Jeden ekran, także do wydruku: wydawanie Szczęścia, poziomy sukcesu i testy f
 walki i leczenia, testy Poczytalności. **Największe ryzyko prawne** (streszczenie reguł),
 więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te rozdziały podręcznika.
 
+## Decyzje MG
+
+1. **Przeskok 1921 → 1937:** nic nie liczymy. Karta konwertowanej postaci zostaje taka, jak
+   w Zewie, plus warstwa Pulp (archetyp, talenty, PW, Szczęście).
+2. **Poziom pulpy:** ustala MG, bazowy, **dwa talenty** dla każdego Bohatera. Aplikacja nie
+   oferuje wyboru poziomu.
+3. **Linki i hasła: tak.** Każda postać ma stały link i hasło ustawione przez MG, żeby gracze
+   nie edytowali cudzych kart. To etap 2 z `PLAN.md` (repo `pulp-data`, zaszyfrowane tokeny,
+   odblokowanie hasłem, zapis przez API GitHuba). Kompromisy opisane tam (miękka izolacja,
+   hasła do odgadnięcia offline) zostają w mocy.
+4. **Źródła podręcznika** (system gry, zawody, Poczytalność, ekwipunek) poda MG później.
+   Do tego czasu moduły 1, 3 i 6 są zablokowane.
+5. **Portrety zostają.** Na razie placeholdery; obrazy AI trafią do `pulp-data/portraits/`.
+
 ## Proponowana kolejność
 
-1. **Kreator ścieżki A z powrotem w nawigacji** + krok przeskoku lat + krok fabularny + kopiowanie tekstu
-   (najwięcej gotowego kodu; największa korzyść dla graczy z postaciami do konwersji).
-2. **Ściągawka** (mały moduł, niezależny od reszty; potrzebuje tylko źródeł).
-3. **Przewodnik.**
-4. **Kreator ścieżki B** (najwięcej brakujących danych, jeden gracz).
-5. Dopracowanie: wygląd, offline, ewentualnie PDF.
+1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, ze
+   wspólnym krokiem fabularnym i kopiowaniem tekstu. Na razie zapis lokalny.
+2. **Dane i hasła** (etap 2): `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem,
+   link do karty, portrety z repo. Bez tego karty żyją tylko w przeglądarce autora.
+3. **Ściągawka** (po dostarczeniu źródeł).
+4. **Przewodnik.**
+5. **Kreator ścieżki B** (po dostarczeniu danych zawodów i ekwipunku).
+6. Dopracowanie: wygląd, offline, ewentualnie PDF.
 
-## Do rozstrzygnięcia przez MG
+## Nadal otwarte
 
-1. **Przeskok 1921 → 1937:** czy stosujecie modyfikatory wieku, ile punktów rozwoju za 16 lat,
-   co z cechami i Poczytalnością?
-2. **Poziom pulpy:** jeden dla całej drużyny czy wybierany? Zmienia liczbę talentów i dostęp
-   do szalonej nauki.
-3. **Czy postacie mają być zapisywane na stronie**, z hasłami i linkami (etap 2 z `PLAN.md`:
-   repo `pulp-data`, tokeny), **czy wystarczy lokalny zapis i eksport** do MG? Drugie jest
-   znacznie prostsze i bezpieczniejsze; sugerujemy je, a etap 2 odsunąć.
-4. Skąd weźmiemy rozdziały podręcznika potrzebne do modułów 1, 3 i 6 (system gry, zawody,
-   Poczytalność, ekwipunek)?
-5. Czy portrety zostają? (Aktualnie placeholdery; obrazy AI trzeba by dodać.)
+- Źródła do modułów 1, 3 i 6 (patrz wyżej).
+- Czy „bazowy poziom pulpy” oznacza też brak szalonej nauki (talent Gadżet, Szalona Nauka)? Do
+  potwierdzenia, gdy dostaniemy rozdział o szalonej nauce.
