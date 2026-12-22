@@ -6,7 +6,7 @@
   "occupation": "Bogaty hobbysta",
   "archetypeId": null,
   "coreCharacteristic": null,
-  "age": 44,
+  "age": 60,
   "sex": "M",
   "residence": "Boston",
   "birthplace": "Providence",
@@ -104,7 +104,26 @@
     { "id": "zastraszanie", "value": 15, "ticked": false },
     { "id": "zreczne-palce", "value": 10, "ticked": false }
   ],
-  "weapons": [],
+  "weapons": [
+    {
+      "name": "Rewolwer .41",
+      "skill": 30,
+      "damage": "1K10",
+      "range": "15 m",
+      "attacks": "1",
+      "ammo": "12",
+      "malfunction": "100"
+    },
+    {
+      "name": "Szabla",
+      "skill": 80,
+      "damage": "1K8+1+MO",
+      "range": "",
+      "attacks": "",
+      "ammo": "",
+      "malfunction": ""
+    }
+  ],
   "talentIds": [],
   "portrait": null,
   "backstory": {
