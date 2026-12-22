@@ -108,6 +108,8 @@ const CharacterSchema = v.object({
   temporaryInsanity: v.optional(v.boolean(), false),
   indefiniteInsanity: v.optional(v.boolean(), false),
   skills: v.array(v.unknown()),
+  /** The archetype's points by skill id, already included in `skills`. */
+  archetypeBonus: v.optional(v.record(v.string(), valueSchema)),
   weapons: v.optional(v.array(v.unknown()), []),
   talentIds: v.optional(v.array(v.string()), []),
   /** A file name in the data repository's portraits/. */

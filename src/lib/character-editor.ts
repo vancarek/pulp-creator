@@ -49,12 +49,27 @@ export type EditorAction =
 export const TALENT_SLOTS = 2;
 
 export function startEditing(character: Character): EditorState {
+  // The stored skills include the bonus of earlier edits: take it back out, so
+  // it isn't granted a second time.
+  const bonus = { ...character.archetypeBonus };
+  const values = printedValues(character.skills);
+  const extra = specializations(character.skills).map((s) => ({
+    ...s,
+    value: Math.max(0, s.value - (bonus[s.id] ?? 0)),
+  }));
+  for (const [id, points] of Object.entries(bonus)) {
+    const def = findSkill(id);
+    // Specializations were handled above (findSkill resolves them to their base).
+    if (!def || extra.some((s) => s.id === id)) continue;
+    const total = values[id] ?? skillBase(def, character.characteristics);
+    values[id] = Math.max(0, total - points);
+  }
   return {
     character,
     original: character.characteristics,
-    values: printedValues(character.skills),
-    extra: specializations(character.skills),
-    bonus: {},
+    values,
+    extra,
+    bonus,
     ticked: new Set(character.skills.filter((s) => s.ticked).map((s) => s.id)),
   };
 }
@@ -83,8 +98,17 @@ export function editorReducer(
 ): EditorState {
   const { character } = state;
   switch (action.type) {
-    case "field":
-      return { ...state, character: { ...character, ...action.patch } };
+    case "field": {
+      const { archetypeId } = action.patch;
+      // Another archetype has other skills: the points are spent anew.
+      const changed =
+        archetypeId !== undefined && archetypeId !== character.archetypeId;
+      return {
+        ...state,
+        character: { ...character, ...action.patch },
+        bonus: changed ? {} : state.bonus,
+      };
+    }
     case "characteristic":
       return {
         ...state,
@@ -201,6 +225,9 @@ export function finishEditing(state: EditorState): Character {
   return {
     ...character,
     name: character.name.trim(),
+    archetypeBonus: Object.fromEntries(
+      Object.entries(state.bonus).filter(([, points]) => points > 0),
+    ),
     skills: buildSkills({
       values: state.values,
       extra: state.extra,
