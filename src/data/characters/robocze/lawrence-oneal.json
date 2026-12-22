@@ -3,13 +3,13 @@
   "origin": "conversion",
   "name": "Lawrence O'Neal",
   "player": "",
-  "occupation": "",
+  "occupation": "Detektyw policyjny",
   "archetypeId": null,
   "coreCharacteristic": null,
-  "age": 0,
-  "sex": "",
-  "residence": "",
-  "birthplace": "",
+  "age": 48,
+  "sex": "M",
+  "residence": "Boston",
+  "birthplace": "Innsmouth",
   "characteristics": {
     "S": 50,
     "KON": 50,
@@ -33,8 +33,20 @@
     { "id": "gadanina", "value": 25, "ticked": false },
     { "id": "historia", "value": 7, "ticked": false },
     { "id": "jezdziectwo", "value": 5, "ticked": false },
+    {
+      "id": "jezyk-ojczysty",
+      "label": "Język Ojczysty (angielski)",
+      "value": 50,
+      "ticked": false
+    },
     { "id": "korzystanie-z-bibliotek", "value": 21, "ticked": false },
     { "id": "korzystanie-z-komputerow", "value": 0, "ticked": false },
+    {
+      "id": "kryminalistyka",
+      "label": "Kryminalistyka",
+      "value": 5,
+      "ticked": false
+    },
     { "id": "ksiegowosc", "value": 5, "ticked": false },
     { "id": "majetnosc", "value": 41, "ticked": false },
     { "id": "materialy-wybuchowe", "value": 1, "ticked": false },
@@ -62,6 +74,12 @@
     { "id": "urok-osobisty", "value": 15, "ticked": false },
     { "id": "walka-wrecz", "value": 75, "ticked": false },
     { "id": "wiedza-o-naturze", "value": 10, "ticked": false },
+    {
+      "id": "wiedza-boston",
+      "label": "Wiedza - Boston",
+      "value": 30,
+      "ticked": false
+    },
     { "id": "wspinaczka", "value": 20, "ticked": false },
     { "id": "wycena", "value": 5, "ticked": false },
     { "id": "zastraszanie", "value": 80, "ticked": false },
