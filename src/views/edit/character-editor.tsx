@@ -19,14 +19,12 @@ import { cn } from "@/lib/utils";
 
 import { StepArchetype } from "./step-archetype";
 import { StepBonus } from "./step-bonus";
-import { StepSheet } from "./step-sheet";
-import { StepSkills } from "./step-skills";
 import { StepStory } from "./step-story";
 import { StepTalents } from "./step-talents";
 
+// Only the Pulp upgrade: the Call of Cthulhu values come ready from the keeper's
+// JSON files and players can't retype them.
 const STEPS = [
-  { title: "Karta Zewu", Step: StepSheet },
-  { title: "Umiejętności", Step: StepSkills },
   { title: "Archetyp", Step: StepArchetype },
   { title: "Punkty archetypu", Step: StepBonus },
   { title: "Talenty", Step: StepTalents },
