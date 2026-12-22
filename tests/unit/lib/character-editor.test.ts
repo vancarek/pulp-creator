@@ -195,3 +195,42 @@ describe("editing again", () => {
     expect(sheetValue(changed, "unik")).toBe(40);
   });
 });
+
+describe("core characteristic", () => {
+  const core = (key: "ZR" | "KON"): EditorAction => ({
+    type: "field",
+    patch: { coreCharacteristic: key },
+  });
+  const roll: EditorAction = { type: "characteristic", key: "ZR", value: 90 };
+  const sheet = edit().original;
+
+  it("restores the sheet's value when another one is chosen", () => {
+    const state = edit(core("ZR"), roll, core("KON"));
+    expect(state.character.characteristics).toEqual(sheet);
+  });
+
+  it("restores it after saving and editing again", () => {
+    const saved = finishEditing(
+      edit(core("ZR"), roll, { type: "bonus", id: "majetnosc", points: 5 }),
+    );
+    const state = startEditing(saved);
+    expect(state.original.ZR).toBe(sheet.ZR);
+    expect(state.character.characteristics.ZR).toBe(90);
+    expect(editorReducer(state, core("KON")).character.characteristics).toEqual(
+      sheet,
+    );
+  });
+
+  it("lets a skill at its base follow the characteristic back", () => {
+    const start = character({ skills: [] });
+    const saved = finishEditing(
+      [
+        core("ZR"),
+        roll,
+        { type: "bonus", id: "unik", points: 10 } as const,
+      ].reduce(editorReducer, startEditing(start)),
+    );
+    const state = editorReducer(startEditing(saved), core("KON"));
+    expect(sheetValue(state, "unik")).toBe(Math.floor(sheet.ZR / 2));
+  });
+});

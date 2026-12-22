@@ -23,7 +23,7 @@ import { findSkill, skillBase } from "./rules/skills";
 
 export type EditorState = {
   character: Character;
-  /** The characteristics as they were before editing (the CoC sheet's). */
+  /** The CoC sheet's characteristics, from before any Pulp roll. */
   original: Character["characteristics"];
   values: SkillValues;
   extra: SkillValue[];
@@ -62,11 +62,17 @@ export function startEditing(character: Character): EditorState {
     // Specializations were handled above (findSkill resolves them to their base).
     if (!def || extra.some((s) => s.id === id)) continue;
     const total = values[id] ?? skillBase(def, character.characteristics);
-    values[id] = Math.max(0, total - points);
+    const value = Math.max(0, total - points);
+    // Back at its base, it follows the characteristic again (Unik, a new core).
+    if (value === skillBase(def, character.characteristics)) delete values[id];
+    else values[id] = value;
   }
+  const { coreCharacteristic: core, coreOriginal } = character;
+  const original = { ...character.characteristics };
+  if (core && coreOriginal !== undefined) original[core] = coreOriginal;
   return {
     character,
-    original: character.characteristics,
+    original,
     values,
     extra,
     bonus,
@@ -103,9 +109,18 @@ export function editorReducer(
       // Another archetype has other skills: the points are spent anew.
       const changed =
         archetypeId !== undefined && archetypeId !== character.archetypeId;
+      const next = { ...character, ...action.patch };
+      // A core characteristic no longer chosen goes back to the sheet's value.
+      const old = character.coreCharacteristic;
+      if (old && next.coreCharacteristic !== old) {
+        next.characteristics = {
+          ...next.characteristics,
+          [old]: state.original[old],
+        };
+      }
       return {
         ...state,
-        character: { ...character, ...action.patch },
+        character: next,
         bonus: changed ? {} : state.bonus,
       };
     }
@@ -225,6 +240,9 @@ export function finishEditing(state: EditorState): Character {
   return {
     ...character,
     name: character.name.trim(),
+    coreOriginal: character.coreCharacteristic
+      ? state.original[character.coreCharacteristic]
+      : undefined,
     archetypeBonus: Object.fromEntries(
       Object.entries(state.bonus).filter(([, points]) => points > 0),
     ),

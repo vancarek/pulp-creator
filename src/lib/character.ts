@@ -98,6 +98,8 @@ const CharacterSchema = v.object({
   residence: text,
   birthplace: text,
   characteristics: CharacteristicsSchema,
+  /** The core characteristic's value from before the Pulp upgrade. */
+  coreOriginal: v.optional(valueSchema),
   luck: valueSchema,
   /** Current values; when missing, the starting values apply. */
   currentHp: v.optional(valueSchema),
