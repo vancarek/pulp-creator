@@ -18,11 +18,11 @@ porównany z tym, co już działa.
 
 ## Stan dzisiaj
 
-| Element                                                        | Stan                                                                     |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Archetypy (22) i talenty (40) z filtrem                        | ✅ na stronie głównej                                                    |
-| Edytor „Z Zewu do Pulp” (6 kroków), karta, druk, portrety, PWA | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
-| Przewodnik, kreator nowej postaci, ściągawka, hasła i linki    | ❌                                                                       |
+| Element                                                            | Stan                                                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Archetypy (22) i talenty (40) z filtrem                            | ✅ na stronie głównej                                                    |
+| Edytor „Z Zewu do Pulp” (6 kroków), karta, druk, portrety, PWA     | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
+| Przewodnik, kreator nowej postaci, ściągawka, link z kartą i kopia | ❌                                                                       |
 
 ## Moduły
 
@@ -70,10 +70,14 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
    w Zewie, plus warstwa Pulp (archetyp, talenty, PW, Szczęście).
 2. **Poziom pulpy:** ustala MG, bazowy, **dwa talenty** dla każdego Bohatera. Poziom nie
    blokuje żadnego talentu, także Gadżetu i Szalonej Nauki. Aplikacja nie oferuje wyboru poziomu.
-3. **Linki i hasła: tak.** Każda postać ma stały link i hasło ustawione przez MG, żeby gracze
-   nie edytowali cudzych kart. To etap 2 z `PLAN.md` (repo `pulp-data`, zaszyfrowane tokeny,
-   odblokowanie hasłem, zapis przez API GitHuba). Kompromisy opisane tam (miękka izolacja,
-   hasła do odgadnięcia offline) zostają w mocy.
+3. **Zapis po stronie gracza, bez haseł i bez `pulp-data`.** Karty ze starych postaci
+   wpisuje MG i dodaje je do repo jako pliki `src/data/characters/<slug>.json` (dane mogą
+   być publiczne). Gracz wybiera swoją postać na `/app`, a jego zmiany zapisują się tylko w jego
+   przeglądarce (IndexedDB); oryginał w repo się nie zmienia, a przycisk „Wróć do wersji od MG”
+   przywraca stan z repo. Hasła nie są potrzebne, bo nie ma wspólnego miejsca zapisu.
+   Do MG karta wraca linkiem z kartą w środku, drukiem do PDF albo tekstem (do zrobienia).
+   Ryzyko: dane żyją w przeglądarce (czyszczenie danych, zmiana telefonu), więc dojdzie
+   prośba o trwały zapis, instalacja jako PWA i „Pobierz kopię”. Imion graczy nie zbieramy.
 4. **Źródła podręcznika** (system gry, zawody, Poczytalność, ekwipunek) poda MG później.
    Do tego czasu moduły 1, 3 i 6 są zablokowane.
 5. **Portrety zostają.** Na razie placeholdery; obrazy AI trafią do `pulp-data/portraits/`.
@@ -82,8 +86,8 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
 
 1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, ze
    wspólnym krokiem fabularnym i kopiowaniem tekstu. Na razie zapis lokalny.
-2. **Dane i hasła** (etap 2): `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem,
-   link do karty, portrety z repo. Bez tego karty żyją tylko w przeglądarce autora.
+2. **Postacie od MG w repo** ✅ (katalog `src/data/characters`, reset do wersji MG). Dalej:
+   link z kartą w środku, „Pobierz kopię”, trwały zapis, portrety w repo.
 3. **Ściągawka** (po dostarczeniu źródeł).
 4. **Przewodnik.**
 5. **Kreator ścieżki B** (po dostarczeniu danych zawodów i ekwipunku).

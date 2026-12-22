@@ -15,7 +15,8 @@ export function HomeView() {
     <section className="flex flex-col gap-4">
       <SectionHeading as="h1">Badacze</SectionHeading>
       <p className="text-center text-muted-foreground">
-        Wybierz swoją postać. Edycja wymaga hasła od Strażnika Tajemnic.
+        Wybierz swoją postać. Zmiany zapisują się tylko w tej przeglądarce;
+        oryginał od Strażnika Tajemnic zostaje nietknięty.
       </p>
       {characters.status === "loading" && <p>Wczytywanie…</p>}
       {characters.status === "error" && (
@@ -43,9 +44,11 @@ export function HomeView() {
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
-                    <p className="text-sm text-muted-foreground">
-                      Gracz: {character.player}
-                    </p>
+                    {character.player && (
+                      <p className="text-sm text-muted-foreground">
+                        Gracz: {character.player}
+                      </p>
+                    )}
                   </div>
                 </Card>
               </Link>

@@ -40,6 +40,32 @@ describe("createCharacterStore", () => {
     expect((await s.list()).map((c) => c.slug)).toEqual(["jan", "nowa"]);
   });
 
+  it("resets to the bundled version and says when it is customized", async () => {
+    const storage = memoryStorage();
+    const s = store(storage);
+    expect(await s.isCustomized("jan")).toBe(false);
+    await s.save(character({ slug: "jan", luck: 80 }));
+    expect(await s.isCustomized("jan")).toBe(true);
+    await s.reset("jan");
+    expect(await s.isCustomized("jan")).toBe(false);
+    expect((await s.get("jan"))?.luck).toBe(50);
+    await s.reset("nobody");
+  });
+
+  it("keeps a hidden character out of the list but reachable", async () => {
+    const hiddenStore = createCharacterStore({
+      bundled: [rawCharacter({ slug: "jan" })],
+      hidden: [rawCharacter({ slug: "przyklad" })],
+      storage: memoryStorage(),
+    });
+    expect((await hiddenStore.list()).map((c) => c.slug)).toEqual(["jan"]);
+    expect((await hiddenStore.get("przyklad"))?.slug).toBe("przyklad");
+    await hiddenStore.save(character({ slug: "przyklad", luck: 70 }));
+    expect((await hiddenStore.list()).map((c) => c.slug)).toEqual(["jan"]);
+    expect((await hiddenStore.get("przyklad"))?.luck).toBe(70);
+    expect(await hiddenStore.isCustomized("przyklad")).toBe(true);
+  });
+
   it("ignores stored drafts it can't read", async () => {
     const storage = memoryStorage();
     await storage.set("character-drafts", { jan: { slug: "jan" } });

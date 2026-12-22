@@ -62,4 +62,13 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await expect(historia).toContainText("40");
   await page.getByRole("tab", { name: "Historia" }).click();
   await expect(page.getByText("Żelazna wola")).toBeVisible();
+
+  // The player's copy can go back to the keeper's version.
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("button", { name: "Wróć do wersji od MG" }).click();
+  await expect(
+    page.getByRole("button", { name: "Wróć do wersji od MG" }),
+  ).toHaveCount(0);
+  await page.getByRole("tab", { name: "Historia" }).click();
+  await expect(page.getByText("Żelazna wola")).toHaveCount(0);
 });

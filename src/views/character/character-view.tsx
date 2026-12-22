@@ -1,8 +1,10 @@
 import {
+  ArrowCounterClockwiseIcon,
   ImageIcon,
   PencilSimpleIcon,
   PrinterIcon,
 } from "@phosphor-icons/react";
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { CharacterSheet } from "@/components/character-sheet";
@@ -12,7 +14,22 @@ import { characterStore } from "@/lib/character-store";
 
 export function CharacterView() {
   const { slug = "" } = useParams();
-  const character = useAsync(() => characterStore.get(slug), [slug]);
+  // Bumped after a reset so the sheet and the button reload.
+  const [version, setVersion] = useState(0);
+  const character = useAsync(() => characterStore.get(slug), [slug, version]);
+  const customized = useAsync(
+    () => characterStore.isCustomized(slug),
+    [slug, version],
+  );
+
+  async function reset() {
+    const ok = window.confirm(
+      "Wrócić do wersji od MG? Twoje zmiany w tej postaci znikną z tej przeglądarki.",
+    );
+    if (!ok) return;
+    await characterStore.reset(slug);
+    setVersion((n) => n + 1);
+  }
 
   if (character.status === "loading") return <p>Wczytywanie…</p>;
   if (character.status === "error") {
@@ -31,6 +48,12 @@ export function CharacterView() {
           <ImageIcon data-icon="inline-start" weight="bold" />
           Portret
         </Link>
+        {customized.status === "ok" && customized.data && (
+          <Button variant="outline" onClick={reset}>
+            <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+            Wróć do wersji od MG
+          </Button>
+        )}
         <Button variant="accent" onClick={() => window.print()}>
           <PrinterIcon data-icon="inline-start" weight="bold" />
           Drukuj / PDF
