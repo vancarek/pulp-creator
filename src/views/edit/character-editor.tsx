@@ -12,6 +12,7 @@ import type { Character } from "@/lib/character";
 import {
   editorReducer,
   finishEditing,
+  pointsLeft,
   startEditing,
 } from "@/lib/character-editor";
 import { characterStore } from "@/lib/character-store";
@@ -36,6 +37,7 @@ export function CharacterEditor({ character }: { character: Character }) {
   const [saving, setSaving] = useState(false);
   const { title, Step } = STEPS[step];
   const last = step === STEPS.length - 1;
+  const left = pointsLeft(state);
 
   function go(next: number) {
     setStep(next);
@@ -76,6 +78,14 @@ export function CharacterEditor({ character }: { character: Character }) {
       <h2 className="pulp-heading text-3xl">{title}</h2>
       <Step state={state} dispatch={dispatch} />
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-4 border-double border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
+        {left > 0 && (
+          <p
+            id="save-hint"
+            className="px-4 pt-2 text-center text-sm text-chrome-foreground"
+          >
+            Żeby zapisać, rozdaj punkty archetypu (zostało {left}).
+          </p>
+        )}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <Button
             variant="ghost"
@@ -89,7 +99,8 @@ export function CharacterEditor({ character }: { character: Character }) {
           <Button
             variant={last ? "accent" : "outline"}
             className={cn(!last && "border-chrome-foreground/50")}
-            disabled={saving || !state.character.name.trim()}
+            disabled={saving || left > 0 || !state.character.name.trim()}
+            aria-describedby={left > 0 ? "save-hint" : undefined}
             onClick={save}
           >
             <FloppyDiskIcon data-icon="inline-start" weight="bold" />

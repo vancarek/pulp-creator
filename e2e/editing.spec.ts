@@ -37,6 +37,12 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await expect(page.getByText("90/100")).toBeVisible();
+  // No saving until every point is spent.
+  await expect(page.getByRole("button", { name: "Zapisz" })).toBeDisabled();
+  for (let i = 0; i < 18; i++) {
+    await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
+  }
+  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 3. Talents, the last step: no luck roll, no story.
@@ -56,7 +62,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   // Editing again doesn't grant the points a second time.
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: /Punkty archetypu/ }).click();
-  await expect(page.getByText("90/100")).toBeVisible();
+  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Wróć do karty" }).click();
 
   // The player's copy can go back to the keeper's version.
