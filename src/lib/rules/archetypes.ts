@@ -4,8 +4,8 @@ import { SKILLS } from "./skills";
 
 // The 22 Pulp archetypes, with the names, core characteristics, skill lists,
 // occupations and traits from the Polish rulebook (chapter 2, "Tworzenie
-// pulpowych Bohaterów"). Descriptions are our own one-liners: the book's prose
-// is Chaosium's copyright and this repo is public.
+// pulpowych Bohaterów"). Descriptions condense the book's in our own words: its
+// prose is Chaosium's copyright and this repo is public.
 
 export type ArchetypeDef = {
   id: string;
@@ -31,7 +31,7 @@ const RAW: RawArchetype[] = [
     id: "outsider",
     name: "Autsajder",
     description:
-      "Żyje na marginesie: obcy w cudzym środowisku albo świadomie odcięty od ludzi. Zanim wróci do świata, musi dokończyć swoją drogę.",
+      "Żyje obok społeczeństwa: jako obcy w nowym środowisku albo ktoś, kto sam się od ludzi odciął. Zwykle jest w drodze, dosłownie lub w duchu, i musi osiągnąć swój cel, zanim wróci do świata. Bywa, że korzysta z zapomnianej lub obcej wiedzy.",
     coreOptions: ["INT", "KON"],
     skillLabels: [
       "Język Obcy (dowolny)",
@@ -66,7 +66,7 @@ const RAW: RawArchetype[] = [
     id: "adventurer",
     name: "Awanturnik",
     description:
-      "Nie znosi nudy. Szuka wrażeń, podróży i nowych wyzwań, a życie za biurkiem uważa za karę.",
+      "Bez przygód życie nie ma sensu: świat jest wielki, pełen miejsc do zobaczenia i okazji, by okryć się chwałą. Osiem godzin za biurkiem to dla takiej osoby wyrok śmierci. Liczą się emocje, rozrywki i wciąż nowe wyzwania.",
     coreOptions: ["ZR", "WYG"],
     skillLabels: [
       "Broń Palna (Dowolna)",
@@ -113,7 +113,7 @@ const RAW: RawArchetype[] = [
     id: "ruthless",
     name: "Bezwzględny",
     description:
-      "Chłodny racjonalista, zdolny do wszystkiego. Plany wykonuje metodycznie, bez wahania i bez skrupułów.",
+      "Chłodny racjonalizm i moralność, która pozwala na niemal wszystko. Świat dzieli się na czarne i białe, a życie i śmierć nie robią wrażenia. Plany są wykonywane metodycznie, aż cel albo zemsta zostaną osiągnięte.",
     coreOptions: ["INT"],
     skillLabels: [
       "Broń Palna (Dowolna)",
@@ -165,7 +165,7 @@ const RAW: RawArchetype[] = [
     id: "crusader",
     name: "Bojownik o sprawę",
     description:
-      "Ma sprawiedliwość we krwi. Broni słabszych, walczy uczciwie i jest gotów poświęcić się dla innych.",
+      "Poczucie sprawiedliwości we krwi i silny kompas moralny. Broni słabszych, stawia cudze dobro przed własnym i chętnie ryzykuje życie, żeby kogoś ocalić. Walczy honorowo i świeci przykładem.",
     coreOptions: ["KON"],
     skillLabels: [
       "Broń Palna (Krótka)",
@@ -219,7 +219,7 @@ const RAW: RawArchetype[] = [
     id: "bon-vivant",
     name: "Bon vivant",
     description:
-      "Dusza towarzystwa, która korzysta z życia pełnymi garściami i nie myśli o jutrze.",
+      "Lubi i umie się bawić, niekoniecznie mając pieniądze. Po co czekać do jutra, skoro można żyć już teraz? Je, pije i korzysta z każdej przyjemności, a najlepiej czuje się w centrum uwagi jako dusza towarzystwa.",
     coreOptions: ["BC"],
     skillLabels: [
       "Gadanina",
@@ -266,7 +266,7 @@ const RAW: RawArchetype[] = [
     id: "rebel",
     name: "Buntownik",
     description:
-      "Kpi z konwenansów i władzy, działa pod wpływem chwili. Prawo istnieje po to, żeby je obchodzić.",
+      "Nie przejmuje się zasadami, kwestionuje porządek i kpi z każdej władzy. Często decyduje pod wpływem chwili, a prawo łamie lub obchodzi, choć rzadko zostaje przestępcą. Kieruje się własnym kodeksem i bywa ujmująco beztroski.",
     coreOptions: ["ZR", "WYG"],
     skillLabels: [
       "Charakteryzacja",
@@ -307,7 +307,7 @@ const RAW: RawArchetype[] = [
     id: "femme-fatale",
     name: "Femme fatale",
     description:
-      "Zjawiskowa i niebezpieczna. Cierpliwie plącze sieć wokół ofiary, a potem uderza szybko i precyzyjnie. Wersja męska to homme fatale.",
+      "Śmiertelnie niebezpieczna, oszałamiająco piękna i zwykle bardzo samolubna. Pod uroczą maską cierpliwie tka sieć, a gdy ofiara jest już bezbronna, uderza szybko i precyzyjnie. Męski odpowiednik to homme fatale.",
     coreOptions: ["WYG", "INT"],
     skillLabels: [
       "Broń Palna (Krótka)",
@@ -360,7 +360,7 @@ const RAW: RawArchetype[] = [
     id: "schemer",
     name: "Intrygant",
     description:
-      "Czarujący manipulator, który nie lubi brudzić sobie rąk. Uwielbia pociągać za sznurki i patrzeć, jak inni tańczą.",
+      "Podobny do femme fatale, ale woli nie brudzić sobie rąk. Czaruje i manipuluje, żeby inni robili to, czego chce, a motywy ukrywa za kłamstwami i podstępami. Czasem ma konkretny cel, czasem po prostu lubi zamęt.",
     coreOptions: ["WYG"],
     skillLabels: [
       "Charakteryzacja",
@@ -409,7 +409,7 @@ const RAW: RawArchetype[] = [
     id: "hunter",
     name: "Łowca",
     description:
-      "Ściga cel z zimną cierpliwością. Czeka na dogodną chwilę i gardzi brawurą.",
+      "Dla przyjemności pościgu, nagrody albo z potrzeby panowania nad otoczeniem: zawsze tropi ofiarę bezwzględnie. Spokojnie i z wyrachowaniem czeka na dogodną okazję i gardzi lekkomyślną brawurą.",
     coreOptions: ["INT", "KON"],
     skillLabels: [
       "Broń Palna (Długa i/lub Krótka)",
@@ -453,7 +453,7 @@ const RAW: RawArchetype[] = [
     id: "dreamer",
     name: "Marzyciel",
     description:
-      "Idealista i wizjoner z wielką wyobraźnią. Chce naprawić świat albo choć sprawdzić, „co by było, gdyby”.",
+      "Idealista lub wizjoner o wielkiej wyobraźni i sprawnym umyśle, który sam wyznacza sobie cele. Sięga poza przyziemne sprawy: z ucieczki od rzeczywistości, z ciekawości „co by było, gdyby” albo z chęci naprawienia świata.",
     coreOptions: ["MOC"],
     skillLabels: [
       "Historia",
@@ -502,7 +502,7 @@ const RAW: RawArchetype[] = [
     id: "mystic",
     name: "Mistyk",
     description:
-      "Szuka tego, co ukryte, i mocy spoza świata naturalnego. Za zgodą Strażnika może korzystać z zdolności nadprzyrodzonych.",
+      "Bada to, co ukryte i niewidzialne, głodny wiedzy i mocy spoza natury. Może to być uczony, szaman, wróżbita albo wizjoner. Za zgodą Strażnika zyskuje zdolności nadprzyrodzone, które nieraz trzeba ukrywać.",
     coreOptions: ["MOC"],
     skillLabels: [
       "Charakteryzacja",
@@ -543,7 +543,7 @@ const RAW: RawArchetype[] = [
     id: "egghead",
     name: "Mózgowiec",
     description:
-      "Rozkłada wszystko na części, żeby zrozumieć, jak działa. Uczony z ręką do narzędzi, skłonny do konstruowania gadżetów.",
+      "Wszystko da się rozłożyć na części, żeby zrozumieć, jak działa. To nie mól książkowy, lecz człowiek czynu, który lubi brudzić sobie ręce. Zagadka potrafi pochłonąć go bez reszty, aż przestaje widzieć, co się dzieje wokół.",
     coreOptions: ["INT", "WYK"],
     skillLabels: [
       "Antropologia",
@@ -583,7 +583,7 @@ const RAW: RawArchetype[] = [
     id: "explorer",
     name: "Odkrywca",
     description:
-      "Pragnie swobody i horyzontu. Dobrze czuje się na łonie natury i nie znosi miejskiego życia.",
+      "Potrzebuje swobody, bodźców i nowych wyzwań, a wzrok ma wbity w horyzont. Zaśnie wszędzie i gardzi miejskimi wygodami. Dżungla, jaskinie czy zaułki miasta są lepsze niż towarzystwo zwykłych ludzi.",
     coreOptions: ["ZR", "MOC"],
     skillLabels: [
       "Antropologia",
@@ -636,7 +636,7 @@ const RAW: RawArchetype[] = [
     id: "beefcake",
     name: "Osiłek",
     description:
-      "Wysoki, silny, gotów wziąć kogoś za bary. Opiekuńczy milczek albo bezczelny gaduła.",
+      "Dobrze zbudowany i umięśniony, z talentu albo ciężkiej pracy, zawsze gotów wziąć się z kimś za bary. W bibliotece się go nie spotka. Bywa opiekuńczym milczkiem albo bezczelnym gadułą.",
     coreOptions: ["S"],
     skillLabels: [
       "Mechanika",
@@ -679,7 +679,7 @@ const RAW: RawArchetype[] = [
     id: "sidekick",
     name: "Pomagier",
     description:
-      "Młody uczeń albo cień mentora, który chce być bohaterem. Ma silny kompas moralny i poczucie obowiązku.",
+      "Zwykle ktoś młody, kto uczy się u boku mentora i jeszcze nie pokazał, na co go stać. Chce być bohaterem, choć zostaje w cieniu, i czasem robi coś szalonego, żeby się z niego wyrwać. Ma silne poczucie obowiązku.",
     coreOptions: ["ZR", "KON"],
     skillLabels: [
       "Elektryka",
@@ -733,7 +733,7 @@ const RAW: RawArchetype[] = [
     id: "seeker",
     name: "Poszukiwacz prawdy",
     description:
-      "Nie przejdzie obojętnie obok zagadki. Metodyczny i logiczny, dąży do prawdy bez względu na koszty.",
+      "Nie przejdzie obojętnie obok zagadki ani łamigłówki. Działa metodycznie i logicznie, wciąż szuka strawy dla umysłu i dąży do prawdy bez względu na konsekwencje i niewygody.",
     coreOptions: ["INT"],
     skillLabels: [
       "Charakteryzacja",
@@ -775,7 +775,7 @@ const RAW: RawArchetype[] = [
     id: "daredevil",
     name: "Śmiałek",
     description:
-      "Ćma lecąca do płomienia: żyje tylko wtedy, gdy ryzykuje. Żadna stawka nie jest dla niego za wysoka.",
+      "Jak ćma lecąca do świecy: czuje, że żyje, tylko gdy ryzykuje. Żadna stawka nie jest za wysoka, a najwyższa góra to po prostu kolejne wyzwanie. Ciągną go sporty wyczynowe i wszystko, co podnosi adrenalinę.",
     coreOptions: ["ZR", "MOC"],
     skillLabels: [
       "Gadanina",
@@ -836,7 +836,7 @@ const RAW: RawArchetype[] = [
     id: "hard-boiled",
     name: "Twarda sztuka",
     description:
-      "Twardy i cwany: żeby złapać złodzieja, myśli jak złodziej. Gdy trzeba, nagnie prawo, by osiągnąć słuszny cel.",
+      "Twarda i cwana osoba, która wie, że żeby złapać złodzieja, trzeba myśleć jak złodziej. Zwykle przyzwoita, ale w słusznej sprawie nagnie prawo, a nawet rozbije parę łbów.",
     coreOptions: ["KON"],
     skillLabels: [
       "Broń Palna (Dowolna)",
@@ -881,7 +881,7 @@ const RAW: RawArchetype[] = [
     id: "scholar",
     name: "Uczony",
     description:
-      "Woli bibliotekę od akcji, ale gdy przychodzi co do czego, tylko on wie, co należy zrobić.",
+      "Używa inteligencji i wnikliwości, żeby zrozumieć świat. Najlepiej czuje się z nosem w książce i nie garnie się do akcji, ale gdy przychodzi co do czego, może być jedyną osobą, która wie, co zrobić.",
     coreOptions: ["WYK"],
     skillLabels: [
       "Antropologia",
@@ -921,7 +921,7 @@ const RAW: RawArchetype[] = [
     id: "two-fisted",
     name: "Zabijaka",
     description:
-      "Żyje szybko i bije mocno. Woli rozwiązywać spory pięściami, pije i bawi się bez umiaru.",
+      "Żyj szybko, umieraj młodo: wulkan energii, silny, wytrzymały i skuteczny. Spory woli rozwiązywać pięściami, klnie, pije na potęgę, nie uznaje autorytetów i bez wahania walczy nieczysto.",
     coreOptions: ["S", "BC"],
     skillLabels: [
       "Broń Palna (Dowolna)",
@@ -972,7 +972,7 @@ const RAW: RawArchetype[] = [
     id: "swashbuckler",
     name: "Zawadiaka",
     description:
-      "Romantyczny rycerz bez skazy z pistoletem w dłoni. Honorowy, szarmancki i skłonny do brawury.",
+      "Pełen pasji i ideałów rycerz spieszący na ratunek. Szarmancki, głośny, chełpliwy i radosny nawet w tarapatach. Walczy uczciwie, broń palną ma za narzędzie tchórzy, a honor pcha go do brawury.",
     coreOptions: ["ZR", "WYG"],
     skillLabels: [
       "Język Obcy (Dowolny)",
@@ -1020,7 +1020,7 @@ const RAW: RawArchetype[] = [
     id: "grease-monkey",
     name: "Złota rączka",
     description:
-      "Praktyczny majsterkowicz, który naprawi lub skonstruuje cokolwiek. Może budować szalone gadżety.",
+      "Bardzo praktyczna osoba, która zbuduje i naprawi niemal wszystko, od silnika po centralę telefoniczną. Trudności tylko ją nakręcają, świetnie improwizuje i lubi się tym popisać.",
     coreOptions: ["INT"],
     skillLabels: [
       "Elektryka",
@@ -1090,3 +1090,7 @@ export const ARCHETYPES: ArchetypeDef[] = RAW.map((archetype) => ({
 
 export const findArchetype = (id: string | null) =>
   ARCHETYPES.find((a) => a.id === id);
+
+/** The archetypes offering a core characteristic; all of them for null. */
+export const archetypesWith = (core: CharacteristicKey | null) =>
+  core ? ARCHETYPES.filter((a) => a.coreOptions.includes(core)) : ARCHETYPES;

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { ARCHETYPES, findArchetype, skillIdsFor } from "@/lib/rules/archetypes";
+import {
+  ARCHETYPES,
+  archetypesWith,
+  findArchetype,
+  skillIdsFor,
+} from "@/lib/rules/archetypes";
 import { CHARACTERISTICS } from "@/lib/rules/characteristics";
 import { SKILLS } from "@/lib/rules/skills";
 import { findTalent, TALENTS } from "@/lib/rules/talents";
@@ -17,6 +22,13 @@ describe("catalogs", () => {
       expect(a.coreOptions.length).toBeGreaterThan(0);
       expect(a.skillLabels.length).toBeGreaterThan(0);
     }
+  });
+  it("narrows the archetypes to a core characteristic", () => {
+    expect(archetypesWith(null)).toBe(ARCHETYPES);
+    expect(archetypesWith("BC").map((a) => a.id)).toEqual([
+      "bon-vivant",
+      "two-fisted",
+    ]);
   });
   it("maps printed skill labels to sheet skills", () => {
     const ids = new Set(SKILLS.map((s) => s.id));
