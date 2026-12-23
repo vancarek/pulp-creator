@@ -1,20 +1,17 @@
-import type {
-  Character,
-  CharacteristicKey,
-  SkillValue,
-  Weapon,
-} from "./character";
+import type { Character, CharacteristicKey, SkillValue } from "./character";
 import {
   ARCHETYPE_POINTS,
   bonusSpent,
   buildSkills,
   printedValues,
+  PULP_CORE_VALUE,
   type SkillValues,
   specializationId,
   specializationLabel,
   specializations,
 } from "./conversion";
 import { findSkill, skillBase } from "./rules/skills";
+import { TALENTS } from "./rules/talents";
 
 // The sheet editor's state: the character being edited, with its skills split
 // into what the Call of Cthulhu sheet says (`values`, `extra`) and the Pulp
@@ -23,7 +20,7 @@ import { findSkill, skillBase } from "./rules/skills";
 
 export type EditorState = {
   character: Character;
-  /** The CoC sheet's characteristics, from before any Pulp roll. */
+  /** The CoC sheet's characteristics, from before the Pulp upgrade. */
   original: Character["characteristics"];
   values: SkillValues;
   extra: SkillValue[];
@@ -31,22 +28,32 @@ export type EditorState = {
   ticked: Set<string>;
 };
 
-type Backstory = Character["backstory"];
-
 export type EditorAction =
   | { type: "field"; patch: Partial<Omit<Character, "skills">> }
-  | { type: "characteristic"; key: CharacteristicKey; value: number }
-  | { type: "backstory"; field: keyof Backstory; value: string }
   | { type: "skill"; id: string; value: number }
   | { type: "addSpecialization"; baseId: string; name: string; value: number }
   | { type: "removeSpecialization"; id: string }
   | { type: "bonus"; id: string; points: number }
-  | { type: "talent"; index: number; name: string }
-  | { type: "weapon"; index: number; patch: Partial<Weapon> }
-  | { type: "addWeapon" }
-  | { type: "removeWeapon"; index: number };
+  /** Chooses the talent, or gives it back when already chosen. */
+  | { type: "talent"; id: string };
 
 export const TALENT_SLOTS = 2;
+
+/** The characteristics with the core one raised (never lowered). */
+function raised(
+  characteristics: Character["characteristics"],
+  core: CharacteristicKey,
+  original: number,
+): Character["characteristics"] {
+  return { ...characteristics, [core]: Math.max(original, PULP_CORE_VALUE) };
+}
+
+/** A talent's id, also for one typed by name in an earlier version. */
+function talentId(value: string): string {
+  const name = value.toLocaleLowerCase("pl");
+  const known = TALENTS.find((t) => t.name.toLocaleLowerCase("pl") === name);
+  return known?.id ?? value;
+}
 
 export function startEditing(character: Character): EditorState {
   // The stored skills include the bonus of earlier edits: take it back out, so
@@ -71,7 +78,14 @@ export function startEditing(character: Character): EditorState {
   const original = { ...character.characteristics };
   if (core && coreOriginal !== undefined) original[core] = coreOriginal;
   return {
-    character,
+    character: {
+      ...character,
+      // Saved before the raise was automatic, it may hold a rolled value.
+      characteristics: core
+        ? raised(character.characteristics, core, original[core])
+        : character.characteristics,
+      talentIds: character.talentIds.map(talentId),
+    },
     original,
     values,
     extra,
@@ -118,31 +132,20 @@ export function editorReducer(
           [old]: state.original[old],
         };
       }
+      const core = next.coreCharacteristic;
+      if (core) {
+        next.characteristics = raised(
+          next.characteristics,
+          core,
+          state.original[core],
+        );
+      }
       return {
         ...state,
         character: next,
         bonus: changed ? {} : state.bonus,
       };
     }
-    case "characteristic":
-      return {
-        ...state,
-        character: {
-          ...character,
-          characteristics: {
-            ...character.characteristics,
-            [action.key]: clamp(action.value, 0, 999),
-          },
-        },
-      };
-    case "backstory":
-      return {
-        ...state,
-        character: {
-          ...character,
-          backstory: { ...character.backstory, [action.field]: action.value },
-        },
-      };
     case "skill": {
       const value = clamp(action.value, 0, 999);
       if (state.extra.some((s) => s.id === action.id)) {
@@ -187,50 +190,17 @@ export function editorReducer(
       return { ...state, bonus: { ...state.bonus, [action.id]: points } };
     }
     case "talent": {
-      const talents = Array.from(
-        { length: Math.max(TALENT_SLOTS, character.talentIds.length) },
-        (_, index) => character.talentIds[index] ?? "",
-      );
-      talents[action.index] = action.name;
-      return { ...state, character: { ...character, talentIds: talents } };
+      const { talentIds } = character;
+      if (talentIds.includes(action.id)) {
+        const rest = talentIds.filter((id) => id !== action.id);
+        return { ...state, character: { ...character, talentIds: rest } };
+      }
+      if (talentIds.length >= TALENT_SLOTS) return state;
+      return {
+        ...state,
+        character: { ...character, talentIds: [...talentIds, action.id] },
+      };
     }
-    case "weapon":
-      return {
-        ...state,
-        character: {
-          ...character,
-          weapons: character.weapons.map((weapon, index) =>
-            index === action.index ? { ...weapon, ...action.patch } : weapon,
-          ),
-        },
-      };
-    case "addWeapon":
-      return {
-        ...state,
-        character: {
-          ...character,
-          weapons: [
-            ...character.weapons,
-            {
-              name: "",
-              skill: 0,
-              damage: "",
-              range: "",
-              attacks: "1",
-              ammo: "",
-              malfunction: "",
-            },
-          ],
-        },
-      };
-    case "removeWeapon":
-      return {
-        ...state,
-        character: {
-          ...character,
-          weapons: character.weapons.filter((_, i) => i !== action.index),
-        },
-      };
   }
 }
 
@@ -253,9 +223,5 @@ export function finishEditing(state: EditorState): Character {
       ticked: state.ticked,
       characteristics: character.characteristics,
     }),
-    talentIds: character.talentIds.map((t) => t.trim()).filter(Boolean),
-    weapons: character.weapons
-      .map((w) => ({ ...w, name: w.name.trim() }))
-      .filter((w) => w.name),
   };
 }

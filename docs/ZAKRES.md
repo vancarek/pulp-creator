@@ -21,7 +21,7 @@ porównany z tym, co już działa.
 | Element                                                            | Stan                                                                     |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | Archetypy (22) i talenty (40) z filtrem                            | ✅ na stronie głównej                                                    |
-| Edytor „Z Zewu do Pulp” (4 kroki), karta, druk, portrety, PWA      | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
+| Edytor „Z Zewu do Pulp” (3 kroki), karta, druk, portrety, PWA      | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
 | Przewodnik, kreator nowej postaci, ściągawka, link z kartą i kopia | ❌                                                                       |
 
 ## Moduły
@@ -38,7 +38,9 @@ streścić. Obecny PDF to tylko rozdział 2 do talentów.
 Podstawa już jest (edytor „Z Zewu do Pulp”). Dochodzi:
 
 - **bez przeskoku lat w liczbach:** nic nie przeliczamy (bez modyfikatorów wieku i punktów rozwoju), czas 1921 → 1937 jest tylko opisem w kroku fabularnym,
-- wspólny krok fabularny (niżej),
+- **cecha główna** archetypu rośnie sama do 90 (wyższa zostaje); gracz jej nie rzuca ani nie wpisuje,
+- archetyp i talenty wybierane z list z opisami,
+- **bez Szczęścia** (rzut na sesji) i **bez kroku fabularnego, uzbrojenia i dobytku**: te treści gracze przygotowują sami i wpisują do kart na sesji,
 - eksport (niżej) i włączenie kreatora z powrotem do nawigacji.
 
 ### 3. Kreator: ścieżka B, nowa postać z 1937 r.
@@ -48,7 +50,7 @@ umiejętności z licznikiem punktów → historia → ostatnie szlify, plus ekwi
 Archetypy, talenty, cechy i PW są gotowe; **brakuje danych zawodów** (punkty zawodowe,
 umiejętności zawodowe) i listy ekwipunku.
 
-### 4. Wspólny krok fabularny
+### 4. Krok fabularny (tylko nowa postać)
 
 Pole na 2–3 zdania: „Co Twoja postać robiła w latach 1921–1937?”. Trafia do karty
 i do eksportu, żeby MG miał materiał na wstęp.
@@ -84,8 +86,8 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
 
 ## Proponowana kolejność
 
-1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, ze
-   wspólnym krokiem fabularnym i kopiowaniem tekstu. Na razie zapis lokalny.
+1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, z
+   kopiowaniem tekstu. Na razie zapis lokalny.
 2. **Postacie od MG w repo** ✅ (katalog `src/data/characters`, reset do wersji MG). Dalej:
    link z kartą w środku, „Pobierz kopię”, trwały zapis, portrety w repo.
 3. **Ściągawka** (po dostarczeniu źródeł).

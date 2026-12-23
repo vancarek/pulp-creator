@@ -37,18 +37,9 @@ describe("startEditing", () => {
 });
 
 describe("editorReducer", () => {
-  it("patches fields, characteristics and backstory", () => {
-    const state = edit(
-      { type: "field", patch: { name: "Nowe Imię" } },
-      { type: "characteristic", key: "INT", value: 85.4 },
-      { type: "characteristic", key: "S", value: Number.NaN },
-      { type: "backstory", field: "phobias", value: "Ciemność" },
-    );
+  it("patches fields", () => {
+    const state = edit({ type: "field", patch: { name: "Nowe Imię" } });
     expect(state.character.name).toBe("Nowe Imię");
-    expect(state.character.characteristics.INT).toBe(85);
-    expect(state.character.characteristics.S).toBe(0);
-    expect(state.character.backstory.phobias).toBe("Ciemność");
-    expect(state.original.INT).toBe(70);
   });
 
   it("edits printed skills and specializations", () => {
@@ -63,7 +54,10 @@ describe("editorReducer", () => {
   });
 
   it("derives untouched bases from the current characteristics", () => {
-    const state = edit({ type: "characteristic", key: "WYK", value: 90 });
+    const state = edit({
+      type: "field",
+      patch: { coreCharacteristic: "WYK" },
+    });
     expect(sheetValue(state, "jezyk-ojczysty")).toBe(90);
   });
 
@@ -112,21 +106,23 @@ describe("editorReducer", () => {
     expect(pointsLeft(state)).toBe(30);
   });
 
-  it("fills talent slots", () => {
-    const state = edit({ type: "talent", index: 1, name: "Twardziel" });
-    expect(state.character.talentIds).toEqual(["", "Twardziel"]);
+  it("chooses up to two talents and gives them back", () => {
+    const pick = (id: string): EditorAction => ({ type: "talent", id });
+    const state = edit(pick("twardziel"), pick("czujnosc"), pick("cien"));
+    expect(state.character.talentIds).toEqual(["twardziel", "czujnosc"]);
+    expect(editorReducer(state, pick("twardziel")).character.talentIds).toEqual(
+      ["czujnosc"],
+    );
   });
 
-  it("adds, edits and removes weapons", () => {
-    let state = edit({ type: "addWeapon" }, { type: "addWeapon" });
-    state = editorReducer(state, {
-      type: "weapon",
-      index: 1,
-      patch: { name: "Nóż" },
-    });
-    expect(state.character.weapons.map((w) => w.name)).toEqual(["", "Nóż"]);
-    state = editorReducer(state, { type: "removeWeapon", index: 0 });
-    expect(state.character.weapons.map((w) => w.name)).toEqual(["Nóż"]);
+  it("recognises a talent typed by name earlier", () => {
+    const state = startEditing(
+      character({ talentIds: ["żelazna kondycja", "Coś innego"] }),
+    );
+    expect(state.character.talentIds).toEqual([
+      "zelazna-kondycja",
+      "Coś innego",
+    ]);
   });
 });
 
@@ -136,14 +132,12 @@ describe("finishEditing", () => {
       edit(
         { type: "field", patch: { name: "  Jan  " } },
         { type: "bonus", id: "unik", points: 10 },
-        { type: "talent", index: 0, name: " Szybki " },
-        { type: "addWeapon" },
+        { type: "talent", id: "twardziel" },
       ),
     );
     expect(done.name).toBe("Jan");
     expect(done.skills).toContainEqual({ id: "unik", value: 50, ticked: true });
-    expect(done.talentIds).toEqual(["Szybki"]);
-    expect(done.weapons).toEqual([]);
+    expect(done.talentIds).toEqual(["twardziel"]);
   });
 });
 
@@ -201,34 +195,55 @@ describe("core characteristic", () => {
     type: "field",
     patch: { coreCharacteristic: key },
   });
-  const roll: EditorAction = { type: "characteristic", key: "ZR", value: 90 };
   const sheet = edit().original;
 
+  it("raises the chosen one to 90", () => {
+    expect(edit(core("ZR")).character.characteristics.ZR).toBe(90);
+  });
+
+  it("never lowers a higher value", () => {
+    const start = character();
+    start.characteristics.ZR = 95;
+    const state = editorReducer(startEditing(start), core("ZR"));
+    expect(state.character.characteristics.ZR).toBe(95);
+  });
+
+  it("raises a value rolled in an earlier version", () => {
+    const state = startEditing(
+      character({
+        coreCharacteristic: "ZR",
+        coreOriginal: 55,
+        characteristics: { ...character().characteristics, ZR: 75 },
+      }),
+    );
+    expect(state.character.characteristics.ZR).toBe(90);
+    expect(state.original.ZR).toBe(55);
+  });
+
   it("restores the sheet's value when another one is chosen", () => {
-    const state = edit(core("ZR"), roll, core("KON"));
-    expect(state.character.characteristics).toEqual(sheet);
+    const state = edit(core("ZR"), core("KON"));
+    expect(state.character.characteristics).toEqual({ ...sheet, KON: 90 });
   });
 
   it("restores it after saving and editing again", () => {
     const saved = finishEditing(
-      edit(core("ZR"), roll, { type: "bonus", id: "majetnosc", points: 5 }),
+      edit(core("ZR"), { type: "bonus", id: "majetnosc", points: 5 }),
     );
     const state = startEditing(saved);
     expect(state.original.ZR).toBe(sheet.ZR);
     expect(state.character.characteristics.ZR).toBe(90);
     expect(editorReducer(state, core("KON")).character.characteristics).toEqual(
-      sheet,
+      { ...sheet, KON: 90 },
     );
   });
 
   it("lets a skill at its base follow the characteristic back", () => {
     const start = character({ skills: [] });
     const saved = finishEditing(
-      [
-        core("ZR"),
-        roll,
-        { type: "bonus", id: "unik", points: 10 } as const,
-      ].reduce(editorReducer, startEditing(start)),
+      [core("ZR"), { type: "bonus", id: "unik", points: 10 } as const].reduce(
+        editorReducer,
+        startEditing(start),
+      ),
     );
     const state = editorReducer(startEditing(saved), core("KON"));
     expect(sheetValue(state, "unik")).toBe(Math.floor(sheet.ZR / 2));

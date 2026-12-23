@@ -10,7 +10,7 @@ function Tracker({
   max,
 }: {
   label: string;
-  current: number;
+  current: number | string;
   max?: number;
 }) {
   return (
@@ -66,7 +66,8 @@ export function TrackersCard({
           />
           <Tracker
             label="Szczęście"
-            current={character.currentLuck ?? character.luck}
+            // Rolled at the table: an empty box until then.
+            current={character.currentLuck ?? (character.luck || "—")}
           />
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
