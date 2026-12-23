@@ -2,9 +2,11 @@ import type { Characteristics, SkillValue } from "./character";
 import { findSkill, skillBase, SKILLS } from "./rules/skills";
 
 // The Call of Cthulhu → Pulp Cthulhu upgrade: the sheet's skills as plain
-// values, the archetype's bonus points on top, and the Pulp rolls.
+// values, the raised core characteristic and the archetype's bonus points.
 
 export const ARCHETYPE_POINTS = 100;
+/** A Pulp archetype raises its core characteristic to this. */
+export const PULP_CORE_VALUE = 90;
 
 /** Values the editor works with: every printed skill plus specializations, by id. */
 export type SkillValues = Record<string, number>;
@@ -88,17 +90,4 @@ export function specializationId(baseId: string, name: string): string {
 /** The label a specialization shows: "Nauka (Chemia)". */
 export function specializationLabel(baseId: string, name: string): string {
   return `${findSkill(baseId)?.name ?? baseId} (${name.trim()})`;
-}
-
-const die = (sides: number, random: () => number) =>
-  1 + Math.floor(random() * sides);
-
-/** Pulp Luck: (2K6 + 6) × 5. */
-export function rollPulpLuck(random = Math.random): number {
-  return (die(6, random) + die(6, random) + 6) * 5;
-}
-
-/** A Pulp archetype's core characteristic: (1K6 + 13) × 5. */
-export function rollCoreCharacteristic(random = Math.random): number {
-  return (die(6, random) + 13) * 5;
 }

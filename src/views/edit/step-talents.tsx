@@ -1,77 +1,79 @@
-import { DiceFiveIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 
-import { NumberInput } from "@/components/number-input";
+import { TalentList } from "@/components/talent-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { TALENT_SLOTS } from "@/lib/character-editor";
-import { rollPulpLuck } from "@/lib/conversion";
+import { findArchetype } from "@/lib/rules/archetypes";
 import { cocHp, pulpHp } from "@/lib/rules/derived";
+import { findTalent, type TalentDef } from "@/lib/rules/talents";
 
 import type { StepProps } from "./editor-props";
 
 export function StepTalents({ state, dispatch }: StepProps) {
   const { character } = state;
-  const slots = Math.max(TALENT_SLOTS, character.talentIds.length);
+  const chosen = character.talentIds;
+  const full = chosen.length >= TALENT_SLOTS;
+  const archetype = findArchetype(character.archetypeId);
+
+  function action(talent: TalentDef) {
+    const picked = chosen.includes(talent.id);
+    return (
+      <Button
+        size="sm"
+        variant={picked ? "default" : "outline"}
+        aria-pressed={picked}
+        aria-label={`Talent ${talent.name}`}
+        disabled={!picked && full}
+        onClick={() => dispatch({ type: "talent", id: talent.id })}
+      >
+        {picked ? "Wybrany" : "Wybierz"}
+      </Button>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-muted-foreground">
+        Bohater Pulp ma {TALENT_SLOTS} talenty.
+        {archetype && ` ${archetype.name}: ${archetype.talents}.`}
+      </p>
+      <div
+        className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex flex-wrap items-center gap-2 rounded-lg border-2 border-navy bg-card px-4 py-2 shadow-[3px_3px_0_var(--navy)] sm:top-[calc(5rem+env(safe-area-inset-top))]"
+        aria-live="polite"
+      >
+        <span className="pulp-label text-navy uppercase">
+          Wybrane {chosen.length}/{TALENT_SLOTS}
+        </span>
+        {chosen.map((id) => {
+          const name = findTalent(id)?.name ?? id;
+          return (
+            <Button
+              key={id}
+              size="sm"
+              variant="outline"
+              aria-label={`Usuń talent ${name}`}
+              onClick={() => dispatch({ type: "talent", id })}
+            >
+              {name}
+              <XIcon data-icon="inline-end" />
+            </Button>
+          );
+        })}
+      </div>
+      <TalentList action={action} />
       <Card>
-        <CardContent className="flex flex-col gap-3">
-          <h2 className="pulp-heading text-xl">Talenty</h2>
-          <p className="text-muted-foreground">
-            Bohater Pulp ma {TALENT_SLOTS} talenty. Wpisz ich nazwy z
-            podręcznika.
+        <CardContent className="flex flex-col gap-1">
+          <h2 className="pulp-heading text-xl">Punkty Wytrzymałości</h2>
+          <p className="font-display text-2xl font-bold">
+            {pulpHp(character.characteristics)}{" "}
+            <span className="text-base font-normal text-muted-foreground">
+              (w Zewie {cocHp(character.characteristics)})
+            </span>
           </p>
-          {Array.from({ length: slots }, (_, index) => (
-            <Field key={index}>
-              <FieldLabel>Talent {index + 1}</FieldLabel>
-              <Input
-                value={character.talentIds[index] ?? ""}
-                onChange={(event) =>
-                  dispatch({ type: "talent", index, name: event.target.value })
-                }
-              />
-            </Field>
-          ))}
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <h2 className="pulp-heading text-xl">Szczęście i wytrzymałość</h2>
-          <Field>
-            <FieldLabel>Szczęście w Pulp: (2K6+6)×5</FieldLabel>
-            <div className="flex gap-2">
-              <NumberInput
-                className="w-28"
-                value={character.luck}
-                onValueChange={(luck) =>
-                  dispatch({ type: "field", patch: { luck } })
-                }
-              />
-              <Button
-                variant="outline"
-                onClick={() =>
-                  dispatch({ type: "field", patch: { luck: rollPulpLuck() } })
-                }
-              >
-                <DiceFiveIcon data-icon="inline-start" weight="bold" />
-                Rzuć 2K6+6
-              </Button>
-            </div>
-          </Field>
-          <Field>
-            <FieldLabel>Punkty Wytrzymałości</FieldLabel>
-            <p className="font-display text-2xl font-bold">
-              {pulpHp(character.characteristics)}{" "}
-              <span className="text-base font-normal text-muted-foreground">
-                (w Zewie {cocHp(character.characteristics)})
-              </span>
-            </p>
-            <FieldDescription>
-              W Pulp liczone jako (KON+BC)/5, przeliczają się same.
-            </FieldDescription>
-          </Field>
+          <p className="text-sm text-muted-foreground">
+            W Pulp liczone jako (KON+BC)/5, przeliczają się same.
+          </p>
         </CardContent>
       </Card>
     </div>

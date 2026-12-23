@@ -4,8 +4,6 @@ import {
   bonusSpent,
   buildSkills,
   printedValues,
-  rollCoreCharacteristic,
-  rollPulpLuck,
   specializationId,
   specializationLabel,
   specializations,
@@ -54,20 +52,5 @@ describe("specializations", () => {
     );
     expect(specializationLabel("nauka", " Chemia ")).toBe("Nauka (Chemia)");
     expect(specializationLabel("nieznana", "X")).toBe("nieznana (X)");
-  });
-});
-
-describe("Pulp rolls", () => {
-  it("roll Luck as (2K6+6)×5", () => {
-    expect(rollPulpLuck(() => 0)).toBe(40);
-    expect(rollPulpLuck(() => 0.999)).toBe(90);
-  });
-  it("roll a core characteristic as (1K6+13)×5", () => {
-    expect(rollCoreCharacteristic(() => 0)).toBe(70);
-    expect(rollCoreCharacteristic(() => 0.999)).toBe(95);
-  });
-  it("default to Math.random within range", () => {
-    expect(rollPulpLuck()).toBeGreaterThanOrEqual(40);
-    expect(rollCoreCharacteristic()).toBeLessThanOrEqual(95);
   });
 });

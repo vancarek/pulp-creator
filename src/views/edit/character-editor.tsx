@@ -19,7 +19,6 @@ import { cn } from "@/lib/utils";
 
 import { StepArchetype } from "./step-archetype";
 import { StepBonus } from "./step-bonus";
-import { StepStory } from "./step-story";
 import { StepTalents } from "./step-talents";
 
 // Only the Pulp upgrade: the Call of Cthulhu values come ready from the keeper's
@@ -28,7 +27,6 @@ const STEPS = [
   { title: "Archetyp", Step: StepArchetype },
   { title: "Punkty archetypu", Step: StepBonus },
   { title: "Talenty", Step: StepTalents },
-  { title: "Historia", Step: StepStory },
 ];
 
 export function CharacterEditor({ character }: { character: Character }) {

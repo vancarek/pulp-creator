@@ -26,10 +26,11 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   // The CoC sheet's values are the keeper's: no step to retype them.
   await expect(page.getByRole("button", { name: /Karta Zewu/ })).toHaveCount(0);
 
-  // 1. Archetype and its core characteristic.
-  await page.getByRole("combobox").first().click();
-  await page.getByRole("option", { name: "Bojownik o sprawę" }).click();
-  await expect(page.getByText("KON w Pulp (na karcie Zewu: 55)")).toBeVisible();
+  // 1. Archetype: its core characteristic goes up to 90 by itself.
+  await page
+    .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
+    .click();
+  await expect(page.getByText("KON w Pulp: 90")).toBeVisible();
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 2. The archetype's 100 points.
@@ -38,8 +39,9 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await expect(page.getByText("90/100")).toBeVisible();
   await page.getByRole("button", { name: "Dalej" }).click();
 
-  // 3. Talents.
-  await page.getByLabel("Talent 1").fill("Żelazna wola");
+  // 3. Talents, the last step: no luck roll, no story.
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
   await page.getByRole("button", { name: "Zapisz" }).click();
 
   await expect(page).toHaveURL(/\/p\/przyklad$/);
@@ -49,7 +51,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
     .filter({ hasText: "Historia (05%)" });
   await expect(historia).toContainText("50");
   await page.getByRole("tab", { name: "Historia" }).click();
-  await expect(page.getByText("Żelazna wola")).toBeVisible();
+  await expect(page.getByText("Silna Wola")).toBeVisible();
 
   // Editing again doesn't grant the points a second time.
   await page.getByRole("link", { name: "Edytuj" }).click();
@@ -64,5 +66,5 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
     page.getByRole("button", { name: "Wróć do wersji od MG" }),
   ).toHaveCount(0);
   await page.getByRole("tab", { name: "Historia" }).click();
-  await expect(page.getByText("Żelazna wola")).toHaveCount(0);
+  await expect(page.getByText("Silna Wola")).toHaveCount(0);
 });

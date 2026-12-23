@@ -72,7 +72,8 @@ a repo aplikacji jest publiczne. Pełne opisy mogą leżeć w `pulp-data`.
 ## Ścieżki tworzenia postaci
 
 **Konwersja z Zewu (MG przepisuje z papieru):** formularz cech i umiejętności, potem wybór archetypu
-i cechy głównej, punkty z archetypu, talenty, przeliczenie PW i Szczęścia według zasad Pulp.
+(rośnie sama do 90), punkty z archetypu, talenty, przeliczenie PW według zasad Pulp. Szczęście
+gracze rzucają na sesji; historię i ekwipunek wpisują wtedy sami.
 
 **Nowa postać:** kreator krok po kroku: koncept → archetyp → cechy (rzut w aplikacji albo wpisanie)
 → profesja → umiejętności (licznik punktów) → talenty → historia → portret → podsumowanie.
@@ -112,9 +113,9 @@ Edycja tylko online.
    widok karty w stylu polskiej karty postaci (shadcn + Base UI), druk do PDF, PWA, CI/CD z maat-core,
    postać przykładowa.
    1a. **Portret i edycja** ✅: wybór portretu (6 placeholderów, zajęte przez inne postacie są
-   niedostępne) i edytor „Z Zewu do Pulp” w 6 krokach: karta Zewu, umiejętności i specjalizacje,
-   archetyp z cechą główną (rzut 1K6+13), 100 punktów archetypu, talenty i Szczęście (rzut 2K6+6),
-   historia, uzbrojenie i dobytek. Zmiany zapisują się lokalnie w IndexedDB, do czasu etapu 2.
+   niedostępne) i edytor „Z Zewu do Pulp” w 3 krokach: archetyp z cechą główną (rośnie do 90),
+   100 punktów archetypu, talenty z listy. Zmiany zapisują się lokalnie w IndexedDB, do czasu
+   etapu 2.
 2. **Dane i hasła:** repo `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem, odczyt i zapis
    przez API GitHuba, link podglądu, portrety z repo.
 3. **Konwersja z Zewu:** formularz przepisywania karty i przeliczenia Pulp.
