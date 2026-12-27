@@ -92,7 +92,8 @@ export function Description({ archetype }: { archetype: ArchetypeDef }) {
       </p>
       {archetype.coreOptions.length > 1 && (
         <p className="pulp-label text-navy">
-          Dwie cechy do wyboru: główną wskażesz w następnym kroku.
+          Ten archetyp ma dwie cechy do wyboru: główną wskażesz w następnym
+          kroku.
         </p>
       )}
     </>
