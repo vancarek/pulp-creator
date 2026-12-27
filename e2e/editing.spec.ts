@@ -100,7 +100,7 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openCharacter(page, "harvey-smith");
-  await page.getByRole("link", { name: "Przejdź do Pulpa" }).click();
+  await page.getByRole("link", { name: "Czas na Pulp!" }).click();
   const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
   await expect(panel).toContainText("Wybierz archetyp");
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();

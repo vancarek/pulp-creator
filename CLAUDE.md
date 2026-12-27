@@ -87,7 +87,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   ready-made ones and no placeholder picture.
 - An investigator is a Pulp one once they have an archetype (`src/lib/pulp.ts`);
   until then the sheet is the 1920s Call of Cthulhu one.
-- "Kopiuj link" carries a changed sheet, minus the portrait, in the link's hash
+- "Link" carries a changed sheet, minus the portrait, in the link's hash
   (`src/lib/share-link.ts`).
 
 ## Workflow Rules

@@ -51,18 +51,24 @@ test("a veteran is a 1920s investigator until upgraded", async ({ page }) => {
   await openCharacter(page, "harvey-smith");
   await expect(page.getByText("1920", { exact: true })).toBeVisible();
   await expect(page.getByText("Archetyp", { exact: true })).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: "Przejdź do Pulpa" }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Czas na Pulp!" })).toBeVisible();
 });
 
 test("a changed sheet travels in its link", async ({ page }) => {
+  // The clipboard itself can't be read in every browser.
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = (text) => {
+      document.body.dataset.copied = text;
+      return Promise.resolve();
+    };
+  });
   await openCharacter(page, "przyklad");
   await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
   await expect(page.getByRole("img", { name: /^Portret:/ })).toBeVisible();
-  await page.getByRole("button", { name: "Kopiuj link" }).click();
-  const url = await page.getByLabel("Link do karty").inputValue();
-  expect(url).toContain("#karta=");
+  await page.getByRole("button", { name: "Link", exact: true }).click();
+  const body = page.locator("body");
+  await expect(body).toHaveAttribute("data-copied", /#karta=/);
+  const url = (await body.getAttribute("data-copied"))!;
   await page.goto(url);
   await expect(page.getByText("Podgląd karty z linku")).toBeVisible();
   await expect(

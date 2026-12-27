@@ -57,7 +57,7 @@ i do eksportu, żeby MG miał materiał na wstęp.
 
 ### 5. Eksport
 
-„Kopiuj link” z kartą w środku (jest), plus **kopiuj jako tekst** do wysłania MG.
+„Link” z kartą w środku (jest), plus **kopiuj jako tekst** do wysłania MG.
 Pobieranie PDF przez pdf-lib tylko jeśli druk z przeglądarki nie wystarczy.
 
 ### 6. Ściągawka na sesję

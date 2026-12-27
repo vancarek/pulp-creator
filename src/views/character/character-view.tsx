@@ -1,5 +1,6 @@
 import {
   ArrowCounterClockwiseIcon,
+  LightningIcon,
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
@@ -118,21 +119,25 @@ function OwnSheet({ slug }: { slug: string }) {
         onPortraitChange={changePortrait}
         actions={
           <>
-            <Link
-              to="edytuj"
-              className={buttonVariants({
-                variant: "outline",
-                className: "h-11 px-2 max-sm:flex-1",
-              })}
-            >
-              <PencilSimpleIcon data-icon="inline-start" weight="bold" />
-              {isPulp(shown) ? "Edytuj" : "Przejdź do Pulpa"}
-            </Link>
             <ShareButton
               key={shown.updatedAt}
               character={shown}
               changed={changed}
             />
+            <Link
+              to="edytuj"
+              className={buttonVariants({
+                variant: "outline",
+                className: "h-11 flex-auto px-3 sm:flex-none",
+              })}
+            >
+              {isPulp(shown) ? (
+                <PencilSimpleIcon weight="bold" />
+              ) : (
+                <LightningIcon weight="fill" />
+              )}
+              {isPulp(shown) ? "Edytuj" : "Czas na Pulp!"}
+            </Link>
           </>
         }
       />
