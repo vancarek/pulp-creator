@@ -22,7 +22,8 @@ function Tracker({
   return (
     <div className="flex flex-col rounded-sm border-2 border-ink/30 bg-card px-3 py-2">
       <span className="pulp-label text-xs text-navy uppercase">{label}</span>
-      <span className="font-display text-3xl font-bold tabular-nums">
+      {/* As tall as a line of digits, so an icon sits where a number would. */}
+      <span className="flex h-9 items-baseline font-display text-3xl font-bold tabular-nums">
         {current}
         {max !== undefined && (
           <span className="text-lg text-muted-foreground">/{max}</span>
@@ -74,7 +75,7 @@ export function TrackersCard({
                 weight="duotone"
                 role="img"
                 aria-label="jeszcze nie wylosowane"
-                className="size-7 text-clover"
+                className="size-7 self-center text-clover"
               />
             ))
           }
