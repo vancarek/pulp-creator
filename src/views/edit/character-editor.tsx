@@ -1,5 +1,6 @@
 import {
   ArrowLeftIcon,
+  CaretLeftIcon,
   CaretRightIcon,
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
@@ -185,6 +186,17 @@ export function CharacterEditor({
             >
               <FloppyDiskIcon data-icon="inline-start" weight="bold" />
               Zapisz
+            </Button>
+          )}
+          {/* The arrow alone, so three buttons fit a narrow phone. */}
+          {step > 0 && (
+            <Button
+              variant="outline"
+              aria-label="Wstecz"
+              className="size-12 border-2 border-chrome-foreground bg-transparent text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground"
+              onClick={() => go(step - 1)}
+            >
+              <CaretLeftIcon weight="bold" className="size-6" />
             </Button>
           )}
           {last ? (

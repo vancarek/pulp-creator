@@ -31,6 +31,8 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
     .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
     .click();
   await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Wstecz" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
 
   // 2. Its core characteristic goes up to 90 by itself.
   await expect(
