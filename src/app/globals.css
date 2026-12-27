@@ -241,7 +241,7 @@
       100% 100%;
   }
 
-  /* A solid cream edge around a title, shown by setting --halo. Stacked
+  /* A solid edge around a title, shown by setting --halo. Stacked
      shadows rather than a text stroke, which leaves specks inside letters. */
   .pulp-halo {
     text-shadow:

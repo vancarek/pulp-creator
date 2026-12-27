@@ -101,7 +101,7 @@ export function PosterCard({
         >
           <h2
             className={cn(
-              "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+              "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--other)] group-focus-visible:[--halo:var(--other)] group-active:[--halo:var(--other)]",
               row && "tracking-normal",
             )}
           >
