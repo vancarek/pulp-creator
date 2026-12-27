@@ -60,7 +60,7 @@ export function PosterCard({
       >
         {/* Centred on the medallion, wherever it sits. */}
         <Sunburst
-          x={row ? 60 : "50%"}
+          x={row ? 52 : "50%"}
           y={row ? "50%" : 48}
           className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
         />
@@ -89,6 +89,7 @@ export function PosterCard({
           <span
             className={cn(
               "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
+              row && "rounded-xl px-3 py-1 text-sm",
               AFTER_RAYS,
             )}
           >

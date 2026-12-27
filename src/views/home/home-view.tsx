@@ -7,7 +7,7 @@ import { characterStore } from "@/lib/character-store";
 import { findArchetype } from "@/lib/rules/archetypes";
 
 // What each veteran did back then, in turn: the cards shouldn't all say it alike.
-const BACK_THEN = ["Kiedyś", "Niegdyś", "Ongiś", "Dawniej"];
+const BACK_THEN = ["Dawniej", "Niegdyś", "Ongiś", "Kiedyś"];
 
 export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
@@ -46,7 +46,7 @@ export function HomeView() {
                 ]
                   .filter(Boolean)
                   .join(" · ")}
-                medallionClassName="size-24 overflow-hidden"
+                medallionClassName="size-20 overflow-hidden"
                 medallion={<Portrait character={character} size="sm" />}
               />
             </li>
