@@ -14,7 +14,7 @@ import {
   PickButton,
 } from "./archetype-details";
 
-/** Design 2: one poster at a time, turned with a finger. */
+/** One poster at a time, turned with a finger or the arrows under it. */
 export function ArchetypeCarousel({
   shown,
   chosen,
@@ -32,29 +32,6 @@ export function ArchetypeCarousel({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <div className="flex items-center justify-center gap-4">
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Poprzedni archetyp"
-          disabled={current === 0}
-          onClick={() => turn(-1)}
-        >
-          <CaretLeftIcon weight="bold" />
-        </Button>
-        <span className="pulp-label text-lg text-navy">
-          {current + 1} z {shown.length}
-        </span>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Następny archetyp"
-          disabled={current === shown.length - 1}
-          onClick={() => turn(1)}
-        >
-          <CaretRightIcon weight="bold" />
-        </Button>
-      </div>
       <ul
         ref={track}
         onScroll={(event) =>
@@ -91,6 +68,30 @@ export function ArchetypeCarousel({
           </li>
         ))}
       </ul>
+      {/* Under the cards, and in reach however long the one in front is. */}
+      <div className="sticky bottom-[calc(4.3rem+env(safe-area-inset-bottom))] z-[5] -mx-4 flex items-center justify-center gap-4 bg-paper py-2">
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Poprzedni archetyp"
+          disabled={current === 0}
+          onClick={() => turn(-1)}
+        >
+          <CaretLeftIcon weight="bold" />
+        </Button>
+        <span className="pulp-label text-lg text-navy">
+          {current + 1} z {shown.length}
+        </span>
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Następny archetyp"
+          disabled={current === shown.length - 1}
+          onClick={() => turn(1)}
+        >
+          <CaretRightIcon weight="bold" />
+        </Button>
+      </div>
     </div>
   );
 }

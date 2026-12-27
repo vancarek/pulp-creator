@@ -90,7 +90,7 @@ export function Description({ archetype }: { archetype: ArchetypeDef }) {
   );
 }
 
-/** What every design of the list is given. */
+/** What the list of archetypes is given. */
 export type ArchetypeListProps = {
   shown: ArchetypeDef[];
   chosen: string | undefined;

@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 import { ArchetypeFacts, CoreFilter } from "@/components/archetype-list";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { CharacteristicKey } from "@/lib/character";
 import { ARCHETYPE_POINTS, PULP_CORE_VALUE } from "@/lib/conversion";
@@ -12,26 +11,12 @@ import {
 } from "@/lib/rules/archetypes";
 
 import { ArchetypeCarousel } from "./archetype-carousel";
-import { ArchetypePosters } from "./archetype-posters";
-import { ArchetypeTiles } from "./archetype-tiles";
 import type { StepProps } from "./editor-props";
-
-const DESIGNS = [
-  { id: "1", name: "Kafelki", List: ArchetypeTiles },
-  { id: "2", name: "Karuzela", List: ArchetypeCarousel },
-  { id: "3", name: "Listy", List: ArchetypePosters },
-];
-const DESIGN_KEY = "pulp-creator:archetype-design";
 
 export function StepArchetype({ state, dispatch }: StepProps) {
   const [core, setCore] = useState<CharacteristicKey | null>(null);
   const shown = archetypesWith(core);
   const chosen = findArchetype(state.character.archetypeId);
-  // TEMPORARY: three designs to try, one of them to stay.
-  const [design, setDesign] = useState(
-    () => localStorage.getItem(DESIGN_KEY) ?? "1",
-  );
-  const List = (DESIGNS.find((d) => d.id === design) ?? DESIGNS[0]).List;
 
   function select(archetype: ArchetypeDef) {
     const [first, ...others] = archetype.coreOptions;
@@ -53,29 +38,14 @@ export function StepArchetype({ state, dispatch }: StepProps) {
         główną, którą podnosimy do {PULP_CORE_VALUE}.
       </p>
       <CoreFilter value={core} onChange={setCore} />
-      <div
-        role="group"
-        aria-label="Wygląd listy (test)"
-        className="flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-navy/50 p-2"
-      >
-        <span className="pulp-label text-navy">Test:</span>
-        {DESIGNS.map((d) => (
-          <Button
-            key={d.id}
-            size="sm"
-            variant={d.id === design ? "default" : "outline"}
-            aria-pressed={d.id === design}
-            onClick={() => {
-              localStorage.setItem(DESIGN_KEY, d.id);
-              setDesign(d.id);
-            }}
-          >
-            {d.id} · {d.name}
-          </Button>
-        ))}
-      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
-        <List shown={shown} chosen={chosen?.id} onSelect={select} />
+        {/* A filter starts the turning over. */}
+        <ArchetypeCarousel
+          key={core}
+          shown={shown}
+          chosen={chosen?.id}
+          onSelect={select}
+        />
         <section
           aria-label="Szczegóły archetypu"
           aria-live="polite"

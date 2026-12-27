@@ -1,12 +1,6 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { openCharacter } from "./utils";
-
-/** Opens an archetype's description and picks it. */
-async function pick(page: Page, name: string) {
-  await page.getByRole("button", { name: new RegExp(`^${name}`) }).click();
-  await page.getByRole("button", { name: `Wybierz: ${name}` }).click();
-}
 
 test("an uploaded portrait shows on the sheet until removed", async ({
   page,
@@ -33,7 +27,9 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Karta Zewu/ })).toHaveCount(0);
 
   // 1. Archetype.
-  await pick(page, "Bojownik o sprawę");
+  await page
+    .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
+    .click();
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 2. Its core characteristic goes up to 90 by itself.
@@ -89,7 +85,7 @@ test("a choice of two characteristics is made on its own step", async ({
 }) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
-  await pick(page, "Awanturnik");
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
   const looks = page.getByRole("button", { name: /^Wygląd/ });
   await expect(looks).toHaveAttribute("aria-pressed", "false");
@@ -105,12 +101,11 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
   await page.getByRole("link", { name: "Czas na Pulp!" }).click();
   const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
   await expect(panel).toContainText("Wybierz archetyp");
-  await pick(page, "Awanturnik");
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await expect(panel).toContainText("Sugerowane zawody");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(panel).toBeHidden();
-  await page.getByRole("button", { name: /^Uczony/ }).click();
   await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
   const dialog = page.getByRole("dialog", { name: "Uczony" });
   await expect(dialog).toContainText("Sugerowane przymioty");
@@ -121,7 +116,7 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
 test("unsaved choices survive a reload", async ({ page }) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
-  await pick(page, "Awanturnik");
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
   const looks = page.getByRole("button", { name: /^Wygląd/ });
   await looks.click();
