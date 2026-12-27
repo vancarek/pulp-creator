@@ -51,19 +51,19 @@ export function TrackersCard({
           label="Punkty Wytrzymałości"
           current={character.currentHp ?? derived.hp}
           max={derived.hp}
-          note={`(KON + BC) : ${isPulp(character) ? 5 : 10}, w dół`}
+          note={`(KON + BC) / ${isPulp(character) ? 5 : 10}`}
         />
         <Tracker
           label="Punkty Poczytalności"
           current={character.currentSanity ?? derived.sanity}
           max={derived.maxSanity}
-          note="Na start tyle co MOC, najwyżej 99 − Mity Cthulhu"
+          note="Na start tyle co MOC"
         />
         <Tracker
           label="Punkty Magii"
           current={character.currentMp ?? derived.mp}
           max={derived.mp}
-          note="MOC : 5, w dół"
+          note="MOC / 5"
         />
         <Tracker
           label="Szczęście"
