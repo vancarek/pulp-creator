@@ -6,7 +6,7 @@ import { isPulp } from "@/lib/pulp";
 import { findTalent } from "@/lib/rules/talents";
 
 function Empty() {
-  return <p className="text-muted-foreground">Jeszcze nic tu nie ma.</p>;
+  return <p className="text-muted-foreground">—</p>;
 }
 
 export function Possessions({ character }: { character: Character }) {
