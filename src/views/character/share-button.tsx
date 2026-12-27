@@ -34,17 +34,25 @@ export function ShareButton({
 
   return (
     <>
-      <Button variant="accent" onClick={() => void share()}>
+      <Button
+        variant="accent"
+        className="h-11 px-2 max-sm:flex-1"
+        onClick={() => void share()}
+      >
         <LinkIcon data-icon="inline-start" weight="bold" />
         Kopiuj link
       </Button>
       {shared && (
-        <div className="flex basis-full flex-col gap-1">
-          <p role="status" className="pulp-label text-center text-navy">
+        <div className="order-first flex basis-full flex-col gap-1">
+          <p
+            role="status"
+            className="pulp-label text-center text-chrome-foreground"
+          >
             {shared.copied ? "Link skopiowany" : "Skopiuj link z pola"}
           </p>
           <Input
             readOnly
+            className="bg-popover text-popover-foreground"
             aria-label="Link do karty"
             value={shared.url}
             onFocus={(event) => event.target.select()}

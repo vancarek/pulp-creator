@@ -2,11 +2,9 @@ import {
   ArrowCounterClockwiseIcon,
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 
-import { routes } from "@/app/routes";
-import { BackLink } from "@/components/back-link";
 import { CharacterSheet } from "@/components/character-sheet";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -16,19 +14,25 @@ import { isPulp } from "@/lib/pulp";
 import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
 
 import { ShareButton } from "./share-button";
+import { SheetFooter } from "./sheet-footer";
 
 export function CharacterView() {
   const { slug = "" } = useParams();
   const { hash } = useLocation();
+  return hash.startsWith(SHARE_PREFIX) ? (
+    <SharedSheet hash={hash} />
+  ) : (
+    <OwnSheet key={slug} slug={slug} />
+  );
+}
+
+/** A view with nothing to show but why, and the way back. */
+function Notice({ children }: { children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 max-sm:pb-16">
-      <BackLink to={routes.investigators} label="Wróć" atBottom />
-      {hash.startsWith(SHARE_PREFIX) ? (
-        <SharedSheet hash={hash} />
-      ) : (
-        <OwnSheet key={slug} slug={slug} />
-      )}
-    </section>
+    <div className="flex flex-col gap-3">
+      {children}
+      <SheetFooter />
+    </div>
   );
 }
 
@@ -36,17 +40,20 @@ export function CharacterView() {
 function SharedSheet({ hash }: { hash: string }) {
   const character = useAsync(() => fromShareHash(hash), [hash]);
 
-  if (character.status === "loading") return <p>Wczytywanie…</p>;
+  if (character.status === "loading") {
+    return <Notice>Wczytywanie…</Notice>;
+  }
   if (character.status !== "ok" || !character.data) {
-    return <p>Ten link do karty jest uszkodzony.</p>;
+    return <Notice>Ten link do karty jest uszkodzony.</Notice>;
   }
   return (
-    <>
+    <div className="flex flex-col gap-3">
       <p className="pulp-label text-center text-navy">
         Podgląd karty z linku, bez portretu i bez możliwości zmian.
       </p>
       <CharacterSheet character={character.data} />
-    </>
+      <SheetFooter />
+    </div>
   );
 }
 
@@ -80,35 +87,51 @@ function OwnSheet({ slug }: { slug: string }) {
     setVersion((n) => n + 1);
   }
 
-  if (character.status === "loading") return <p>Wczytywanie…</p>;
-  if (character.status === "error") {
-    return <p className="text-destructive">{character.error}</p>;
+  if (character.status === "loading") {
+    return <Notice>Wczytywanie…</Notice>;
   }
-  if (!shown) return <p>Nie ma postaci „{slug}”.</p>;
+  if (character.status === "error") {
+    return (
+      <Notice>
+        <p className="text-destructive">{character.error}</p>
+      </Notice>
+    );
+  }
+  if (!shown) return <Notice>Nie ma postaci „{slug}”.</Notice>;
 
   const changed =
     edited !== null || (customized.status === "ok" && customized.data);
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-end gap-2 max-sm:*:flex-auto max-sm:*:px-2 print:hidden">
-        <Link to="edytuj" className={buttonVariants({ variant: "outline" })}>
+      {changed && (
+        <Button
+          variant="outline"
+          className="self-end print:hidden"
+          onClick={reset}
+        >
+          <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+          Wróć do wersji od MG
+        </Button>
+      )}
+      <CharacterSheet character={shown} onPortraitChange={changePortrait} />
+      <SheetFooter>
+        <Link
+          to="edytuj"
+          className={buttonVariants({
+            variant: "outline",
+            className: "h-11 px-2 max-sm:flex-1",
+          })}
+        >
           <PencilSimpleIcon data-icon="inline-start" weight="bold" />
           {isPulp(shown) ? "Edytuj" : "Przejdź do Pulpa"}
         </Link>
-        {changed && (
-          <Button variant="outline" onClick={reset}>
-            <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-            Wróć do wersji od MG
-          </Button>
-        )}
         <ShareButton
           key={shown.updatedAt}
           character={shown}
           changed={changed}
         />
-      </div>
-      <CharacterSheet character={shown} onPortraitChange={changePortrait} />
+      </SheetFooter>
     </div>
   );
 }
