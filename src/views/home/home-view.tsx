@@ -9,7 +9,13 @@ import { findArchetype } from "@/lib/rules/archetypes";
 // What each veteran did back then, in turn: the cards shouldn't all say it alike.
 const BACK_THEN = ["Dawniej", "Niegdyś", "Ongiś", "Kiedyś"];
 
-const NOWADAYS = ["A dzisiaj?", "A teraz?", "A obecnie?", "Co dziś?"];
+// The card asks about today, or answers once there is an archetype.
+const NOWADAYS = [
+  { word: "Dzisiaj", question: "A dzisiaj?" },
+  { word: "Teraz", question: "A teraz?" },
+  { word: "Obecnie", question: "A obecnie?" },
+  { word: "Dziś", question: "Co dziś?" },
+];
 
 export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
@@ -37,26 +43,31 @@ export function HomeView() {
       )}
       {characters.status === "ok" && (
         <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2">
-          {characters.data.map((character, index) => (
-            <li key={character.slug} className="flex">
-              <PosterCard
-                to={routes.character(character.slug)}
-                frame={NAVY_FRAME}
-                row
-                followUp={NOWADAYS[index % NOWADAYS.length]}
-                title={character.name}
-                action={[
-                  character.occupation &&
-                    `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`,
-                  findArchetype(character.archetypeId)?.name,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-                medallionClassName="size-20 overflow-hidden"
-                medallion={<InvestigatorBadge character={character} />}
-              />
-            </li>
-          ))}
+          {characters.data.map((character, index) => {
+            const nowadays = NOWADAYS[index % NOWADAYS.length];
+            const archetype = findArchetype(character.archetypeId);
+            return (
+              <li key={character.slug} className="flex">
+                <PosterCard
+                  to={routes.character(character.slug)}
+                  frame={NAVY_FRAME}
+                  row
+                  followUp={
+                    archetype
+                      ? `${nowadays.word} ${archetype.name.toLowerCase()}`
+                      : nowadays.question
+                  }
+                  title={character.name}
+                  action={
+                    character.occupation &&
+                    `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`
+                  }
+                  medallionClassName="size-20 overflow-hidden"
+                  medallion={<InvestigatorBadge character={character} />}
+                />
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
