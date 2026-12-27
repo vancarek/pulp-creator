@@ -143,8 +143,8 @@ function OwnSheet({ slug }: { slug: string }) {
                     "h-12 flex-auto gap-2 bg-pulp-red px-3 text-lg text-chrome-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
                 })}
               >
-                <span className="pulp-logo text-2xl leading-none normal-case">
-                  Czas na Pulp!
+                <span className="pulp-logo text-xl leading-none">
+                  <b>C</b>zas <b>n</b>a <b>P</b>ulp!
                 </span>
               </Link>
             )}
