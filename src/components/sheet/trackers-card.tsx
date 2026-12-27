@@ -74,7 +74,7 @@ export function TrackersCard({
                 weight="duotone"
                 role="img"
                 aria-label="jeszcze nie wylosowane"
-                className="size-9 text-clover"
+                className="size-7 text-clover"
               />
             ))
           }
