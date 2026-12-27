@@ -93,6 +93,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* A column as tall as the screen, so the page frame can fill what the
+     header leaves. */
+  #root {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
   body {
     @apply bg-background font-sans text-foreground antialiased;
     /* The sheet's sunburst sits behind everything, see body::before. */
@@ -148,21 +156,23 @@
     paint-order: stroke fill;
   }
 
-  /* The speed lines either side of a section title. */
+  /* The speed lines either side of a section title: three lines, with gaps
+     exactly as thick as the lines. Whole pixels, so none gets rounded. */
   .pulp-rule {
+    --t: 3px;
     --line: linear-gradient(var(--frame), var(--frame));
-    height: 0.95rem;
+    height: calc(5 * var(--t));
     opacity: 0.8;
     background:
-      var(--line) right top / 100% 3px,
-      var(--line) right center / 84% 3px,
-      var(--line) right bottom / 66% 3px;
+      var(--line) right top / 100% var(--t),
+      var(--line) right 0 top calc(2 * var(--t)) / 84% var(--t),
+      var(--line) right bottom / 66% var(--t);
     background-repeat: no-repeat;
   }
   .pulp-rule:last-child {
     background-position:
       left top,
-      left center,
+      left 0 top calc(2 * var(--t)),
       left bottom;
   }
 
@@ -261,6 +271,10 @@
   }
   body::before {
     display: none;
+  }
+  #root {
+    display: block;
+    min-height: 0;
   }
 }
 

@@ -9,7 +9,7 @@ export function IdentityCard({ character }: { character: Character }) {
   return (
     <Card className="gap-0 overflow-hidden py-0">
       <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-pulp-red italic [-webkit-text-stroke:0.5px_var(--paper)] [paint-order:stroke_fill]">
-        1930
+        1937
       </div>
       <div className="flex flex-col gap-4 p-4 sm:flex-row">
         <Portrait character={character} size="lg" />
