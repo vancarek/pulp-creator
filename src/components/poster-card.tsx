@@ -14,13 +14,15 @@ const AFTER_RAYS =
   "motion-safe:delay-400 motion-safe:duration-200 group-hover:delay-0 group-focus-visible:delay-0 group-active:delay-0";
 
 /**
- * A choice to tap, drawn like a poster: a year band, a sunburst behind a round
- * medallion, the title and a pill.
+ * A choice to tap, drawn like a poster: a sunburst behind a round medallion,
+ * the title and a pill — stacked under a year band, or in a row without one,
+ * the medallion to the left.
  */
 export function PosterCard({
   to,
   frame,
   year,
+  row = false,
   medallion,
   medallionClassName,
   title,
@@ -29,7 +31,8 @@ export function PosterCard({
   to: string;
   /** `NAVY_FRAME` or `RED_FRAME`. */
   frame: string;
-  year: string;
+  year?: string;
+  row?: boolean;
   medallion: ReactNode;
   medallionClassName: string;
   title: string;
@@ -39,17 +42,26 @@ export function PosterCard({
     <Link
       to={to}
       className={cn(
-        "group flex w-full flex-col overflow-hidden rounded-xl border-2 border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center shadow-[6px_6px_0_var(--frame)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "group flex w-full flex-col overflow-hidden rounded-xl border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         frame,
       )}
     >
-      <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
-        {year}
-      </span>
+      {year && (
+        <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
+          {year}
+        </span>
+      )}
       {/* A second, inner frame and the sheet's sunburst behind the badge. */}
-      <span className="relative isolate m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
+      <span
+        className={cn(
+          "relative isolate m-1.5 flex flex-1 items-center overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)] motion-safe:transition-colors motion-safe:duration-400",
+          row ? "gap-3" : "flex-col gap-1.5",
+        )}
+      >
+        {/* Centred on the medallion, wherever it sits. */}
         <Sunburst
-          y={44}
+          x={row ? 56 : "50%"}
+          y={row ? "50%" : 44}
           className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
         />
         <span
@@ -60,21 +72,28 @@ export function PosterCard({
         >
           {medallion}
         </span>
-        <h2
-          className={cn(
-            "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)] motion-safe:transition-[text-shadow]",
-            AFTER_RAYS,
-          )}
-        >
-          {title}
-        </h2>
         <span
           className={cn(
-            "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
-            AFTER_RAYS,
+            "flex flex-col items-center gap-1.5",
+            row && "min-w-0 flex-1",
           )}
         >
-          {action}
+          <h2
+            className={cn(
+              "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)] motion-safe:transition-[text-shadow]",
+              AFTER_RAYS,
+            )}
+          >
+            {title}
+          </h2>
+          <span
+            className={cn(
+              "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
+              AFTER_RAYS,
+            )}
+          >
+            {action}
+          </span>
         </span>
       </span>
     </Link>

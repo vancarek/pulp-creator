@@ -28,13 +28,13 @@ export function HomeView() {
         <p className="text-destructive">{characters.error}</p>
       )}
       {characters.status === "ok" && (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2">
           {characters.data.map((character) => (
             <li key={character.slug} className="flex">
               <PosterCard
                 to={routes.character(character.slug)}
                 frame={NAVY_FRAME}
-                year="1920"
+                row
                 title={character.name}
                 action={[
                   character.occupation,

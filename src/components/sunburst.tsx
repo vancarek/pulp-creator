@@ -18,11 +18,19 @@ const PATH = Array.from(
 ).join("");
 
 /**
- * A sunburst behind its parent's content, centred `y` pixels from the top.
+ * A sunburst behind its parent's content, centred at `x`, `y` (pixels or a percentage).
  * Drawn as SVG because a CSS conic gradient leaves jagged edges. The parent
  * needs `relative isolate overflow-hidden`; colour it with `fill-*`.
  */
-export function Sunburst({ y, className }: { y: number; className?: string }) {
+export function Sunburst({
+  x,
+  y,
+  className,
+}: {
+  x: number | string;
+  y: number | string;
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -31,7 +39,7 @@ export function Sunburst({ y, className }: { y: number; className?: string }) {
         className,
       )}
     >
-      <svg x="50%" y={y} overflow="visible">
+      <svg x={x} y={y} overflow="visible">
         <path d={PATH} />
       </svg>
     </svg>
