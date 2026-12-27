@@ -130,6 +130,24 @@
     mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35));
   }
 
+  /* Whatever can be pressed says so under a mouse; Tailwind's preflight
+     leaves buttons with the arrow. */
+  :is(
+    a[href],
+    button,
+    summary,
+    label,
+    select,
+    input[type="file"],
+    input[type="checkbox"],
+    input[type="radio"],
+    [role="button"],
+    [role="tab"],
+    [role="option"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+
   ::selection {
     background: var(--salmon);
     color: var(--ink);
