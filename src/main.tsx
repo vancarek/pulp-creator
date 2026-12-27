@@ -1,4 +1,6 @@
 import "@fontsource-variable/outfit";
+import "@fontsource/alfa-slab-one/latin-400.css";
+import "@fontsource/alfa-slab-one/latin-ext-400.css";
 import "@fontsource/barlow-condensed/latin-700-italic.css";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-900-italic.css";

@@ -46,12 +46,18 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   `#f7dbb4`, navy `#41437e`, red `#d04f5a`, salmon band `#e8916b`. Tokens
   live in `src/app/globals.css` under shadcn's names, so generated
   components pick them up; don't hardcode colors in components.
+- One theme only: no dark mode and no `dark:` variants, whatever the system
+  prefers. The app icon and manifest use the same palette.
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
-  for headings/labels (stands in for Verlag Condensed / Myriad Pro Bold
-  Cond), Outfit for text, Rye for the logo.
+  for names/labels (stands in for Verlag Condensed / Myriad Pro Bold
+  Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
+  Outfit for text, Rye for the logo.
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
   sheet exactly.
+- Cards are framed like the sheet's sections: red by default, navy with
+  `[--frame:var(--navy)]` (skills, weapons, money, equipment). Titles, speed
+  lines and value boxes inside follow `--frame`.
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.

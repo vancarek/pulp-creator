@@ -31,7 +31,7 @@ export function Possessions({ character }: { character: Character }) {
           )}
         </CardContent>
       </Card>
-      <Card>
+      <Card className="[--frame:var(--navy)]">
         <SectionHeading className="px-4">Gotówka i Dobytek</SectionHeading>
         <CardContent>
           <dl className="flex flex-col gap-2">
@@ -43,7 +43,7 @@ export function Possessions({ character }: { character: Character }) {
           </dl>
         </CardContent>
       </Card>
-      <Card>
+      <Card className="[--frame:var(--navy)]">
         <SectionHeading className="px-4">Ekwipunek</SectionHeading>
         <CardContent className="whitespace-pre-line">
           {character.equipment || <Empty />}

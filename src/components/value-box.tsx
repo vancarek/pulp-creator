@@ -13,7 +13,7 @@ export function ValueBox({
   return (
     <span
       className={cn(
-        "inline-grid shrink-0 place-items-center rounded-md border-2 border-pulp-red/75 bg-card font-display font-bold tabular-nums",
+        "inline-grid shrink-0 place-items-center rounded-tr-lg border-2 border-[var(--frame)] bg-card font-display font-bold tabular-nums",
         size === "lg" ? "h-14 w-16 text-3xl" : "h-10 w-12 text-xl",
         className,
       )}

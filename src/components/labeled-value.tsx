@@ -9,8 +9,8 @@ export function LabeledValue({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 flex-col border-b border-dashed border-ink/30 pb-1">
-      <dt className="pulp-label text-xs text-navy uppercase">{label}</dt>
+    <div className="flex min-w-0 flex-col border-b border-navy/60 pb-1">
+      <dt className="pulp-label text-sm text-navy">{label}</dt>
       <dd className="truncate">{children || "—"}</dd>
     </div>
   );
