@@ -148,6 +148,31 @@
     cursor: pointer;
   }
 
+  /* Scrollbars in the sheet's colours, without arrows. The standard
+     properties are only for browsers without the -webkit- ones: where both
+     exist, setting them switches the finer styling off. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--navy) var(--paper);
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--paper);
+    border-radius: 999px;
+    background: var(--navy);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
   ::selection {
     background: var(--salmon);
     color: var(--ink);
