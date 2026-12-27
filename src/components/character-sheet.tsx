@@ -76,15 +76,22 @@ export function CharacterSheet({
   return (
     <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
       {/* Stays under the header while the page scrolls. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-chrome px-4 py-1.5 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
-        <TabsList className="p-0.5">
-          <TabsTrigger value="investigator" className="h-8">
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-chrome px-4 pb-3.5 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+        {/* Straight on the navy: two words, the open one underlined. */}
+        <TabsList className="rounded-none border-0 bg-transparent p-0">
+          <TabsTrigger
+            value="investigator"
+            className="h-8 rounded-none text-lg text-chrome-foreground/65 hover:text-chrome-foreground data-active:text-chrome-foreground"
+          >
             Badacz
           </TabsTrigger>
-          <TabsTrigger value="story" className="h-8">
+          <TabsTrigger
+            value="story"
+            className="h-8 rounded-none text-lg text-chrome-foreground/65 hover:text-chrome-foreground data-active:text-chrome-foreground"
+          >
             Historia
           </TabsTrigger>
-          <TabsIndicator />
+          <TabsIndicator className="top-auto bottom-0 h-1 translate-y-0 rounded-full bg-salmon" />
         </TabsList>
       </div>
       <div

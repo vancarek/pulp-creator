@@ -21,11 +21,10 @@ export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
 
   return (
-    <section className="flex flex-col gap-4 max-sm:pb-16">
+    <section className="flex flex-col gap-4">
       <ViewHeader
         backTo={routes.appHome}
         backLabel="Wróć"
-        backAtBottom
         titleClassName="text-4xl sm:text-5xl"
       >
         Badacze

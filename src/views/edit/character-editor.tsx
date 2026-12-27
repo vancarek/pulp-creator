@@ -152,7 +152,7 @@ export function CharacterEditor({
           <Link
             to={routes.character(character.slug)}
             aria-label="Wróć do karty"
-            className="inline-flex h-11 min-w-11 items-center justify-center rounded-md text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring sm:mr-auto"
+            className="inline-flex h-11 min-w-11 items-center justify-center rounded-md text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring max-sm:hidden sm:mr-auto"
           >
             <ArrowLeftIcon
               weight="bold"

@@ -68,7 +68,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: /Punkty archetypu/ }).click();
   await expect(page.getByText("0/100", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Wróć do karty" }).click();
+  await page.goBack();
 
   // The player's copy can go back to the keeper's version.
   page.once("dialog", (dialog) => void dialog.accept());
