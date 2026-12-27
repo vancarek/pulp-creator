@@ -6,5 +6,7 @@ export const APP_ROOT = "/app";
 export const routes = {
   reference: "/",
   appHome: APP_ROOT,
+  investigators: `${APP_ROOT}/badacze`,
+  newCharacter: `${APP_ROOT}/nowa`,
   character: (slug: string) => `${APP_ROOT}/p/${slug}`,
 };

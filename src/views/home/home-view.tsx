@@ -2,8 +2,8 @@ import { Link } from "react-router";
 
 import { routes } from "@/app/routes";
 import { Portrait } from "@/components/portrait";
-import { SectionHeading } from "@/components/section-heading";
 import { Card } from "@/components/ui/card";
+import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
 import { findArchetype } from "@/lib/rules/archetypes";
@@ -13,7 +13,9 @@ export function HomeView() {
 
   return (
     <section className="flex flex-col gap-4">
-      <SectionHeading as="h1">Badacze</SectionHeading>
+      <ViewHeader backTo={routes.appHome} backLabel="Wróć">
+        Badacze
+      </ViewHeader>
       <p className="text-center text-muted-foreground">
         Wybierz swoją postać. Zmiany zapisują się tylko w tej przeglądarce;
         oryginał od Strażnika Tajemnic zostaje nietknięty.

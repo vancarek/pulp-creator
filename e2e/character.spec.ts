@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 
 import { goHome, openCharacter } from "./utils";
 
+test("the app starts by asking who you are", async ({ page }) => {
+  await page.goto("app");
+  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await expect(page).toHaveURL(/\/app\/nowa$/);
+  await page.getByRole("link", { name: "Wróć" }).click();
+  await page.getByRole("link", { name: /Weterani lat 20/ }).click();
+  await expect(page).toHaveURL(/\/app\/badacze$/);
+});
+
 test("home lists the characters and opens one", async ({ page }) => {
   await goHome(page);
   await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();

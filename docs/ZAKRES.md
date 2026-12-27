@@ -74,7 +74,9 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
    blokuje żadnego talentu, także Gadżetu i Szalonej Nauki. Aplikacja nie oferuje wyboru poziomu.
 3. **Zapis po stronie gracza, bez haseł i bez `pulp-data`.** Karty ze starych postaci
    wpisuje MG i dodaje je do repo jako pliki `src/data/characters/<slug>.json` (dane mogą
-   być publiczne). Gracz wybiera swoją postać na `/app`, a jego zmiany zapisują się tylko w jego
+   być publiczne). Aplikacja (`/app`) zaczyna od
+   wyboru: weterani lat 20. (konwersja) albo świeża krew (nowa postać). Gracz wybiera swoją postać na
+   `/app/badacze`, a jego zmiany zapisują się tylko w jego
    przeglądarce (IndexedDB); oryginał w repo się nie zmienia, a przycisk „Wróć do wersji od MG”
    przywraca stan z repo. Hasła nie są potrzebne, bo nie ma wspólnego miejsca zapisu.
    Do MG karta wraca linkiem z kartą w środku, drukiem do PDF albo tekstem (do zrobienia).
