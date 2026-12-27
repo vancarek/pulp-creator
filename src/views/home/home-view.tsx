@@ -1,8 +1,6 @@
-import { Link } from "react-router";
-
 import { routes } from "@/app/routes";
 import { Portrait } from "@/components/portrait";
-import { Card } from "@/components/ui/card";
+import { NAVY_FRAME, PosterCard } from "@/components/poster-card";
 import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
@@ -12,11 +10,16 @@ export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
 
   return (
-    <section className="flex flex-col gap-4">
-      <ViewHeader backTo={routes.appHome} backLabel="Wróć">
+    <section className="flex flex-col gap-4 max-sm:pb-16">
+      <ViewHeader
+        backTo={routes.appHome}
+        backLabel="Wróć"
+        backAtBottom
+        titleClassName="text-4xl sm:text-5xl"
+      >
         Badacze
       </ViewHeader>
-      <p className="text-center text-muted-foreground">
+      <p className="text-center text-lg font-semibold">
         Wybierz swoją postać. Zmiany zapisują się tylko w tej przeglądarce;
         oryginał od Strażnika Tajemnic zostaje nietknięty.
       </p>
@@ -25,30 +28,23 @@ export function HomeView() {
         <p className="text-destructive">{characters.error}</p>
       )}
       {characters.status === "ok" && (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {characters.data.map((character) => (
-            <li key={character.slug}>
-              <Link
+            <li key={character.slug} className="flex">
+              <PosterCard
                 to={routes.character(character.slug)}
-                className="block rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                <Card className="flex-row items-center gap-4 border-l-8 border-l-pulp-red px-4 transition-transform hover:-translate-y-0.5">
-                  <Portrait character={character} size="sm" />
-                  <div className="min-w-0">
-                    <p className="pulp-heading truncate text-2xl">
-                      {character.name}
-                    </p>
-                    <p className="pulp-label text-navy">
-                      {[
-                        character.occupation,
-                        findArchetype(character.archetypeId)?.name,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  </div>
-                </Card>
-              </Link>
+                frame={NAVY_FRAME}
+                year="1920"
+                title={character.name}
+                action={[
+                  character.occupation,
+                  findArchetype(character.archetypeId)?.name,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+                medallionClassName="size-24 overflow-hidden"
+                medallion={<Portrait character={character} size="sm" />}
+              />
             </li>
           ))}
         </ul>

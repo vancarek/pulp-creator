@@ -16,10 +16,11 @@ export function Portrait({
   return (
     <div
       className={cn(
-        "shrink-0 overflow-hidden border-2 border-navy",
+        "overflow-hidden",
+        // "sm" fills whatever frames it, such as a round medallion.
         size === "lg"
-          ? "h-44 w-36 rounded-lg shadow-[4px_4px_0_var(--navy)]"
-          : "h-20 w-16 rounded-md",
+          ? "h-44 w-36 shrink-0 rounded-lg border-2 border-navy shadow-[4px_4px_0_var(--navy)]"
+          : "size-full rounded-full",
       )}
     >
       <img
