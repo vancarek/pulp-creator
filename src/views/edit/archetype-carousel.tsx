@@ -36,7 +36,7 @@ export function ArchetypeCarousel({
         onScroll={(event) =>
           setAt(Math.round(event.currentTarget.scrollLeft / step()))
         }
-        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-2.5 overflow-x-auto px-4"
+        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-2.5 overflow-x-auto px-4 lg:mx-0 lg:px-0"
       >
         {shown.map((archetype) => (
           <li

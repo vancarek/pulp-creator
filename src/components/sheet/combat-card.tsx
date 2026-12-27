@@ -118,8 +118,14 @@ export function CombatCard({
       </Card>
       <Card className="lg:w-52">
         <SectionHeading band>Walka</SectionHeading>
-        <CardContent className="grid grid-cols-3 items-stretch gap-2 lg:grid-cols-1">
-          <CombatStat label="Modyfikator Obrażeń" value={derived.damageBonus} />
+        <CardContent className="grid grid-cols-2 items-stretch gap-2 lg:grid-cols-1">
+          {/* The long name has a row to itself. */}
+          <div className="col-span-2 lg:col-span-1">
+            <CombatStat
+              label="Modyfikator Obrażeń"
+              value={derived.damageBonus}
+            />
+          </div>
           <CombatStat label="Krzepa" value={String(derived.build)} />
           <CombatStat
             label="Unik"
