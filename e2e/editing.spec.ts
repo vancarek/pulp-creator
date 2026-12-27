@@ -111,7 +111,7 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
   await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
   const dialog = page.getByRole("dialog", { name: "Uczony" });
   await expect(dialog).toContainText("Sugerowane przymioty");
-  await dialog.getByRole("button", { name: "Zamknij" }).click();
+  await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
   await expect(dialog).toBeHidden();
 });
 

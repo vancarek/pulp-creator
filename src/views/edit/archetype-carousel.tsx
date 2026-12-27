@@ -55,18 +55,23 @@ export function ArchetypeCarousel({
                   navy either way. */}
               <div
                 className={cn(
-                  "flex flex-col items-center gap-3 px-3 py-4 text-navy",
+                  "flex flex-col gap-3 p-4 text-navy",
                   archetype.id === chosen
                     ? "bg-pulp-red"
                     : "bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))]",
                 )}
               >
                 {/* Room for a name on two lines, so every head is as tall. */}
-                <div className="flex min-h-18 items-center">
+                <div className="flex min-h-18 w-full items-center">
                   <h3
                     className={cn(
-                      "pulp-halo font-display text-4xl leading-none font-black text-balance uppercase italic",
-                      archetype.id === chosen && "[--halo:var(--card)]",
+                      "pulp-halo relative w-fit font-display text-4xl leading-none font-black text-balance uppercase italic",
+                      // Picked, the title moves to one edge and the tag to the
+                      // other.
+                      "transition-[left,translate] duration-500 motion-reduce:transition-none",
+                      archetype.id === chosen
+                        ? "left-0 [--halo:var(--card)]"
+                        : "left-1/2 -translate-x-1/2",
                     )}
                   >
                     {archetype.name}
@@ -74,8 +79,10 @@ export function ArchetypeCarousel({
                 </div>
                 <p
                   className={cn(
-                    "pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase",
-                    archetype.id === chosen && "ring-4 ring-card",
+                    "pulp-label relative w-fit rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase transition-[left,translate] duration-500 motion-reduce:transition-none",
+                    archetype.id === chosen
+                      ? "left-full -translate-x-full ring-4 ring-card"
+                      : "left-1/2 -translate-x-1/2",
                   )}
                 >
                   {coreNames(archetype)}
