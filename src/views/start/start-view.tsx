@@ -78,7 +78,7 @@ export function StartView() {
                 </span>
                 <h2
                   className={cn(
-                    "pulp-heading text-3xl leading-none whitespace-nowrap text-[var(--frame)] [-webkit-text-stroke:6px_transparent] [paint-order:stroke_fill] [text-shadow:none] group-hover:[-webkit-text-stroke-color:var(--card)] group-focus-visible:[-webkit-text-stroke-color:var(--card)] group-active:[-webkit-text-stroke-color:var(--card)] motion-safe:transition-[-webkit-text-stroke-color]",
+                    "pulp-heading pulp-halo text-3xl leading-none whitespace-nowrap text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)] motion-safe:transition-[text-shadow]",
                     AFTER_RAYS,
                   )}
                 >

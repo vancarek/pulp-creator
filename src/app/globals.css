@@ -241,6 +241,60 @@
       100% 100%;
   }
 
+  /* A solid cream edge around a title, shown by setting --halo. Stacked
+     shadows rather than a text stroke, which leaves specks inside letters. */
+  .pulp-halo {
+    text-shadow:
+      2px 0 0 var(--halo, transparent),
+      1.4px 1.4px 0 var(--halo, transparent),
+      0 2px 0 var(--halo, transparent),
+      -1.4px 1.4px 0 var(--halo, transparent),
+      -2px 0 0 var(--halo, transparent),
+      -1.4px -1.4px 0 var(--halo, transparent),
+      0 -2px 0 var(--halo, transparent),
+      1.4px -1.4px 0 var(--halo, transparent),
+      4px 0 0 var(--halo, transparent),
+      3.7px 1.5px 0 var(--halo, transparent),
+      2.8px 2.8px 0 var(--halo, transparent),
+      1.5px 3.7px 0 var(--halo, transparent),
+      0 4px 0 var(--halo, transparent),
+      -1.5px 3.7px 0 var(--halo, transparent),
+      -2.8px 2.8px 0 var(--halo, transparent),
+      -3.7px 1.5px 0 var(--halo, transparent),
+      -4px 0 0 var(--halo, transparent),
+      -3.7px -1.5px 0 var(--halo, transparent),
+      -2.8px -2.8px 0 var(--halo, transparent),
+      -1.5px -3.7px 0 var(--halo, transparent),
+      0 -4px 0 var(--halo, transparent),
+      1.5px -3.7px 0 var(--halo, transparent),
+      2.8px -2.8px 0 var(--halo, transparent),
+      3.7px -1.5px 0 var(--halo, transparent),
+      5.5px 0 0 var(--halo, transparent),
+      5.3px 1.4px 0 var(--halo, transparent),
+      4.8px 2.7px 0 var(--halo, transparent),
+      3.9px 3.9px 0 var(--halo, transparent),
+      2.8px 4.8px 0 var(--halo, transparent),
+      1.4px 5.3px 0 var(--halo, transparent),
+      0 5.5px 0 var(--halo, transparent),
+      -1.4px 5.3px 0 var(--halo, transparent),
+      -2.7px 4.8px 0 var(--halo, transparent),
+      -3.9px 3.9px 0 var(--halo, transparent),
+      -4.8px 2.7px 0 var(--halo, transparent),
+      -5.3px 1.4px 0 var(--halo, transparent),
+      -5.5px 0 0 var(--halo, transparent),
+      -5.3px -1.4px 0 var(--halo, transparent),
+      -4.8px -2.7px 0 var(--halo, transparent),
+      -3.9px -3.9px 0 var(--halo, transparent),
+      -2.8px -4.8px 0 var(--halo, transparent),
+      -1.4px -5.3px 0 var(--halo, transparent),
+      0 -5.5px 0 var(--halo, transparent),
+      1.4px -5.3px 0 var(--halo, transparent),
+      2.8px -4.8px 0 var(--halo, transparent),
+      3.9px -3.9px 0 var(--halo, transparent),
+      4.8px -2.8px 0 var(--halo, transparent),
+      5.3px -1.4px 0 var(--halo, transparent);
+  }
+
   /* The braided border around the printed page. The header carries the top
      edge, as its own bottom border. */
   .pulp-frame,
