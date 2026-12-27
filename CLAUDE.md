@@ -90,7 +90,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Every sheet is the 1937 Pulp one. A missing archetype or talent shows as a
   button to the upgrade's step (`src/components/sheet/upgrade-link.tsx`);
   `src/lib/pulp.ts` says whether the upgrade has started.
-- "Link" carries a changed sheet, minus the portrait, in the link's hash
+- "Skopiuj link" carries a changed sheet, minus the portrait, in the link's hash
   (`src/lib/share-link.ts`).
 
 ## Workflow Rules

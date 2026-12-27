@@ -106,27 +106,29 @@ function OwnSheet({ slug }: { slug: string }) {
         character={shown}
         onPortraitChange={changePortrait}
         below={
-          changed && (
-            <Button
-              variant="outline"
-              className="self-center print:hidden"
-              onClick={reset}
-            >
-              <ArrowCounterClockwiseIcon
-                data-icon="inline-start"
-                weight="bold"
-              />
-              Wróć do wersji od MG
-            </Button>
-          )
-        }
-        actions={
           <>
+            {changed && (
+              <Button
+                variant="outline"
+                className="self-center print:hidden"
+                onClick={reset}
+              >
+                <ArrowCounterClockwiseIcon
+                  data-icon="inline-start"
+                  weight="bold"
+                />
+                Wróć do wersji od MG
+              </Button>
+            )}
             <ShareButton
               key={shown.updatedAt}
               character={shown}
               changed={changed}
             />
+          </>
+        }
+        actions={
+          <>
             {isPulp(shown) ? (
               <Link
                 to="edytuj"

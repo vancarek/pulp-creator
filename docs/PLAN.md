@@ -8,7 +8,7 @@ Kreator postaci do Pulp Cthulhu (polskie wydanie, polskie nazwy) dla jednej dru�
 - jeden gracz tworzy postać od zera,
 - każda postać ma stałe hasło ustawione przez MG, związane z postacią,
 - własny portret gracza, wgrywany z karty,
-- link do karty (przycisk „Link”),
+- link do karty (przycisk „Skopiuj link”),
 - podgląd karty przez link, bez logowania,
 - dobre działanie na telefonie i komputerze, jako strona i jako PWA.
 
@@ -99,7 +99,7 @@ jasna karta, niezależnie od ustawień systemu. Dwie strony karty to dwie zakła
 
 ## Link do karty
 
-„Link” na karcie. Zmieniona karta podróżuje w samym linku (po `#`, skompresowana, bez portretu) i otwiera
+„Skopiuj link” na karcie. Zmieniona karta podróżuje w samym linku (po `#`, skompresowana, bez portretu) i otwiera
 się tylko do podglądu. W etapie 2 zastąpi to link do repo danych. Drukowanie z przeglądarki nadal działa.
 
 ## PWA

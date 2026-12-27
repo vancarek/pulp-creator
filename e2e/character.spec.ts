@@ -79,7 +79,7 @@ test("a changed sheet travels in its link", async ({ page }) => {
   await openCharacter(page, "przyklad");
   await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
   await expect(page.getByRole("img", { name: /^Portret:/ })).toBeVisible();
-  await page.getByRole("button", { name: "Link", exact: true }).click();
+  await page.getByRole("button", { name: "Skopiuj link" }).click();
   const body = page.locator("body");
   await expect(body).toHaveAttribute("data-copied", /#karta=/);
   const url = (await body.getAttribute("data-copied"))!;

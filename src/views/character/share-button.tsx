@@ -27,11 +27,11 @@ export function ShareButton({
   return (
     <Button
       variant="outline"
-      className="h-12 border-2 border-chrome-foreground bg-transparent px-4 text-chrome-foreground hover:bg-chrome-foreground/15 hover:text-chrome-foreground"
+      className="h-12 self-center px-5 print:hidden"
       onClick={() => void share()}
     >
       <LinkIcon weight="bold" />
-      Link
+      Skopiuj link
     </Button>
   );
 }
