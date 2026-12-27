@@ -6,16 +6,23 @@ import { cn } from "@/lib/utils";
 export function SectionHeading({
   children,
   className,
+  titleClassName,
   as: Tag = "h2",
 }: {
   children: ReactNode;
   className?: string;
+  titleClassName?: string;
   as?: "h1" | "h2" | "h3";
 }) {
   return (
     <div className={cn("pulp-band flex items-center gap-3", className)}>
       <span aria-hidden="true" className="pulp-rule flex-1" />
-      <Tag className="pulp-title text-center text-2xl leading-none sm:text-3xl">
+      <Tag
+        className={cn(
+          "pulp-title text-center text-2xl leading-none sm:text-3xl",
+          titleClassName,
+        )}
+      >
         {children}
       </Tag>
       <span aria-hidden="true" className="pulp-rule flex-1" />

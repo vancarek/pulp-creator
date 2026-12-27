@@ -49,7 +49,12 @@ const AFTER_RAYS =
 export function StartView() {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <SectionHeading as="h1">Kim jesteś?</SectionHeading>
+      <SectionHeading
+        as="h1"
+        titleClassName="text-4xl whitespace-nowrap sm:text-5xl"
+      >
+        Kim jesteś?
+      </SectionHeading>
       <ul className="grid gap-4 sm:grid-cols-2">
         {PATHS.map((path) => (
           <li key={path.to} className="flex">
