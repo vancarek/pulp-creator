@@ -49,9 +49,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - One theme only: no dark mode and no `dark:` variants, whatever the system
   prefers. The app icon and manifest use the same palette.
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
-  for names/labels (stands in for Verlag Condensed / Myriad Pro Bold
-  Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
-  Outfit for text, Rye for the logo.
+  for names, labels and text (stands in for Verlag Condensed / Myriad Pro
+  Bold Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
+  Rye for the logo.
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
   sheet exactly.
