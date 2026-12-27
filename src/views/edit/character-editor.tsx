@@ -127,8 +127,8 @@ export function CharacterEditor({
           <h2 className="pulp-label text-xl leading-tight whitespace-nowrap">
             {todo}
           </h2>
-          <p className="truncate text-base leading-tight font-medium">
-            {state.character.name} · {step + 1}/{STEPS.length}
+          <p className="text-base leading-tight font-medium whitespace-nowrap">
+            Krok {step + 1} z {STEPS.length}
           </p>
         </div>
         <nav aria-label="Kroki">

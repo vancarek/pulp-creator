@@ -11,8 +11,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import type { CharacteristicKey, Characteristics } from "@/lib/character";
-import { PULP_CORE_VALUE } from "@/lib/conversion";
+import type { CharacteristicKey } from "@/lib/character";
+import { ARCHETYPE_POINTS, PULP_CORE_VALUE } from "@/lib/conversion";
 import { posterPanel } from "@/lib/poster-panel";
 import {
   type ArchetypeDef,
@@ -63,15 +63,12 @@ function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
 
 function ArchetypeOption({
   archetype,
-  sheet,
   selected,
   open,
   onToggle,
   onSelect,
 }: {
   archetype: ArchetypeDef;
-  /** The Call of Cthulhu characteristics. */
-  sheet: Characteristics;
   selected: boolean;
   /** Whether the description shows. */
   open: boolean;
@@ -99,9 +96,7 @@ function ArchetypeOption({
               {archetype.name}
             </span>
             <span className="mt-1 block text-base leading-tight font-semibold">
-              {archetype.coreOptions
-                .map((key) => `${characteristicName(key)} ${sheet[key]}`)
-                .join(" lub ")}
+              {archetype.coreOptions.map(characteristicName).join(" lub ")}
             </span>
           </span>
           {selected && (
@@ -165,8 +160,10 @@ export function StepArchetype({ state, dispatch }: StepProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-center text-lg leading-snug font-medium">
-        Archetyp określa, jakim bohaterem pulpowym jest postać. Jego cecha
-        główna w Pulp rośnie sama do {PULP_CORE_VALUE}.
+        Archetyp mówi, jakim typem bohatera jest Twoja postać. Daje{" "}
+        {ARCHETYPE_POINTS} punktów do rozdania na umiejętności i jedną cechę
+        główną, którą podnosimy do {PULP_CORE_VALUE}. Masz w niej już więcej?
+        Nic nie tracisz.
       </p>
       <CoreFilter value={core} onChange={setCore} />
       <div className="grid items-start gap-4 lg:grid-cols-2">
@@ -175,7 +172,6 @@ export function StepArchetype({ state, dispatch }: StepProps) {
             <li key={archetype.id}>
               <ArchetypeOption
                 archetype={archetype}
-                sheet={state.original}
                 selected={archetype.id === chosen?.id}
                 open={archetype.id === open}
                 onToggle={() =>
