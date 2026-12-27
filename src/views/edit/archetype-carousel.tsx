@@ -93,7 +93,7 @@ export function ArchetypeCarousel({
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-4 py-4">
         <Button
           variant="outline"
           size="icon"
