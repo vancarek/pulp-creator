@@ -141,7 +141,7 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   className:
-                    "pulp-cta h-12 flex-auto gap-2 bg-[color-mix(in_oklab,var(--pulp-red)_72%,var(--ink))] px-3 text-lg text-chrome-foreground hover:bg-[color-mix(in_oklab,var(--pulp-red)_72%,var(--ink))] hover:brightness-110 sm:flex-none",
+                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-lg text-chrome-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
                 })}
               >
                 <LightningIcon weight="fill" />
