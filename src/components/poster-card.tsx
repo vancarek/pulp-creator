@@ -49,13 +49,14 @@ export function PosterCard({
       {/* The sheet's sunburst, right up to the frame, behind the badge. */}
       <span
         className={cn(
-          "relative isolate flex flex-1 items-center overflow-hidden px-3 py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
-          row ? "gap-3" : "flex-col gap-1.5",
+          "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
+          // A row is tight so a long name stays on one line on a 360px phone.
+          row ? "gap-2 px-2" : "flex-col gap-1.5 px-3",
         )}
       >
         {/* Centred on the medallion, wherever it sits. */}
         <Sunburst
-          x={row ? 52 : "50%"}
+          x={row ? 48 : "50%"}
           y={row ? "50%" : 48}
           className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]"
         />
@@ -76,6 +77,7 @@ export function PosterCard({
           <h2
             className={cn(
               "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+              row && "tracking-normal",
             )}
           >
             {title}
