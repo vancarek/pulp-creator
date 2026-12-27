@@ -32,11 +32,14 @@ export function CharacterSheet({
   character,
   onPortraitChange,
   actions,
+  below,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
   /** What can be done with the sheet, next to the way back in the bottom bar. */
   actions?: ReactNode;
+  /** What closes the sheet, under either page. */
+  below?: ReactNode;
 }) {
   const derived = derive(character);
   const [page, setPage] = useState<Page>("investigator");
@@ -110,6 +113,7 @@ export function CharacterSheet({
           <Possessions character={character} />
         </TabsContent>
       </div>
+      {below}
       <SheetFooter>{actions}</SheetFooter>
     </Tabs>
   );

@@ -103,19 +103,24 @@ function OwnSheet({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-col gap-3">
-      {changed && (
-        <Button
-          variant="outline"
-          className="self-end print:hidden"
-          onClick={reset}
-        >
-          <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-          Wróć do wersji od MG
-        </Button>
-      )}
       <CharacterSheet
         character={shown}
         onPortraitChange={changePortrait}
+        below={
+          changed && (
+            <Button
+              variant="outline"
+              className="self-center print:hidden"
+              onClick={reset}
+            >
+              <ArrowCounterClockwiseIcon
+                data-icon="inline-start"
+                weight="bold"
+              />
+              Wróć do wersji od MG
+            </Button>
+          )
+        }
         actions={
           <>
             <ShareButton
