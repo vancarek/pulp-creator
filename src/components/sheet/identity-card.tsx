@@ -14,6 +14,9 @@ export function IdentityCard({
   onPortraitChange?: (portrait: string | null) => Promise<void>;
 }) {
   const archetype = findArchetype(character.archetypeId);
+  const calling = [character.occupation, archetype?.name]
+    .filter(Boolean)
+    .join(" / ");
   return (
     <Card className="gap-0 overflow-hidden py-0">
       <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
@@ -24,9 +27,17 @@ export function IdentityCard({
         {/* Centred on the portrait. */}
         <Sunburst x={88} y={104} className="fill-navy" />
         <PortraitUpload character={character} onChange={onPortraitChange} />
-        <h1 className="pulp-heading pulp-halo text-4xl leading-tight [--halo:var(--card)] sm:text-5xl">
-          {character.name}
-        </h1>
+        <div className="flex min-w-0 flex-col items-start gap-2">
+          <h1 className="pulp-heading pulp-halo text-4xl leading-tight [--halo:var(--card)] sm:text-5xl">
+            {character.name}
+          </h1>
+          {calling && (
+            // Said again below, among the fields: here it's the name's caption.
+            <p className="pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase ring-4 ring-card">
+              {calling}
+            </p>
+          )}
+        </div>
       </div>
       <div className="p-4">
         <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
