@@ -14,7 +14,6 @@ type Path = {
   to: string;
   year: string;
   title: string;
-  text: string;
   Icon: Icon;
   /** The card's colour, as the sheet frames its sections. */
   frame: string;
@@ -26,7 +25,6 @@ const PATHS: Path[] = [
     to: routes.investigators,
     year: "1920",
     title: "Weteran lat 20.",
-    text: "Przenoszę swoją postać do Pulp.",
     Icon: MagnifyingGlassIcon,
     frame: "[--frame:var(--pulp-red)]",
   },
@@ -34,7 +32,6 @@ const PATHS: Path[] = [
     to: routes.newCharacter,
     year: "1937",
     title: "Świeża krew",
-    text: "Tworzę nową postać od zera.",
     Icon: SparkleIcon,
     frame: "[--frame:var(--navy)]",
   },
@@ -66,12 +63,9 @@ export function StartView() {
                     aria-hidden="true"
                   />
                 </span>
-                <h2 className="pulp-heading text-3xl leading-none whitespace-nowrap">
+                <h2 className="pulp-heading text-3xl leading-none whitespace-nowrap text-[var(--frame)] [text-shadow:none]">
                   {path.title}
                 </h2>
-                <span className="rounded bg-card px-2 text-lg whitespace-nowrap">
-                  {path.text}
-                </span>
                 <span className="pulp-label mt-1 inline-flex items-center gap-2 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase">
                   Wybieram
                   <ArrowRightIcon
