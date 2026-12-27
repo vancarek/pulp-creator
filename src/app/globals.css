@@ -221,13 +221,6 @@
       100% 100%;
   }
 
-  .pulp-logo {
-    font-family: var(--font-logo);
-    text-transform: uppercase;
-    color: var(--navy);
-    text-shadow: var(--print-shadow);
-  }
-
   /* The braided border around the printed page. */
   .pulp-frame {
     border: 4px solid transparent;

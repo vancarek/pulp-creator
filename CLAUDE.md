@@ -51,7 +51,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
   for names, labels and text (stands in for Verlag Condensed / Myriad Pro
   Bold Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
-  Rye for the logo.
+  Rye for the initials on portrait placeholders. The header title is styled
+  like a hero's name (`.pulp-heading`).
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
   sheet exactly.
