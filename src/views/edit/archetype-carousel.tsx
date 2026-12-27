@@ -44,13 +44,10 @@ export function ArchetypeCarousel({
             className="w-[88%] max-w-md shrink-0 snap-center"
           >
             <article
-              className={cn(
-                posterPanel(archetype.id === chosen),
-                // Solid, in the shade of the posters' darker rays.
-                "bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))]",
-              )}
+              className={cn(posterPanel(archetype.id === chosen), "bg-card")}
             >
-              <div className="flex flex-col items-center gap-3 px-3 pt-4 text-[var(--frame)]">
+              {/* Solid, in the shade of the posters' darker rays. */}
+              <div className="flex flex-col items-center gap-3 bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))] px-3 py-4 text-[var(--frame)]">
                 <h3 className="font-display text-4xl leading-none font-black text-balance uppercase italic">
                   {archetype.name}
                 </h3>

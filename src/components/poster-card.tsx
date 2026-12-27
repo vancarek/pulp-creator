@@ -62,60 +62,69 @@ export function PosterCard({
       to={to}
       onClick={ask}
       className={cn(
-        "group flex w-full flex-col overflow-hidden rounded-xl border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "group flex w-full flex-col rounded-xl text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         frame,
       )}
     >
       {year && (
-        <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
+        <span className="rounded-t-xl bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
           {year}
         </span>
       )}
-      {/* The sheet's sunburst, right up to the frame, behind the badge. */}
+      {/* Framed on its own: under a year band the frame starts where the band
+          ends, so no corner is rounded twice. */}
       <span
         className={cn(
-          "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
-          // A row is tight so a long name stays on one line on a 360px phone.
-          row ? "gap-2 px-2" : "flex-col gap-1.5 px-3",
+          "flex flex-1 flex-col overflow-hidden border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))]",
+          year ? "rounded-b-xl border-t-0" : "rounded-xl",
         )}
       >
-        {/* Centred on the medallion, wherever it sits. */}
-        <Sunburst
-          x={row ? 48 : "50%"}
-          y={row ? "50%" : 48}
-          className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]"
-        />
+        {/* The sheet's sunburst, right up to the frame, behind the badge. */}
         <span
           className={cn(
-            "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)]",
-            medallionClassName,
+            "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
+            // A row is tight so a long name stays on one line on a 360px phone.
+            row ? "gap-2 px-2" : "flex-col gap-1.5 px-3",
           )}
         >
-          {medallion}
-        </span>
-        <span
-          className={cn(
-            "flex flex-col items-center gap-1.5",
-            row && "min-w-0 flex-1 self-center",
-          )}
-        >
-          <h2
+          {/* Centred on the medallion, wherever it sits. */}
+          <Sunburst
+            x={row ? 48 : "50%"}
+            y={row ? "50%" : 48}
+            className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]"
+          />
+          <span
             className={cn(
-              "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
-              row ? "text-3xl tracking-normal" : "text-4xl",
+              "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)]",
+              medallionClassName,
             )}
           >
-            {title}
-          </h2>
-          <PosterPill
-            action={action}
-            followUp={followUp}
-            asked={asked}
+            {medallion}
+          </span>
+          <span
             className={cn(
-              "px-4 py-1 text-sm",
-              row && "w-45 max-w-full rounded-xl px-3",
+              "flex flex-col items-center gap-1.5",
+              row && "min-w-0 flex-1 self-center",
             )}
-          />
+          >
+            <h2
+              className={cn(
+                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+                row ? "text-3xl tracking-normal" : "text-4xl",
+              )}
+            >
+              {title}
+            </h2>
+            <PosterPill
+              action={action}
+              followUp={followUp}
+              asked={asked}
+              className={cn(
+                "px-4 py-1 text-sm",
+                row && "w-45 max-w-full rounded-xl px-3",
+              )}
+            />
+          </span>
         </span>
       </span>
     </Link>
