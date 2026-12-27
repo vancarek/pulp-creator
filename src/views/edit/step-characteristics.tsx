@@ -1,3 +1,4 @@
+import { Lead } from "@/components/lead";
 import { CheckIcon } from "@phosphor-icons/react";
 
 import { PosterHead } from "@/components/poster-head";
@@ -14,21 +15,17 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
   const archetype = findArchetype(character.archetypeId);
 
   if (!archetype) {
-    return (
-      <p className="text-center text-lg leading-snug font-medium">
-        Najpierw wybierz archetyp w kroku 1.
-      </p>
-    );
+    return <Lead>Najpierw wybierz archetyp w kroku 1.</Lead>;
   }
 
   const choice = archetype.coreOptions.length > 1;
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-lg leading-snug font-medium">
+      <Lead>
         {archetype.name}:{" "}
         {choice ? "wybierz cechę główną" : "cecha główna jest jedna"}. W Pulp
         rośnie do {PULP_CORE_VALUE}, wyższa zostaje bez zmian.
-      </p>
+      </Lead>
       <div
         className="grid gap-3 sm:grid-cols-2"
         role="group"

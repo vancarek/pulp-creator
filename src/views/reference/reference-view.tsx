@@ -1,4 +1,5 @@
 import { ArchetypeList } from "@/components/archetype-list";
+import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { TalentList } from "@/components/talent-list";
 import {
@@ -14,11 +15,11 @@ import { TALENTS } from "@/lib/rules/talents";
 function Talents() {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-muted-foreground">
+      <Lead>
         Bohater zaczyna z dwoma talentami: wybranymi albo wylosowanymi (1K4
         wybiera tabelę, 1K10 talent). Krótkie opisy własnymi słowami, pełne
         zasady są w podręczniku.
-      </p>
+      </Lead>
       <TalentList />
     </div>
   );
@@ -28,9 +29,7 @@ export function ReferenceView() {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading as="h1">Archetypy i talenty</SectionHeading>
-      <p className="text-center text-muted-foreground">
-        Ściąga do tworzenia i konwersji bohaterów Pulp Cthulhu.
-      </p>
+      <Lead>Ściąga do tworzenia i konwersji bohaterów Pulp Cthulhu.</Lead>
       <Tabs defaultValue="archetypy">
         <TabsList>
           <TabsIndicator />

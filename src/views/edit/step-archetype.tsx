@@ -1,3 +1,4 @@
+import { Lead } from "@/components/lead";
 import { useState } from "react";
 
 import { ArchetypeFacts, CoreFilter } from "@/components/archetype-list";
@@ -32,11 +33,11 @@ export function StepArchetype({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="py-3 text-center text-lg leading-snug font-medium">
+      <Lead>
         Archetyp mówi, jakim typem bohatera jest Twoja postać. Daje{" "}
         {ARCHETYPE_POINTS} punktów do rozdania na umiejętności i jedną cechę
         główną, którą podnosimy do {PULP_CORE_VALUE}.
-      </p>
+      </Lead>
       <div className="px-2 pt-1 pb-4">
         <CoreFilter value={core} onChange={setCore} />
       </div>

@@ -1,3 +1,4 @@
+import { Lead } from "@/components/lead";
 import {
   ArrowCounterClockwiseIcon,
   PencilSimpleIcon,
@@ -48,9 +49,7 @@ function SharedSheet({ hash }: { hash: string }) {
   }
   return (
     <div className="flex flex-col gap-3">
-      <p className="pulp-label text-center text-navy">
-        Podgląd karty z linku, bez portretu i bez możliwości zmian.
-      </p>
+      <Lead>Podgląd karty z linku, bez portretu i bez możliwości zmian.</Lead>
       <CharacterSheet character={character.data} />
     </div>
   );

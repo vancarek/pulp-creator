@@ -1,4 +1,5 @@
 import { routes } from "@/app/routes";
+import { Lead } from "@/components/lead";
 import { ViewHeader } from "@/components/view-header";
 
 /** The fresh start's path; its creator isn't built yet. */
@@ -8,9 +9,7 @@ export function NewCharacterView() {
       <ViewHeader backTo={routes.appHome} backLabel="Wróć">
         Nowa postać
       </ViewHeader>
-      <p className="text-center text-muted-foreground">
-        Kreator nowej postaci jest jeszcze w przygotowaniu.
-      </p>
+      <Lead>Kreator nowej postaci jest jeszcze w przygotowaniu.</Lead>
     </section>
   );
 }

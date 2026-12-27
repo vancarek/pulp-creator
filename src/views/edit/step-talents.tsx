@@ -1,3 +1,4 @@
+import { Lead } from "@/components/lead";
 import { XIcon } from "@phosphor-icons/react";
 
 import { TalentList } from "@/components/talent-list";
@@ -33,10 +34,10 @@ export function StepTalents({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-lg leading-snug font-medium">
+      <Lead>
         Bohater Pulp ma {TALENT_SLOTS} talenty.
         {archetype && ` ${archetype.name}: ${archetype.talents}.`}
-      </p>
+      </Lead>
       <div
         className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex flex-wrap items-center gap-2 rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2"
         aria-live="polite"

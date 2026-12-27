@@ -1,3 +1,4 @@
+import { Lead } from "@/components/lead";
 import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
@@ -23,10 +24,10 @@ export function StepBonus({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-lg leading-snug font-medium">
+      <Lead>
         Archetyp daje {ARCHETYPE_POINTS} punktów na swoje umiejętności.
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
-      </p>
+      </Lead>
       <div
         className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2"
         aria-live="polite"
