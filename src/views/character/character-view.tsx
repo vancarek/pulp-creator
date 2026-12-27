@@ -1,6 +1,5 @@
 import {
   ArrowCounterClockwiseIcon,
-  LightningIcon,
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
@@ -144,12 +143,8 @@ function OwnSheet({ slug }: { slug: string }) {
                     "h-12 flex-auto gap-2 bg-pulp-red px-3 text-lg text-chrome-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
                 })}
               >
-                <LightningIcon weight="fill" />
-                <span>
-                  Czas na{" "}
-                  <span className="pulp-logo ml-0.5 text-2xl">
-                    <b>P</b>ulp!
-                  </span>
+                <span className="pulp-logo text-2xl leading-none normal-case">
+                  Czas na Pulp!
                 </span>
               </Link>
             )}
