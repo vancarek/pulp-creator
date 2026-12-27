@@ -225,9 +225,7 @@
     font-family: var(--font-logo);
     text-transform: uppercase;
     color: var(--navy);
-    -webkit-text-stroke: 5px var(--pulp-red);
-    paint-order: stroke fill;
-    text-shadow: 0 3px 0 var(--navy);
+    text-shadow: var(--print-shadow);
   }
 
   /* The braided border around the printed page. */
