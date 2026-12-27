@@ -114,3 +114,15 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
   await dialog.getByRole("button", { name: "Zamknij" }).click();
   await expect(dialog).toBeHidden();
 });
+
+test("unsaved choices survive a reload", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  const looks = page.getByRole("button", { name: /^Wygląd/ });
+  await looks.click();
+  await expect(looks).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(looks).toHaveAttribute("aria-pressed", "true");
+});

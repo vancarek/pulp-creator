@@ -4,7 +4,7 @@ import {
   CaretRightIcon,
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
@@ -17,6 +17,7 @@ import {
   startEditing,
 } from "@/lib/character-editor";
 import { characterStore } from "@/lib/character-store";
+import { type EditorDraft, editorDrafts } from "@/lib/editor-draft";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { cn } from "@/lib/utils";
 
@@ -34,10 +35,22 @@ const STEPS = [
   { title: "Talenty", Step: StepTalents },
 ];
 
-export function CharacterEditor({ character }: { character: Character }) {
+export function CharacterEditor({
+  character,
+  draft,
+}: {
+  character: Character;
+  draft: EditorDraft | null;
+}) {
   const navigate = useNavigate();
-  const [state, dispatch] = useReducer(editorReducer, character, startEditing);
-  const [step, setStep] = useState(0);
+  const [state, dispatch] = useReducer(
+    editorReducer,
+    draft?.character ?? character,
+    startEditing,
+  );
+  const [step, setStep] = useState(() =>
+    Math.min(Math.max(draft?.step ?? 0, 0), STEPS.length - 1),
+  );
   const [saving, setSaving] = useState(false);
   const { title, Step } = STEPS[step];
   const last = step === STEPS.length - 1;
@@ -51,6 +64,13 @@ export function CharacterEditor({ character }: { character: Character }) {
     left > 0 && `rozdaj punkty archetypu (zostało ${left})`,
   ].filter(Boolean);
 
+  useEffect(() => {
+    void editorDrafts.save(character, {
+      character: finishEditing(state),
+      step,
+    });
+  }, [character, state, step]);
+
   function go(next: number) {
     setStep(next);
     window.scrollTo({ top: 0 });
@@ -59,6 +79,7 @@ export function CharacterEditor({ character }: { character: Character }) {
   async function save() {
     setSaving(true);
     await characterStore.save(finishEditing(state));
+    await editorDrafts.clear(character.slug);
     navigate(routes.character(character.slug));
   }
 

@@ -79,6 +79,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/lib/character-editor.ts` is the editor's reducer (pure, unit-tested):
   skills split into the CoC sheet's values and the archetype's bonus on top,
   capped at `ARCHETYPE_POINTS`. `finishEditing` rebuilds the stored skills.
+- Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
+  and dropped on save, or when the character they started from changes.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.
