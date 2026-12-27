@@ -241,40 +241,6 @@
       100% 100%;
   }
 
-  /* A card's sunburst in its --frame colour. While its .group is pointed at,
-     touched or focused, the tinted rays fill with the full colour. */
-  .pulp-rays {
-    position: relative;
-    isolation: isolate;
-  }
-  .pulp-rays::before,
-  .pulp-rays::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-conic-gradient(
-      from 0deg at 50% 2.75rem,
-      var(--ray) 0deg 7.5deg,
-      transparent 7.5deg 15deg
-    );
-  }
-  .pulp-rays::before {
-    --ray: color-mix(in oklab, var(--frame) 14%, transparent);
-  }
-  .pulp-rays::after {
-    --ray: var(--frame);
-    opacity: 0;
-  }
-  .group:is(:hover, :active, :focus-visible) .pulp-rays::after {
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pulp-rays::after {
-      transition: opacity 0.4s ease;
-    }
-  }
-
   /* The braided border around the printed page. The header carries the top
      edge, as its own bottom border. */
   .pulp-frame,

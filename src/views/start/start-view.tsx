@@ -8,6 +8,7 @@ import { Link } from "react-router";
 
 import { routes } from "@/app/routes";
 import { SectionHeading } from "@/components/section-heading";
+import { Sunburst } from "@/components/sunburst";
 import { cn } from "@/lib/utils";
 
 type Path = {
@@ -55,7 +56,11 @@ export function StartView() {
                 {path.year}
               </span>
               {/* A second, inner frame and the sheet's sunburst behind the badge. */}
-              <span className="pulp-rays m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3">
+              <span className="relative isolate m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3">
+                <Sunburst
+                  y={44}
+                  className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
+                />
                 <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)]">
                   <path.Icon
                     weight="duotone"
