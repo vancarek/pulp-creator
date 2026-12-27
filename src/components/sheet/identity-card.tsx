@@ -19,7 +19,6 @@ export function IdentityCard({ character }: { character: Character }) {
             {character.name}
           </h1>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-3">
-            <LabeledValue label="Gracz">{character.player}</LabeledValue>
             <LabeledValue label="Profesja">{character.occupation}</LabeledValue>
             <LabeledValue label="Archetyp">{archetype?.name}</LabeledValue>
             <LabeledValue label="Wiek">{character.age}</LabeledValue>
