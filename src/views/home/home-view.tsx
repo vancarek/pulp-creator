@@ -44,11 +44,6 @@ export function HomeView() {
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
-                    {character.player && (
-                      <p className="text-sm text-muted-foreground">
-                        Gracz: {character.player}
-                      </p>
-                    )}
                   </div>
                 </Card>
               </Link>
