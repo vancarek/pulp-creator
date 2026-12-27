@@ -14,7 +14,7 @@ export function Possessions({ character }: { character: Character }) {
     <div className="grid gap-4 md:grid-cols-2">
       {isPulp(character) && (
         <Card>
-          <SectionHeading className="px-4">Talenty</SectionHeading>
+          <SectionHeading band>Talenty</SectionHeading>
           <CardContent>
             {character.talentIds.length === 0 ? (
               <Empty />
@@ -37,7 +37,7 @@ export function Possessions({ character }: { character: Character }) {
         </Card>
       )}
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading className="px-4">Gotówka i Dobytek</SectionHeading>
+        <SectionHeading band>Gotówka i Dobytek</SectionHeading>
         <CardContent>
           <dl className="flex flex-col gap-2">
             <LabeledValue label="Poziom wydatków">
@@ -49,13 +49,13 @@ export function Possessions({ character }: { character: Character }) {
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading className="px-4">Ekwipunek</SectionHeading>
+        <SectionHeading band>Ekwipunek</SectionHeading>
         <CardContent className="whitespace-pre-line">
           {character.equipment || <Empty />}
         </CardContent>
       </Card>
       <Card>
-        <SectionHeading className="px-4">Znajomi Bohaterowie</SectionHeading>
+        <SectionHeading band>Znajomi Bohaterowie</SectionHeading>
         <CardContent>
           {character.fellows.length === 0 ? (
             <Empty />

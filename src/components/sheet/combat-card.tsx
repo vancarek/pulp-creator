@@ -65,7 +65,7 @@ export function CombatCard({
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
       <Card className="min-w-0 [--frame:var(--navy)]">
-        <SectionHeading className="px-4">Uzbrojenie</SectionHeading>
+        <SectionHeading band>Uzbrojenie</SectionHeading>
         {/* Nine columns don't fit a phone: there each weapon is its own block. */}
         <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
           {weapons.map((weapon) => (
@@ -123,7 +123,7 @@ export function CombatCard({
         </p>
       </Card>
       <Card className="lg:w-52">
-        <SectionHeading className="px-4">Walka</SectionHeading>
+        <SectionHeading band>Walka</SectionHeading>
         <CardContent className="grid grid-cols-3 items-stretch gap-2 lg:grid-cols-1">
           <CombatStat label="Modyfikator Obrażeń" value={derived.damageBonus} />
           <CombatStat label="Krzepa" value={String(derived.build)} />

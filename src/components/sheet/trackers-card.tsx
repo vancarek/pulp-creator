@@ -40,12 +40,8 @@ export function TrackersCard({
   derived: DerivedStats;
 }) {
   return (
-    <Card className="pt-0">
-      <div className="pulp-marble bg-salmon py-3">
-        <SectionHeading className="px-4" as="h2">
-          Punkty
-        </SectionHeading>
-      </div>
+    <Card>
+      <SectionHeading band>Punkty</SectionHeading>
       <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4">
         <Tracker
           label="Punkty Wytrzymałości"

@@ -8,14 +8,24 @@ export function SectionHeading({
   className,
   titleClassName,
   as: Tag = "h2",
+  band = false,
 }: {
   children: ReactNode;
   className?: string;
   titleClassName?: string;
   as?: "h1" | "h2" | "h3";
+  /** As a card's own header: a band across its top, tinted with its frame. */
+  band?: boolean;
 }) {
   return (
-    <div className={cn("pulp-band flex items-center gap-3", className)}>
+    <div
+      className={cn(
+        "pulp-band flex items-center gap-3",
+        band &&
+          "pulp-marble -mt-4 bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))] px-4 py-3",
+        className,
+      )}
+    >
       <span aria-hidden="true" className="pulp-rule flex-1" />
       <Tag
         className={cn(

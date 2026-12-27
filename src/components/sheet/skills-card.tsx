@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function SkillsCard({ character }: { character: Character }) {
   return (
     <Card className="[--frame:var(--navy)]">
-      <SectionHeading className="px-4">Umiejętności</SectionHeading>
+      <SectionHeading band>Umiejętności</SectionHeading>
       <CardContent>
         <ul className="gap-x-5 sm:columns-2 lg:columns-3 xl:columns-4">
           {sheetSkills(character).map((skill) => {

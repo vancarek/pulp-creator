@@ -21,7 +21,7 @@ const FIELDS: [keyof Backstory, string][] = [
 export function BackstoryCard({ character }: { character: Character }) {
   return (
     <Card>
-      <SectionHeading className="px-4">Historia Bohatera</SectionHeading>
+      <SectionHeading band>Historia Bohatera</SectionHeading>
       <CardContent>
         <dl className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           {FIELDS.map(([field, label]) => (
