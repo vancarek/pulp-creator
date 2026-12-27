@@ -11,7 +11,7 @@ export function LabeledValue({
   return (
     <div className="flex min-w-0 flex-col border-b border-navy/60 pb-1">
       <dt className="pulp-label text-sm text-navy">{label}</dt>
-      <dd className="truncate">{children || "—"}</dd>
+      <dd className="truncate font-bold">{children || "—"}</dd>
     </div>
   );
 }
