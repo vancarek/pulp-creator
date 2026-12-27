@@ -8,10 +8,8 @@ import {
   archetypesWith,
   type ArchetypeDef,
 } from "@/lib/rules/archetypes";
-import {
-  characteristicName,
-  CHARACTERISTICS,
-} from "@/lib/rules/characteristics";
+import { CHARACTERISTICS } from "@/lib/rules/characteristics";
+import { coreNames } from "@/lib/rules/core-names";
 
 function Facts({ label, children }: { label: string; children: string }) {
   return (
@@ -21,9 +19,6 @@ function Facts({ label, children }: { label: string; children: string }) {
     </div>
   );
 }
-
-const coreNames = (archetype: ArchetypeDef) =>
-  archetype.coreOptions.map(characteristicName).join(" lub ");
 
 /** What the book says about playing the archetype, past its description. */
 export function ArchetypeFacts({ archetype }: { archetype: ArchetypeDef }) {
