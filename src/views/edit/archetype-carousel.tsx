@@ -46,7 +46,8 @@ export function ArchetypeCarousel({
             <article
               className={cn(
                 posterPanel(archetype.id === chosen),
-                "flex w-full flex-col bg-card",
+                // One size for all of them, whatever the filter leaves.
+                "flex min-h-[34rem] w-full flex-col bg-card sm:min-h-[27rem]",
               )}
             >
               {/* Solid, in the shade of the posters' darker rays; the picked
@@ -60,14 +61,17 @@ export function ArchetypeCarousel({
                     : "bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))]",
                 )}
               >
-                <h3
-                  className={cn(
-                    "pulp-halo font-display text-4xl leading-none font-black text-balance uppercase italic",
-                    archetype.id === chosen && "[--halo:var(--card)]",
-                  )}
-                >
-                  {archetype.name}
-                </h3>
+                {/* Room for a name on two lines, so every head is as tall. */}
+                <div className="flex min-h-18 items-center">
+                  <h3
+                    className={cn(
+                      "pulp-halo font-display text-4xl leading-none font-black text-balance uppercase italic",
+                      archetype.id === chosen && "[--halo:var(--card)]",
+                    )}
+                  >
+                    {archetype.name}
+                  </h3>
+                </div>
                 <p
                   className={cn(
                     "pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase",
