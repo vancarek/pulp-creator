@@ -1,5 +1,5 @@
 import { routes } from "@/app/routes";
-import { Portrait } from "@/components/portrait";
+import { InvestigatorBadge } from "@/components/investigator-badge";
 import { NAVY_FRAME, PosterCard } from "@/components/poster-card";
 import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
@@ -24,10 +24,13 @@ export function HomeView() {
       >
         Badacze
       </ViewHeader>
-      <p className="text-center text-lg font-semibold">
-        Wybierz swoją postać. Zmiany zapisują się tylko w tej przeglądarce;
-        oryginał od Strażnika Tajemnic zostaje nietknięty.
-      </p>
+      <div className="flex flex-col items-center gap-1 text-center">
+        <p className="pulp-label text-2xl">Wybierz swoją postać</p>
+        <p className="max-w-md text-balance">
+          Twoje zmiany zapisują się tylko tutaj: w przeglądarce na tym
+          urządzeniu. Na innym telefonie czy komputerze ich nie zobaczysz.
+        </p>
+      </div>
       {characters.status === "loading" && <p>Wczytywanie…</p>}
       {characters.status === "error" && (
         <p className="text-destructive">{characters.error}</p>
@@ -50,7 +53,7 @@ export function HomeView() {
                   .filter(Boolean)
                   .join(" · ")}
                 medallionClassName="size-20 overflow-hidden"
-                medallion={<Portrait character={character} size="sm" />}
+                medallion={<InvestigatorBadge character={character} />}
               />
             </li>
           ))}

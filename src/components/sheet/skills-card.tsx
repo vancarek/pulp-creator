@@ -1,6 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { ValueBox } from "@/components/value-box";
 import type { Character } from "@/lib/character";
 import { sheetSkills } from "@/lib/sheet-skills";
@@ -17,17 +16,8 @@ export function SkillsCard({ character }: { character: Character }) {
             return (
               <li
                 key={skill.key}
-                className="flex break-inside-avoid items-center gap-2 px-1 py-1 even:bg-navy/10"
+                className="flex break-inside-avoid items-center gap-2 px-2 py-1 even:bg-navy/10"
               >
-                <span className="grid w-5 place-items-center">
-                  {skill.improvable && (
-                    <Checkbox
-                      checked={skill.ticked}
-                      readOnly
-                      aria-label={`${skill.name}: do rozwoju`}
-                    />
-                  )}
-                </span>
                 <span
                   className={cn(
                     "pulp-label min-w-0 flex-1 text-[0.95rem] leading-tight",

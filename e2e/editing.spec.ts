@@ -8,7 +8,7 @@ test("an uploaded portrait shows on the sheet until removed", async ({
   await openCharacter(page, "przyklad");
   const portrait = page.getByRole("img", { name: /^Portret:/ });
   await expect(portrait).toHaveCount(0);
-  await page.getByLabel("Wgraj portret").setInputFiles("public/icon-192.png");
+  await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
   await expect(portrait).toBeVisible();
   await page.reload();
   await expect(portrait).toBeVisible();
@@ -100,7 +100,7 @@ test("archetype details: beside the list, or in a dialog on a phone", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openCharacter(page, "harvey-smith");
-  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("link", { name: "Przejdź do Pulpa" }).click();
   const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
   await expect(panel).toContainText("Wybierz archetyp");
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();

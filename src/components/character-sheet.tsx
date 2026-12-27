@@ -24,7 +24,7 @@ export function CharacterSheet({
   onPortraitChange,
 }: {
   character: Character;
-  onPortraitChange: (portrait: string | null) => Promise<void>;
+  onPortraitChange?: (portrait: string | null) => Promise<void>;
 }) {
   const derived = derive(character);
   return (

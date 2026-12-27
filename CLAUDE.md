@@ -62,8 +62,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
-- Printing is the PDF export: both tabs print (see the `[hidden]` override
-  in `globals.css`), app chrome is `print:hidden`.
+- There is no print button, but the browser's printing still works: both tabs
+  print (see the `[hidden]` override in `globals.css`), app chrome is
+  `print:hidden`.
 
 ## Data
 
@@ -81,9 +82,13 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.
-- A portrait is the player's own upload, from the portrait on the sheet
+- A portrait is the player's own upload, from the portrait box on the sheet
   (`src/lib/portrait-image.ts` shrinks it to a data URL); there are no
-  ready-made ones, only the placeholder in `src/assets/`.
+  ready-made ones and no placeholder picture.
+- An investigator is a Pulp one once they have an archetype (`src/lib/pulp.ts`);
+  until then the sheet is the 1920s Call of Cthulhu one.
+- "Kopiuj link" carries a changed sheet, minus the portrait, in the link's hash
+  (`src/lib/share-link.ts`).
 
 ## Workflow Rules
 

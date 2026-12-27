@@ -101,8 +101,8 @@ export function PosterCard({
         >
           <h2
             className={cn(
-              "pulp-heading pulp-halo text-3xl leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
-              row && "tracking-normal",
+              "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+              row ? "text-3xl tracking-normal" : "text-4xl",
             )}
           >
             {title}
@@ -111,9 +111,10 @@ export function PosterCard({
             action={action}
             followUp={followUp}
             asked={asked}
-            className={
-              row ? "w-45 max-w-full rounded-xl px-3 py-1 text-sm" : undefined
-            }
+            className={cn(
+              "px-4 py-1 text-sm",
+              row && "w-45 max-w-full rounded-xl px-3",
+            )}
           />
         </span>
       </span>

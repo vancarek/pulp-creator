@@ -46,7 +46,7 @@ export function CharacteristicsCard({
           );
         })}
         <div className="flex items-center gap-2">
-          <span className={cn(statLabel, "text-2xl")}>Ruch</span>
+          <span className={statLabel}>Ruch</span>
           <span className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-[var(--frame)] bg-card font-display text-3xl font-bold">
             {derived.move}
           </span>

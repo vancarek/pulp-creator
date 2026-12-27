@@ -2,6 +2,7 @@ import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
+import { isPulp } from "@/lib/pulp";
 import { findTalent } from "@/lib/rules/talents";
 
 function Empty() {
@@ -11,26 +12,30 @@ function Empty() {
 export function Possessions({ character }: { character: Character }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Card>
-        <SectionHeading className="px-4">Talenty</SectionHeading>
-        <CardContent>
-          {character.talentIds.length === 0 ? (
-            <Empty />
-          ) : (
-            <ul className="flex flex-col gap-2">
-              {character.talentIds.map((id) => {
-                const talent = findTalent(id);
-                return (
-                  <li key={id}>
-                    <strong className="pulp-label">{talent?.name ?? id}</strong>
-                    {talent && ` — ${talent.summary}`}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+      {isPulp(character) && (
+        <Card>
+          <SectionHeading className="px-4">Talenty</SectionHeading>
+          <CardContent>
+            {character.talentIds.length === 0 ? (
+              <Empty />
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {character.talentIds.map((id) => {
+                  const talent = findTalent(id);
+                  return (
+                    <li key={id}>
+                      <strong className="pulp-label">
+                        {talent?.name ?? id}
+                      </strong>
+                      {talent && ` — ${talent.summary}`}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
       <Card className="[--frame:var(--navy)]">
         <SectionHeading className="px-4">Gotówka i Dobytek</SectionHeading>
         <CardContent>

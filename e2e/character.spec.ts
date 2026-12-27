@@ -47,6 +47,29 @@ test("printing includes both pages of the sheet", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("a veteran is a 1920s investigator until upgraded", async ({ page }) => {
+  await openCharacter(page, "harvey-smith");
+  await expect(page.getByText("1920", { exact: true })).toBeVisible();
+  await expect(page.getByText("Archetyp", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Przejdź do Pulpa" }),
+  ).toBeVisible();
+});
+
+test("a changed sheet travels in its link", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
+  await expect(page.getByRole("img", { name: /^Portret:/ })).toBeVisible();
+  await page.getByRole("button", { name: "Kopiuj link" }).click();
+  const url = await page.getByLabel("Link do karty").inputValue();
+  expect(url).toContain("#karta=");
+  await page.goto(url);
+  await expect(page.getByText("Podgląd karty z linku")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Eleanor Whitmore" }),
+  ).toBeVisible();
+});
+
 test("an unknown character says so", async ({ page }) => {
   await openCharacter(page, "nikt");
   await expect(page.getByText("Nie ma postaci „nikt”.")).toBeVisible();

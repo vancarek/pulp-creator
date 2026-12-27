@@ -32,11 +32,13 @@ function weaponValues(weapon: Weapon) {
 
 function CombatStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl border-2 border-[var(--frame)] px-3 py-1">
-      <span className="pulp-label text-center text-sm text-navy italic">
+    <div className="flex flex-col items-center justify-end gap-1">
+      <span className="pulp-label text-center text-sm leading-tight text-navy italic">
         {label}
       </span>
-      <span className="font-display text-2xl font-bold">{value}</span>
+      <span className="grid min-h-14 w-full place-items-center rounded-3xl border-2 border-[var(--frame)] px-3 font-display text-3xl font-bold">
+        {value}
+      </span>
     </div>
   );
 }
@@ -116,10 +118,13 @@ export function CombatCard({
             </tbody>
           </table>
         </CardContent>
+        <p className="px-4 text-sm text-muted-foreground">
+          Uzbrojenie uzupełnimy na sesji.
+        </p>
       </Card>
       <Card className="lg:w-52">
         <SectionHeading className="px-4">Walka</SectionHeading>
-        <CardContent className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+        <CardContent className="grid grid-cols-3 items-stretch gap-2 lg:grid-cols-1">
           <CombatStat label="Modyfikator Obrażeń" value={derived.damageBonus} />
           <CombatStat label="Krzepa" value={String(derived.build)} />
           <CombatStat

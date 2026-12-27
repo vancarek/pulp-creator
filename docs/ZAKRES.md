@@ -57,7 +57,7 @@ i do eksportu, żeby MG miał materiał na wstęp.
 
 ### 5. Eksport
 
-Widok do druku i „Zapisz jako PDF” (jest), plus **kopiuj jako tekst** do wysłania MG.
+„Kopiuj link” z kartą w środku (jest), plus **kopiuj jako tekst** do wysłania MG.
 Pobieranie PDF przez pdf-lib tylko jeśli druk z przeglądarki nie wystarczy.
 
 ### 6. Ściągawka na sesję
@@ -79,12 +79,12 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
    `/app/badacze`, a jego zmiany zapisują się tylko w jego
    przeglądarce (IndexedDB); oryginał w repo się nie zmienia, a przycisk „Wróć do wersji od MG”
    przywraca stan z repo. Hasła nie są potrzebne, bo nie ma wspólnego miejsca zapisu.
-   Do MG karta wraca linkiem z kartą w środku, drukiem do PDF albo tekstem (do zrobienia).
+   Do MG karta wraca linkiem z kartą w środku (jest) albo tekstem (do zrobienia).
    Ryzyko: dane żyją w przeglądarce (czyszczenie danych, zmiana telefonu), więc dojdzie
    prośba o trwały zapis, instalacja jako PWA i „Pobierz kopię”. Imion graczy nie zbieramy.
 4. **Źródła podręcznika** (system gry, zawody, Poczytalność, ekwipunek) poda MG później.
    Do tego czasu moduły 1, 3 i 6 są zablokowane.
-5. **Portrety są własne.** Gracz wgrywa swój portret z karty; gotowych nie podsuwamy, bez niego jest placeholder.
+5. **Portrety są własne.** Gracz wgrywa swój portret z karty; gotowych nie podsuwamy, bez niego jest przycisk „Dodaj portret”.
 
 ## Proponowana kolejność
 

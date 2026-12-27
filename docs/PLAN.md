@@ -8,7 +8,7 @@ Kreator postaci do Pulp Cthulhu (polskie wydanie, polskie nazwy) dla jednej dru�
 - jeden gracz tworzy postać od zera,
 - każda postać ma stałe hasło ustawione przez MG, związane z postacią,
 - własny portret gracza, wgrywany z karty,
-- eksport karty do PDF,
+- link do karty (przycisk „Kopiuj link”),
 - podgląd karty przez link, bez logowania,
 - dobre działanie na telefonie i komputerze, jako strona i jako PWA.
 
@@ -84,8 +84,8 @@ i podgląd karty na żywo obok siebie.
 ## Portrety
 
 Gracz wgrywa portret z karty (po najechaniu na niego, a na telefonie przyciskiem z aparatem).
-Aplikacja przycina go i zmniejsza do `data:` URL w zapisie postaci, więc trafia też do PDF.
-Gotowych portretów nie ma — bez własnego widać placeholder. W etapie 2 portret zapisuje się
+Aplikacja przycina go i zmniejsza do `data:` URL w zapisie postaci.
+Gotowych portretów nie ma — bez własnego widać przycisk „Dodaj portret”. W etapie 2 portret zapisuje się
 razem z postacią w repo danych.
 
 ## Wygląd
@@ -97,11 +97,10 @@ Condensed i Myriad Pro Bold Cond), również w zwykłym tekście. Tytuł w nagł
 Jeden motyw, bez trybu ciemnego:
 jasna karta, niezależnie od ustawień systemu. Dwie strony karty to dwie zakładki: Badacz i Historia.
 
-## PDF
+## Link do karty
 
-Etap 1: styl do druku i „Drukuj → Zapisz jako PDF” w przeglądarce (A4, polskie znaki bez problemu,
-drukują się obie zakładki).
-Później, jeśli zajdzie potrzeba: przycisk „Pobierz PDF” przez pdf-lib z dołączoną czcionką z polskimi znakami.
+„Kopiuj link” na karcie. Zmieniona karta podróżuje w samym linku (po `#`, skompresowana, bez portretu) i otwiera
+się tylko do podglądu. W etapie 2 zastąpi to link do repo danych. Drukowanie z przeglądarki nadal działa.
 
 ## PWA
 

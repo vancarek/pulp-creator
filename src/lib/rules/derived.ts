@@ -47,7 +47,8 @@ export function move(c: Characteristics, age: number): number {
 export function derive(ch: Character): DerivedStats {
   const c = ch.characteristics;
   return {
-    hp: pulpHp(c),
+    // A Call of Cthulhu investigator has half the Pulp hit points.
+    hp: ch.archetypeId === null ? cocHp(c) : pulpHp(c),
     mp: Math.floor(c.MOC / 5),
     sanity: c.MOC,
     maxSanity:

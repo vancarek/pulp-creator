@@ -1,8 +1,4 @@
-import {
-  HourglassIcon,
-  type Icon,
-  MagnifyingGlassIcon,
-} from "@phosphor-icons/react";
+import { DropIcon, HourglassIcon, type Icon } from "@phosphor-icons/react";
 
 import { routes } from "@/app/routes";
 import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
@@ -25,7 +21,7 @@ const PATHS: Path[] = [
     to: routes.investigators,
     year: "1920",
     title: "Weteran lat 20.",
-    action: "Wracam",
+    action: "Wracam!",
     Icon: HourglassIcon,
     frame: NAVY_FRAME,
   },
@@ -33,8 +29,8 @@ const PATHS: Path[] = [
     to: routes.newCharacter,
     year: "1937",
     title: "Świeża krew",
-    action: "Wkraczam",
-    Icon: MagnifyingGlassIcon,
+    action: "Wkraczam!",
+    Icon: DropIcon,
     frame: RED_FRAME,
   },
 ];
