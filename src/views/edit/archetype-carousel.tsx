@@ -89,8 +89,7 @@ export function ArchetypeCarousel({
           </li>
         ))}
       </ul>
-      {/* Under the cards, and in reach however long the one in front is. */}
-      <div className="sticky bottom-[calc(4.3rem+env(safe-area-inset-bottom))] z-[5] -mx-4 flex items-center justify-center gap-4 bg-paper py-2">
+      <div className="flex items-center justify-center gap-4">
         <Button
           variant="outline"
           size="icon"
