@@ -1,8 +1,8 @@
 import {
   ArrowRightIcon,
-  MagnifyingGlassIcon,
-  SparkleIcon,
+  HourglassIcon,
   type Icon,
+  MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
@@ -25,14 +25,14 @@ const PATHS: Path[] = [
     to: routes.investigators,
     year: "1920",
     title: "Weteran lat 20.",
-    Icon: MagnifyingGlassIcon,
+    Icon: HourglassIcon,
     frame: "[--frame:var(--pulp-red)]",
   },
   {
     to: routes.newCharacter,
     year: "1937",
     title: "Świeża krew",
-    Icon: SparkleIcon,
+    Icon: MagnifyingGlassIcon,
     frame: "[--frame:var(--navy)]",
   },
 ];
@@ -47,7 +47,7 @@ export function StartView() {
             <Link
               to={path.to}
               className={cn(
-                "group flex w-full flex-col overflow-hidden rounded-xl border-2 border-[var(--frame)] bg-card text-center shadow-[6px_6px_0_var(--frame)] transition outline-none hover:-translate-y-1 hover:shadow-[8px_10px_0_var(--frame)] focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-0.5 active:shadow-[2px_2px_0_var(--frame)]",
+                "group flex w-full flex-col overflow-hidden rounded-xl border-2 border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center shadow-[6px_6px_0_var(--frame)] transition outline-none hover:-translate-y-1 hover:shadow-[8px_10px_0_var(--frame)] focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-0.5 active:shadow-[2px_2px_0_var(--frame)]",
                 path.frame,
               )}
             >
@@ -55,7 +55,7 @@ export function StartView() {
                 {path.year}
               </span>
               {/* A second, inner frame and the sheet's sunburst behind the badge. */}
-              <span className="m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] bg-[repeating-conic-gradient(from_0deg_at_50%_2.75rem,var(--rays)_0deg_6deg,transparent_6deg_14deg)] px-2 py-3">
+              <span className="m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] bg-[repeating-conic-gradient(from_0deg_at_50%_2.75rem,color-mix(in_oklab,var(--frame)_14%,transparent)_0deg_6deg,transparent_6deg_14deg)] px-2 py-3">
                 <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] transition-transform group-hover:scale-110 group-hover:-rotate-6">
                   <path.Icon
                     weight="duotone"
