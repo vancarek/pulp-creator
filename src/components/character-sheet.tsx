@@ -97,7 +97,10 @@ export function CharacterSheet({
         <TabsContent
           value="investigator"
           keepMounted
-          className={cn("flex flex-col gap-4 print:break-after-page", slide)}
+          className={cn(
+            "flex flex-col gap-4 data-ending-style:hidden print:break-after-page",
+            page === "investigator" && slide,
+          )}
         >
           <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
             <IdentityCard
@@ -113,7 +116,10 @@ export function CharacterSheet({
         <TabsContent
           value="story"
           keepMounted
-          className={cn("flex flex-col gap-4 print:mt-4", slide)}
+          className={cn(
+            "flex flex-col gap-4 data-ending-style:hidden print:mt-4",
+            page === "story" && slide,
+          )}
         >
           <BackstoryCard character={character} />
           <Possessions character={character} />
