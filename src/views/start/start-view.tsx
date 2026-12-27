@@ -14,6 +14,8 @@ type Path = {
   to: string;
   year: string;
   title: string;
+  /** The button's word. */
+  action: string;
   Icon: Icon;
   /** The card's colour, as the sheet frames its sections. */
   frame: string;
@@ -25,15 +27,17 @@ const PATHS: Path[] = [
     to: routes.investigators,
     year: "1920",
     title: "Weteran lat 20.",
+    action: "Wracam",
     Icon: HourglassIcon,
-    frame: "[--frame:var(--pulp-red)]",
+    frame: "[--frame:var(--navy)]",
   },
   {
     to: routes.newCharacter,
     year: "1937",
     title: "Świeża krew",
+    action: "Wkraczam",
     Icon: MagnifyingGlassIcon,
-    frame: "[--frame:var(--navy)]",
+    frame: "[--frame:var(--pulp-red)]",
   },
 ];
 
@@ -71,7 +75,7 @@ export function StartView() {
                   {path.title}
                 </h2>
                 <span className="pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card">
-                  Wybieram
+                  {path.action}
                 </span>
               </span>
             </Link>
