@@ -32,7 +32,7 @@ export function StepArchetype({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="px-3 py-3 text-center text-lg leading-snug font-medium">
+      <p className="py-3 text-center text-lg leading-snug font-medium">
         Archetyp mówi, jakim typem bohatera jest Twoja postać. Daje{" "}
         {ARCHETYPE_POINTS} punktów do rozdania na umiejętności i jedną cechę
         główną, którą podnosimy do {PULP_CORE_VALUE}.
