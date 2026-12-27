@@ -47,10 +47,11 @@ export function ArchetypeCarousel({
               className={cn(posterPanel(archetype.id === chosen), "bg-card")}
             >
               {/* Solid, in the shade of the posters' darker rays; the picked
-                  one in full red, its title and tag edged in cream. */}
+                  one in full red, its title and tag edged in cream. The title stays
+                  navy either way. */}
               <div
                 className={cn(
-                  "flex flex-col items-center gap-3 px-3 py-4 text-[var(--frame)]",
+                  "flex flex-col items-center gap-3 px-3 py-4 text-navy",
                   archetype.id === chosen
                     ? "bg-pulp-red"
                     : "bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))]",
