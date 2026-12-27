@@ -15,7 +15,7 @@ export function AppShell() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:h-20">
           <Link
             to={home}
-            className="pulp-logo rounded-sm text-3xl leading-none outline-none focus-visible:ring-3 focus-visible:ring-ring sm:text-5xl"
+            className="pulp-heading rounded-sm text-3xl leading-none outline-none focus-visible:ring-3 focus-visible:ring-ring sm:text-5xl"
           >
             Pulp Cthulhu
           </Link>
