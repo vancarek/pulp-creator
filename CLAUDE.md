@@ -88,3 +88,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Don't re-run the full validate gate locally before pushing once CI exists
   for it — see VERIFICATION.md.
 - Never edit or commit directly on `main`.
+- Standing permission from the repo owner, don't ask for any of these: once a
+  change is committed and pushed, open its pull request, watch it, and merge it
+  (merge commit) as soon as CI passes on its head. Still ask when CI is red for
+  a reason you can't fix, or a review comment is waiting on the owner.
