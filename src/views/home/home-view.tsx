@@ -9,6 +9,8 @@ import { findArchetype } from "@/lib/rules/archetypes";
 // What each veteran did back then, in turn: the cards shouldn't all say it alike.
 const BACK_THEN = ["Dawniej", "Niegdyś", "Ongiś", "Kiedyś"];
 
+const NOWADAYS = ["A dzisiaj?", "A teraz?", "A obecnie?", "Co dziś?"];
+
 export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
 
@@ -38,6 +40,7 @@ export function HomeView() {
                 to={routes.character(character.slug)}
                 frame={NAVY_FRAME}
                 row
+                followUp={NOWADAYS[index % NOWADAYS.length]}
                 title={character.name}
                 action={[
                   character.occupation &&

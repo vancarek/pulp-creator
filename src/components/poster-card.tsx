@@ -1,12 +1,16 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 
+import { PosterPill } from "@/components/poster-pill";
 import { Sunburst } from "@/components/sunburst";
 import { cn } from "@/lib/utils";
 
 /** A card in the navy frame, turning to the red one when pointed at. */
 export const NAVY_FRAME = "[--frame:var(--navy)] [--other:var(--pulp-red)]";
 export const RED_FRAME = "[--frame:var(--pulp-red)] [--other:var(--navy)]";
+
+/** How long the follow-up question stays before the card opens. */
+const ASKING_MS = 900;
 
 /**
  * A choice to tap, drawn like a poster: a sunburst behind a round medallion,
@@ -22,6 +26,7 @@ export function PosterCard({
   medallionClassName,
   title,
   action,
+  followUp,
 }: {
   to: string;
   /** `NAVY_FRAME` or `RED_FRAME`. */
@@ -32,10 +37,30 @@ export function PosterCard({
   medallionClassName: string;
   title: string;
   action: string;
+  /** A question the pill asks on the way, after the card is picked. */
+  followUp?: string;
 }) {
+  const navigate = useNavigate();
+  const [asked, setAsked] = useState(false);
+
+  useEffect(() => {
+    if (!asked) return;
+    const timer = setTimeout(() => void navigate(to), ASKING_MS);
+    return () => clearTimeout(timer);
+  }, [asked, navigate, to]);
+
+  function ask(event: MouseEvent) {
+    // A new tab or window opens straight away.
+    const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+    if (!followUp || elsewhere) return;
+    event.preventDefault();
+    setAsked(true);
+  }
+
   return (
     <Link
       to={to}
+      onClick={ask}
       className={cn(
         "group flex w-full flex-col overflow-hidden rounded-xl border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         frame,
@@ -71,7 +96,7 @@ export function PosterCard({
         <span
           className={cn(
             "flex flex-col items-center gap-1.5",
-            row && "min-w-0 flex-1",
+            row && "min-w-0 flex-1 self-center",
           )}
         >
           <h2
@@ -82,14 +107,12 @@ export function PosterCard({
           >
             {title}
           </h2>
-          <span
-            className={cn(
-              "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card",
-              row && "rounded-xl px-3 py-1 text-sm",
-            )}
-          >
-            {action}
-          </span>
+          <PosterPill
+            action={action}
+            followUp={followUp}
+            asked={asked}
+            className={row ? "w-full rounded-xl px-3 py-1 text-sm" : undefined}
+          />
         </span>
       </span>
     </Link>
