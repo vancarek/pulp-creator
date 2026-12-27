@@ -4,10 +4,12 @@ import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import { TALENT_SLOTS } from "@/lib/character-editor";
+import { LEAD_TEXT } from "@/lib/lead-text";
 import { findTalent } from "@/lib/rules/talents";
+import { cn } from "@/lib/utils";
 
 function Empty() {
-  return <p className="text-muted-foreground">—</p>;
+  return <p className={cn(LEAD_TEXT, "text-muted-foreground")}>—</p>;
 }
 
 export function Possessions({
@@ -25,7 +27,7 @@ export function Possessions({
         <SectionHeading band>Talenty</SectionHeading>
         <CardContent className="flex flex-col gap-3">
           {character.talentIds.length > 0 && (
-            <ul className="flex flex-col gap-2">
+            <ul className={cn(LEAD_TEXT, "flex flex-col gap-3")}>
               {character.talentIds.map((id) => {
                 const talent = findTalent(id);
                 return (
@@ -61,7 +63,7 @@ export function Possessions({
       </Card>
       <Card className="[--frame:var(--navy)]">
         <SectionHeading band>Ekwipunek</SectionHeading>
-        <CardContent className="whitespace-pre-line">
+        <CardContent className={cn(LEAD_TEXT, "whitespace-pre-line")}>
           {character.equipment || <Empty />}
         </CardContent>
       </Card>
@@ -71,7 +73,7 @@ export function Possessions({
           {character.fellows.length === 0 ? (
             <Empty />
           ) : (
-            <ul className="flex flex-col gap-1">
+            <ul className={cn(LEAD_TEXT, "flex flex-col gap-1")}>
               {character.fellows.map((fellow) => (
                 <li
                   key={`${fellow.character}-${fellow.player}`}
