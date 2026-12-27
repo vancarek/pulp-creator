@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   HourglassIcon,
   type Icon,
   MagnifyingGlassIcon,
@@ -71,9 +70,8 @@ export function StartView() {
                 <h2 className="pulp-heading text-3xl leading-none whitespace-nowrap text-[var(--frame)] [paint-order:stroke_fill] [text-shadow:none] group-hover:[-webkit-text-stroke:6px_var(--card)] group-focus-visible:[-webkit-text-stroke:6px_var(--card)] group-active:[-webkit-text-stroke:6px_var(--card)]">
                   {path.title}
                 </h2>
-                <span className="pulp-label mt-1 inline-flex items-center gap-2 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card">
+                <span className="pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card">
                   Wybieram
-                  <ArrowRightIcon weight="bold" aria-hidden="true" />
                 </span>
               </span>
             </Link>
