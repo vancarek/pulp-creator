@@ -1,6 +1,8 @@
 import { CheckIcon } from "@phosphor-icons/react";
 
+import { PosterHead } from "@/components/poster-head";
 import { PULP_CORE_VALUE } from "@/lib/conversion";
+import { posterPanel } from "@/lib/poster-panel";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { characteristicName } from "@/lib/rules/characteristics";
 import { cn } from "@/lib/utils";
@@ -13,7 +15,7 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
 
   if (!archetype) {
     return (
-      <p className="text-muted-foreground">
+      <p className="text-center text-lg leading-snug font-medium">
         Najpierw wybierz archetyp w kroku 1.
       </p>
     );
@@ -22,7 +24,7 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
   const choice = archetype.coreOptions.length > 1;
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted-foreground">
+      <p className="text-center text-lg leading-snug font-medium">
         {archetype.name}:{" "}
         {choice ? "wybierz cechę główną" : "cecha główna jest jedna"}. W Pulp
         rośnie do {PULP_CORE_VALUE}, wyższa zostaje bez zmian.
@@ -46,27 +48,28 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
                 })
               }
               className={cn(
-                "flex flex-col items-center gap-1 rounded-lg border-2 border-navy/40 bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                picked && "border-navy ring-3 ring-navy",
+                posterPanel(picked),
+                "flex flex-col outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               )}
             >
-              <span className="pulp-heading text-2xl">
-                {characteristicName(key)}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                na karcie Zewu: {original[key]}
-              </span>
-              <span className="font-display text-xl font-bold">
-                w Pulp: {Math.max(original[key], PULP_CORE_VALUE)}
-              </span>
-              <span
-                className={cn(
-                  "pulp-label flex items-center gap-1 text-navy uppercase",
-                  !picked && "invisible",
-                )}
-              >
-                <CheckIcon weight="bold" />
-                Wybrana
+              <PosterHead
+                picked={picked}
+                title={characteristicName(key)}
+                pill={`na karcie Zewu: ${original[key]}`}
+              />
+              <span className="flex w-full flex-col items-center gap-1 p-3">
+                <span className="font-display text-3xl font-bold">
+                  w Pulp: {Math.max(original[key], PULP_CORE_VALUE)}
+                </span>
+                <span
+                  className={cn(
+                    "pulp-label flex items-center gap-1 text-xl text-navy uppercase",
+                    !picked && "invisible",
+                  )}
+                >
+                  <CheckIcon weight="bold" />
+                  Wybrana
+                </span>
               </span>
             </button>
           );

@@ -43,7 +43,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await expect(page.getByText("90/100")).toBeVisible();
   // No saving until every point is spent.
-  await expect(page.getByRole("button", { name: "Zapisz" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Zapisz" })).toHaveCount(0);
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
@@ -87,12 +87,10 @@ test("a choice of two characteristics is made on its own step", async ({
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
-  await expect(page.getByText("wybierz cechę główną i")).toBeVisible();
   const looks = page.getByRole("button", { name: /^Wygląd/ });
   await expect(looks).toHaveAttribute("aria-pressed", "false");
   await looks.click();
   await expect(looks).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("wybierz cechę główną i")).toHaveCount(0);
 });
 
 test("archetype details: beside the list, or in a dialog on a phone", async ({

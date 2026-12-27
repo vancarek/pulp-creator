@@ -1,7 +1,6 @@
 import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
@@ -24,18 +23,20 @@ export function StepBonus({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted-foreground">
+      <p className="text-center text-lg leading-snug font-medium">
         Archetyp daje {ARCHETYPE_POINTS} punktów na swoje umiejętności.
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </p>
       <div
-        className="sticky top-[calc(13rem+5px+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-lg border-2 border-navy bg-card px-4 py-2 shadow-[3px_3px_0_var(--navy)] sm:top-[calc(14rem+5px+env(safe-area-inset-top))]"
+        className="sticky top-[calc(12rem+5px+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2 sm:top-[calc(13rem+5px+env(safe-area-inset-top))]"
         aria-live="polite"
       >
-        <span className="pulp-label text-navy uppercase">Pozostało</span>
+        <span className="pulp-label text-xl text-navy uppercase">
+          Pozostało
+        </span>
         <span
           className={cn(
-            "font-display text-3xl font-bold tabular-nums",
+            "font-display text-4xl font-bold tabular-nums",
             left === 0 && "text-pulp-red",
           )}
         >
@@ -45,69 +46,67 @@ export function StepBonus({ state, dispatch }: StepProps) {
           </span>
         </span>
       </div>
-      <Card>
-        <CardContent>
-          <ul className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((skill) => {
-              const bonus = state.bonus[skill.id] ?? 0;
-              const value = sheetValue(state, skill.id);
-              return (
-                <li
-                  key={skill.id}
-                  className="flex items-center gap-2 py-1 even:bg-paper-deep/35"
+      <div className="rounded-xl border-[5px] border-navy bg-card px-3 py-2">
+        <ul className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill) => {
+            const bonus = state.bonus[skill.id] ?? 0;
+            const value = sheetValue(state, skill.id);
+            return (
+              <li
+                key={skill.id}
+                className="flex items-center gap-2 py-1 even:bg-paper-deep/35"
+              >
+                <span className="pulp-label min-w-0 flex-1 text-lg leading-tight">
+                  {skill.name}
+                  <span className="block font-sans text-base font-medium">
+                    {value}
+                    {bonus > 0 && (
+                      <>
+                        {" "}
+                        + <b className="text-pulp-red">{bonus}</b> ={" "}
+                        <b className="text-ink">{value + bonus}</b>
+                      </>
+                    )}
+                  </span>
+                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={`${skill.name}: odejmij ${STEP}`}
+                  disabled={bonus === 0}
+                  onClick={() =>
+                    dispatch({
+                      type: "bonus",
+                      id: skill.id,
+                      points: bonus - STEP,
+                    })
+                  }
                 >
-                  <span className="pulp-label min-w-0 flex-1 leading-tight">
-                    {skill.name}
-                    <span className="block font-sans text-sm font-normal text-muted-foreground">
-                      {value}
-                      {bonus > 0 && (
-                        <>
-                          {" "}
-                          + <b className="text-pulp-red">{bonus}</b> ={" "}
-                          <b className="text-ink">{value + bonus}</b>
-                        </>
-                      )}
-                    </span>
-                  </span>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label={`${skill.name}: odejmij ${STEP}`}
-                    disabled={bonus === 0}
-                    onClick={() =>
-                      dispatch({
-                        type: "bonus",
-                        id: skill.id,
-                        points: bonus - STEP,
-                      })
-                    }
-                  >
-                    <MinusIcon weight="bold" />
-                  </Button>
-                  <span className="w-8 text-center font-display text-xl font-bold tabular-nums">
-                    {bonus}
-                  </span>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label={`${skill.name}: dodaj ${STEP}`}
-                    disabled={left === 0}
-                    onClick={() =>
-                      dispatch({
-                        type: "bonus",
-                        id: skill.id,
-                        points: bonus + STEP,
-                      })
-                    }
-                  >
-                    <PlusIcon weight="bold" />
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-        </CardContent>
-      </Card>
+                  <MinusIcon weight="bold" />
+                </Button>
+                <span className="w-8 text-center font-display text-xl font-bold tabular-nums">
+                  {bonus}
+                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={`${skill.name}: dodaj ${STEP}`}
+                  disabled={left === 0}
+                  onClick={() =>
+                    dispatch({
+                      type: "bonus",
+                      id: skill.id,
+                      points: bonus + STEP,
+                    })
+                  }
+                >
+                  <PlusIcon weight="bold" />
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }

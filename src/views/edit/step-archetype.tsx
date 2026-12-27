@@ -2,6 +2,7 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 import { ArchetypeFacts, CoreFilter } from "@/components/archetype-list";
+import { PosterHead } from "@/components/poster-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -13,13 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import type { CharacteristicKey, Characteristics } from "@/lib/character";
 import { PULP_CORE_VALUE } from "@/lib/conversion";
+import { posterPanel } from "@/lib/poster-panel";
 import {
   type ArchetypeDef,
   archetypesWith,
   findArchetype,
 } from "@/lib/rules/archetypes";
 import { characteristicName } from "@/lib/rules/characteristics";
-import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
 
@@ -30,8 +31,8 @@ function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
       <DialogTrigger
         render={
           <Button
-            variant="outline"
-            className="lg:hidden"
+            variant="link"
+            className="pulp-label text-base text-navy uppercase underline lg:hidden"
             aria-label={`Szczegóły: ${archetype.name}`}
           />
         }
@@ -50,7 +51,9 @@ function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
           </DialogClose>
         </div>
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
-          <p className="text-sm">{archetype.description}</p>
+          <p className="text-lg leading-snug font-medium">
+            {archetype.description}
+          </p>
           <ArchetypeFacts archetype={archetype} />
         </div>
       </DialogContent>
@@ -71,50 +74,48 @@ function ArchetypeOption({
   onSelect: () => void;
 }) {
   return (
-    <Card
-      className={cn(
-        "border-l-8 border-l-pulp-red",
-        selected && "ring-3 ring-navy",
-      )}
-    >
-      <CardContent className="flex flex-col gap-3">
-        <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
-          <h3 className="pulp-heading text-2xl">{archetype.name}</h3>
-          <p className="shrink-0 rounded-md bg-navy px-2 py-1 font-display text-lg leading-tight font-bold text-paper">
-            {archetype.coreOptions
-              .map((key) => `${characteristicName(key)} ${sheet[key]}`)
-              .join(" lub ")}
-            <span className="block font-sans text-xs font-normal">
-              na karcie Zewu
-            </span>
-          </p>
-        </div>
-        <p className="text-sm text-muted-foreground">{archetype.description}</p>
+    <article className={posterPanel(selected)}>
+      <div className="flex flex-col">
+        <PosterHead
+          as="h3"
+          picked={selected}
+          title={archetype.name}
+          pill={archetype.coreOptions
+            .map((key) => `${characteristicName(key)} ${sheet[key]}`)
+            .join(" lub ")}
+        />
+      </div>
+      <div className="flex flex-col gap-3 p-4">
+        <p className="text-lg leading-snug font-medium">
+          {archetype.description}
+        </p>
         {archetype.coreOptions.length > 1 && (
-          <p className="text-sm font-medium">
+          <p className="pulp-label text-navy">
             Dwie cechy do wyboru: główną wskażesz w następnym kroku.
           </p>
         )}
-        <div className="flex items-center justify-between gap-3">
-          <DetailsDialog archetype={archetype} />
-          <div className="ml-auto" aria-live="polite">
-            {selected ? (
-              <p className="pulp-label flex min-h-11 items-center gap-1 text-navy uppercase">
-                <CheckIcon weight="bold" />
-                Wybrany
-              </p>
-            ) : (
-              <Button
-                aria-label={`Wybierz: ${archetype.name}`}
-                onClick={onSelect}
-              >
-                Wybierz
-              </Button>
-            )}
-          </div>
+        <div aria-live="polite">
+          {selected ? (
+            <p className="pulp-label flex h-12 items-center justify-center gap-2 rounded-lg bg-navy text-xl text-chrome-foreground uppercase">
+              <CheckIcon weight="bold" />
+              Wybrany
+            </p>
+          ) : (
+            <Button
+              variant="accent"
+              className="h-12 w-full text-xl"
+              aria-label={`Wybierz: ${archetype.name}`}
+              onClick={onSelect}
+            >
+              Wybieram!
+            </Button>
+          )}
         </div>
-      </CardContent>
-    </Card>
+        <div className="flex justify-center lg:hidden">
+          <DetailsDialog archetype={archetype} />
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -137,7 +138,7 @@ export function StepArchetype({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted-foreground">
+      <p className="text-center text-lg leading-snug font-medium">
         Archetyp określa, jakim bohaterem pulpowym jest postać. Jego cecha
         główna w Pulp rośnie sama do {PULP_CORE_VALUE}.
       </p>
@@ -165,7 +166,9 @@ export function StepArchetype({ state, dispatch }: StepProps) {
               {chosen ? (
                 <>
                   <h3 className="pulp-heading text-2xl">{chosen.name}</h3>
-                  <p className="text-sm">{chosen.description}</p>
+                  <p className="text-lg leading-snug font-medium">
+                    {chosen.description}
+                  </p>
                   <ArchetypeFacts archetype={chosen} />
                 </>
               ) : (

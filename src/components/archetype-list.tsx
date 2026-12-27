@@ -17,7 +17,7 @@ function Facts({ label, children }: { label: string; children: string }) {
   return (
     <div>
       <dt className="pulp-label text-navy uppercase">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+      <dd className="text-lg leading-snug font-medium">{children}</dd>
     </div>
   );
 }
