@@ -41,6 +41,11 @@ const PATHS: Path[] = [
   },
 ];
 
+// The title's outline and the button's ring come with the rays, but leave only
+// once the rays are back (their fade takes 400 ms).
+const AFTER_RAYS =
+  "motion-safe:delay-400 motion-safe:duration-200 group-hover:delay-0 group-focus-visible:delay-0 group-active:delay-0";
+
 export function StartView() {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
@@ -71,10 +76,20 @@ export function StartView() {
                     aria-hidden="true"
                   />
                 </span>
-                <h2 className="pulp-heading text-3xl leading-none whitespace-nowrap text-[var(--frame)] [paint-order:stroke_fill] [text-shadow:none] group-hover:[-webkit-text-stroke:6px_var(--card)] group-focus-visible:[-webkit-text-stroke:6px_var(--card)] group-active:[-webkit-text-stroke:6px_var(--card)]">
+                <h2
+                  className={cn(
+                    "pulp-heading text-3xl leading-none whitespace-nowrap text-[var(--frame)] [-webkit-text-stroke:6px_transparent] [paint-order:stroke_fill] [text-shadow:none] group-hover:[-webkit-text-stroke-color:var(--card)] group-focus-visible:[-webkit-text-stroke-color:var(--card)] group-active:[-webkit-text-stroke-color:var(--card)] motion-safe:transition-[-webkit-text-stroke-color]",
+                    AFTER_RAYS,
+                  )}
+                >
                   {path.title}
                 </h2>
-                <span className="pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card">
+                <span
+                  className={cn(
+                    "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
+                    AFTER_RAYS,
+                  )}
+                >
                   {path.action}
                 </span>
               </span>
