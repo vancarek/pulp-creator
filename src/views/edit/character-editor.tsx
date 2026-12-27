@@ -4,7 +4,7 @@ import {
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useReducer, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
 import { Button } from "@/components/ui/button";
@@ -62,13 +62,19 @@ export function CharacterEditor({
   draft: EditorDraft | null;
 }) {
   const navigate = useNavigate();
+  const { pathname, state: asked } = useLocation();
+  // The step the sheet's button asked for, over the draft's.
+  const wanted = (asked as { step?: number } | null)?.step;
   const [state, dispatch] = useReducer(
     editorReducer,
     draft?.character ?? character,
     startEditing,
   );
   const [step, setStep] = useState(() =>
-    Math.min(Math.max(draft?.step ?? 0, 0), STEPS.length - 1),
+    Math.min(
+      Math.max(wanted ? wanted - 1 : (draft?.step ?? 0), 0),
+      STEPS.length - 1,
+    ),
   );
   const [saving, setSaving] = useState(false);
   const { todo, Step } = STEPS[step];
@@ -82,6 +88,11 @@ export function CharacterEditor({
     coreMissing && "wybierz cechę główną",
     left > 0 && `rozdaj punkty archetypu (zostało ${left})`,
   ].filter(Boolean);
+
+  // Forgotten once used, so a reload stays on the step reached since.
+  useEffect(() => {
+    if (wanted) void navigate(pathname, { replace: true, state: null });
+  }, [wanted, pathname, navigate]);
 
   useEffect(() => {
     void editorDrafts.save(character, {

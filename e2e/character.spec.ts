@@ -47,11 +47,23 @@ test("printing includes both pages of the sheet", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("a veteran is a 1920s investigator until upgraded", async ({ page }) => {
+test("a veteran's missing Pulp fields lead to their steps", async ({
+  page,
+}) => {
   await openCharacter(page, "harvey-smith");
-  await expect(page.getByText("1920", { exact: true })).toBeVisible();
-  await expect(page.getByText("Archetyp", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Czas na Pulp!" })).toBeVisible();
+  await expect(page.getByText("1937", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Może to już/ })).toBeVisible();
+  await page.getByRole("link", { name: "Wybierz archetyp" }).click();
+  await expect(
+    page.getByRole("button", { name: "1 Archetyp" }),
+  ).toHaveAttribute("aria-current", "step");
+  await page.goBack();
+  await page.getByRole("tab", { name: "Historia" }).click();
+  await page.getByRole("link", { name: "Wybierz talenty" }).click();
+  await expect(page.getByRole("button", { name: "4 Talenty" })).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
 });
 
 test("a changed sheet travels in its link", async ({ page }) => {

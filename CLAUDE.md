@@ -87,8 +87,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - A portrait is the player's own upload, from the portrait box on the sheet
   (`src/lib/portrait-image.ts` shrinks it to a data URL); there are no
   ready-made ones and no placeholder picture.
-- An investigator is a Pulp one once they have an archetype (`src/lib/pulp.ts`);
-  until then the sheet is the 1920s Call of Cthulhu one.
+- Every sheet is the 1937 Pulp one. A missing archetype or talent shows as a
+  button to the upgrade's step (`src/components/sheet/upgrade-link.tsx`);
+  `src/lib/pulp.ts` says whether the upgrade has started.
 - "Link" carries a changed sheet, minus the portrait, in the link's hash
   (`src/lib/share-link.ts`).
 

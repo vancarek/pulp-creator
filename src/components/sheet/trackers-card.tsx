@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
-import { isPulp } from "@/lib/pulp";
 import type { DerivedStats } from "@/lib/rules/derived";
 
 function Tracker({
@@ -51,7 +50,7 @@ export function TrackersCard({
           label="Punkty Wytrzymałości"
           current={character.currentHp ?? derived.hp}
           max={derived.hp}
-          note={`(KON + BC) / ${isPulp(character) ? 5 : 10}`}
+          note="(KON + BC) / 5"
         />
         <Tracker
           label="Punkty Poczytalności"

@@ -8,8 +8,10 @@ import { Possessions } from "@/components/sheet/possessions";
 import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { SkillsCard } from "@/components/sheet/skills-card";
 import { TrackersCard } from "@/components/sheet/trackers-card";
+import { UpgradeAlert } from "@/components/sheet/upgrade-alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Character } from "@/lib/character";
+import { isPulp } from "@/lib/pulp";
 import { derive } from "@/lib/rules/derived";
 import { type Point, swipeDirection } from "@/lib/swipe";
 import { cn } from "@/lib/utils";
@@ -36,6 +38,12 @@ export function CharacterSheet({
   below?: ReactNode;
 }) {
   const derived = derive(character);
+  // Only a sheet that can be changed leads to the upgrade.
+  const upgradable = !!onPortraitChange;
+  const untouched =
+    !isPulp(character) &&
+    character.talentIds.length === 0 &&
+    Object.keys(character.archetypeBonus ?? {}).length === 0;
   const [page, setPage] = useState<Page>("investigator");
   // The side the page comes in from; none until it has been turned.
   const [from, setFrom] = useState<"left" | "right">();
@@ -89,6 +97,8 @@ export function CharacterSheet({
         {/* A strip of the page, so what scrolls by doesn't run into the tabs. */}
         <div aria-hidden="true" className="-mx-4 h-3 bg-paper" />
       </div>
+      {/* Above both pages. */}
+      {upgradable && untouched && <UpgradeAlert />}
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -106,6 +116,7 @@ export function CharacterSheet({
             <IdentityCard
               character={character}
               onPortraitChange={onPortraitChange}
+              upgradable={upgradable}
             />
             <CharacteristicsCard character={character} derived={derived} />
           </div>
@@ -122,7 +133,7 @@ export function CharacterSheet({
           )}
         >
           <BackstoryCard character={character} />
-          <Possessions character={character} />
+          <Possessions character={character} upgradable={upgradable} />
         </TabsContent>
       </div>
       {below}

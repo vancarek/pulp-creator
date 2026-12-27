@@ -85,8 +85,8 @@ describe("derive", () => {
       damageBonus: "0",
     });
   });
-  it("halves hit points before the Pulp upgrade", () => {
-    expect(derive(character({ archetypeId: null })).hp).toBe(12);
+  it("gives Pulp hit points before an archetype is picked", () => {
+    expect(derive(character({ archetypeId: null })).hp).toBe(25);
   });
   it("allows 99 Sanity without Cthulhu Mythos", () => {
     expect(derive(character()).maxSanity).toBe(99);

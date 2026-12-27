@@ -1,41 +1,52 @@
 import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
+import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
-import { isPulp } from "@/lib/pulp";
+import { TALENT_SLOTS } from "@/lib/character-editor";
 import { findTalent } from "@/lib/rules/talents";
 
 function Empty() {
   return <p className="text-muted-foreground">—</p>;
 }
 
-export function Possessions({ character }: { character: Character }) {
+export function Possessions({
+  character,
+  upgradable = false,
+}: {
+  character: Character;
+  /** Whether missing talents can be picked from here. */
+  upgradable?: boolean;
+}) {
+  const missing = upgradable && character.talentIds.length < TALENT_SLOTS;
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {isPulp(character) && (
-        <Card>
-          <SectionHeading band>Talenty</SectionHeading>
-          <CardContent>
-            {character.talentIds.length === 0 ? (
-              <Empty />
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {character.talentIds.map((id) => {
-                  const talent = findTalent(id);
-                  return (
-                    <li key={id}>
-                      <strong className="pulp-label">
-                        {talent?.name ?? id}
-                      </strong>
-                      {talent && ` — ${talent.summary}`}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      )}
+      <Card>
+        <SectionHeading band>Talenty</SectionHeading>
+        <CardContent className="flex flex-col gap-3">
+          {character.talentIds.length > 0 && (
+            <ul className="flex flex-col gap-2">
+              {character.talentIds.map((id) => {
+                const talent = findTalent(id);
+                return (
+                  <li key={id}>
+                    <strong className="pulp-label">{talent?.name ?? id}</strong>
+                    {talent && ` — ${talent.summary}`}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {missing && (
+            <UpgradeLink step={4}>
+              {character.talentIds.length
+                ? "Dobierz talent"
+                : "Wybierz talenty"}
+            </UpgradeLink>
+          )}
+          {!missing && character.talentIds.length === 0 && <Empty />}
+        </CardContent>
+      </Card>
       <Card className="[--frame:var(--navy)]">
         <SectionHeading band>Gotówka i Dobytek</SectionHeading>
         <CardContent>
