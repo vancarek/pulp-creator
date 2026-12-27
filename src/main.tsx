@@ -1,5 +1,6 @@
 import "@fontsource/alfa-slab-one/latin-400.css";
 import "@fontsource/alfa-slab-one/latin-ext-400.css";
+import "@fontsource/amarante/latin-400.css";
 import "@fontsource/barlow-condensed/latin-400.css";
 import "@fontsource/barlow-condensed/latin-500.css";
 import "@fontsource/barlow-condensed/latin-600.css";

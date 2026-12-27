@@ -10,6 +10,7 @@
   --font-display:
     "Barlow Condensed", "Myriad Pro Condensed", ui-sans-serif, sans-serif;
   --font-title: "Alfa Slab One", Georgia, serif;
+  --font-logo: "Amarante", Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -82,6 +83,8 @@
   --print-shadow: 1px 1px 0 var(--pulp-red);
 
   --rays: #f2d2a6;
+  /* The outer edge of the logo. */
+  --logo-gold: #f4c542;
   /* A section's colour: the sheet frames some red, some navy. */
   --frame: var(--pulp-red);
 }
@@ -144,6 +147,24 @@
     text-shadow:
       -1px 1px 0 var(--frame),
       -2px 2px 0 var(--frame);
+  }
+
+  /* The site's title, after the cover's logo: navy, outlined red then gold,
+     with tall initials. */
+  .pulp-logo {
+    font-family: var(--font-logo);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--navy);
+    -webkit-text-stroke: 0.13em var(--pulp-red);
+    paint-order: stroke fill;
+    filter: drop-shadow(1px 1px 0 var(--logo-gold))
+      drop-shadow(-1px -1px 0 var(--logo-gold));
+  }
+  .pulp-logo b {
+    font-weight: inherit;
+    font-size: 1.25em;
   }
 
   /* Names and abbreviations ("KON"): condensed italic, navy over a red print. */

@@ -93,8 +93,8 @@ razem z postacią w repo danych.
 UI na shadcn (`base-nova`, czyli komponenty Base UI) z motywem przeniesionym z oficjalnej polskiej karty:
 papier `#f7dbb4`, granat `#41437e`, czerwień `#d04f5a`, łososiowy pas `#e8916b`, tło z promieniami,
 nagłówki sekcji z paskami, pola z samą pełną wartością (bez ½ i ⅕). Czcionki: Barlow Condensed (zamiast Verlag
-Condensed i Myriad Pro Bold Cond), również w zwykłym tekście. Tytuł w nagłówku ma styl
-imienia bohatera. Jeden motyw, bez trybu ciemnego:
+Condensed i Myriad Pro Bold Cond), również w zwykłym tekście. Tytuł w nagłówku nawiązuje do logo z okładki (Amarante).
+Jeden motyw, bez trybu ciemnego:
 jasna karta, niezależnie od ustawień systemu. Dwie strony karty to dwie zakładki: Badacz i Historia.
 
 ## PDF
