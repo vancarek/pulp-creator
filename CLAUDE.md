@@ -51,7 +51,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
   for names, labels and text (stands in for Verlag Condensed / Myriad Pro
   Bold Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
-  Rye for the initials on portrait placeholders. The header title is styled
+  The header title is styled
   like a hero's name (`.pulp-heading`).
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
@@ -81,8 +81,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.
-- Portraits are placeholders in `src/lib/portraits.ts` (SVG silhouettes);
-  real images will come from `pulp-data/portraits/`.
+- A portrait is the player's own upload, from the portrait on the sheet
+  (`src/lib/portrait-image.ts` shrinks it to a data URL); there are no
+  ready-made ones, only the placeholder in `src/assets/`.
 
 ## Workflow Rules
 

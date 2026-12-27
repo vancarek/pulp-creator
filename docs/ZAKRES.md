@@ -82,7 +82,7 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
    prośba o trwały zapis, instalacja jako PWA i „Pobierz kopię”. Imion graczy nie zbieramy.
 4. **Źródła podręcznika** (system gry, zawody, Poczytalność, ekwipunek) poda MG później.
    Do tego czasu moduły 1, 3 i 6 są zablokowane.
-5. **Portrety zostają.** Na razie placeholdery; obrazy AI trafią do `pulp-data/portraits/`.
+5. **Portrety są własne.** Gracz wgrywa swój portret z karty; gotowych nie podsuwamy, bez niego jest placeholder.
 
 ## Proponowana kolejność
 

@@ -19,7 +19,13 @@ import { derive } from "@/lib/rules/derived";
  * The sheet's two printed pages as tabs: the investigator, then their story
  * and belongings. Both stay mounted so printing (PDF) gets everything.
  */
-export function CharacterSheet({ character }: { character: Character }) {
+export function CharacterSheet({
+  character,
+  onPortraitChange,
+}: {
+  character: Character;
+  onPortraitChange: (portrait: string | null) => Promise<void>;
+}) {
   const derived = derive(character);
   return (
     <Tabs defaultValue="investigator">
@@ -34,7 +40,10 @@ export function CharacterSheet({ character }: { character: Character }) {
         className="flex flex-col gap-4 print:break-after-page"
       >
         <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <IdentityCard character={character} />
+          <IdentityCard
+            character={character}
+            onPortraitChange={onPortraitChange}
+          />
           <CharacteristicsCard character={character} derived={derived} />
         </div>
         <TrackersCard character={character} derived={derived} />

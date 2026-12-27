@@ -2,18 +2,18 @@ import { expect, test } from "@playwright/test";
 
 import { openCharacter } from "./utils";
 
-test("picking a portrait shows it on the sheet", async ({ page }) => {
+test("an uploaded portrait shows on the sheet until removed", async ({
+  page,
+}) => {
   await openCharacter(page, "przyklad");
-  await page.getByRole("link", { name: "Portret" }).click();
-  await expect(page.getByRole("heading", { name: "Portret" })).toBeVisible();
-  await page.getByRole("button", { name: /Portret 3/ }).click();
-  await expect(page.getByRole("button", { name: /Portret 3/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await page.getByRole("button", { name: "Zapisz portret" }).click();
-  await expect(page).toHaveURL(/\/p\/przyklad$/);
-  await expect(page.getByRole("img", { name: "Portret 3" })).toBeVisible();
+  const portrait = page.getByRole("img", { name: /^Portret:/ });
+  await expect(portrait).toHaveCount(0);
+  await page.getByLabel("Wgraj portret").setInputFiles("public/icon-192.png");
+  await expect(portrait).toBeVisible();
+  await page.reload();
+  await expect(portrait).toBeVisible();
+  await page.getByRole("button", { name: "Usuń portret" }).click();
+  await expect(portrait).toHaveCount(0);
 });
 
 test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {

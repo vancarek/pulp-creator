@@ -1,10 +1,16 @@
 import { LabeledValue } from "@/components/labeled-value";
-import { Portrait } from "@/components/portrait";
+import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Card } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import { findArchetype } from "@/lib/rules/archetypes";
 
-export function IdentityCard({ character }: { character: Character }) {
+export function IdentityCard({
+  character,
+  onPortraitChange,
+}: {
+  character: Character;
+  onPortraitChange: (portrait: string | null) => Promise<void>;
+}) {
   const archetype = findArchetype(character.archetypeId);
   return (
     <Card className="gap-0 overflow-hidden py-0">
@@ -12,7 +18,7 @@ export function IdentityCard({ character }: { character: Character }) {
         1937
       </div>
       <div className="flex flex-col gap-4 p-4 sm:flex-row">
-        <Portrait character={character} size="lg" />
+        <PortraitUpload character={character} onChange={onPortraitChange} />
         <div className="min-w-0 flex-1">
           <p className="pulp-label text-sm text-navy">Imię Bohatera</p>
           <h1 className="pulp-heading mb-3 text-4xl leading-tight sm:text-5xl">

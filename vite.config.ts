@@ -45,7 +45,7 @@ export default defineConfig({
       // linked manually from index.html.
       manifest: false,
       injectManifest: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2}"],
       },
       devOptions: {
         enabled: false,

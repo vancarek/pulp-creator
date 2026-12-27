@@ -7,7 +7,7 @@ Kreator postaci do Pulp Cthulhu (polskie wydanie, polskie nazwy) dla jednej dru�
 - większość graczy przenosi postacie z papierowych kart Zewu Cthulhu (MG przepisuje dane ręcznie),
 - jeden gracz tworzy postać od zera,
 - każda postać ma stałe hasło ustawione przez MG, związane z postacią,
-- portrety wygenerowane wcześniej przez AI, do wyboru,
+- własny portret gracza, wgrywany z karty,
 - eksport karty do PDF,
 - podgląd karty przez link, bez logowania,
 - dobre działanie na telefonie i komputerze, jako strona i jako PWA.
@@ -17,8 +17,8 @@ Kreator postaci do Pulp Cthulhu (polskie wydanie, polskie nazwy) dla jednej dru�
 ```
 pulp-creator (publiczne)                    pulp-data (prywatne) — źródło prawdy
 ├─ aplikacja React → GitHub Pages           ├─ players.json        slug, imię, hasło (ustawia MG)
-└─ public/access/<slug>.json                ├─ characters/<slug>.json
-   token zapisu zaszyfrowany hasłem postaci └─ portraits/*.webp
+└─ public/access/<slug>.json                └─ characters/<slug>.json
+   token zapisu zaszyfrowany hasłem postaci
 ```
 
 1. MG edytuje `players.json` w `pulp-data` (hasła jawnym tekstem; repo jest prywatne).
@@ -76,16 +76,17 @@ a repo aplikacji jest publiczne. Pełne opisy mogą leżeć w `pulp-data`.
 gracze rzucają na sesji; historię i ekwipunek wpisują wtedy sami.
 
 **Nowa postać:** kreator krok po kroku: koncept → archetyp → cechy (rzut w aplikacji albo wpisanie)
-→ profesja → umiejętności (licznik punktów) → talenty → historia → portret → podsumowanie.
+→ profesja → umiejętności (licznik punktów) → talenty → historia → podsumowanie.
 
 Na telefonie kroki z przyklejonym dolnym paskiem (punkty, Dalej/Wstecz), na komputerze formularz
 i podgląd karty na żywo obok siebie.
 
 ## Portrety
 
-MG wrzuca pliki do `pulp-data/portraits/` (WebP, ok. 1024 px). Aplikacja pobiera je przez API
-tym samym tokenem co karty i zamienia na `data:` URL, żeby trafiały też do PDF.
-Do decyzji: czy wybrany portret znika z puli dla pozostałych postaci.
+Gracz wgrywa portret z karty (po najechaniu na niego, a na telefonie przyciskiem z aparatem).
+Aplikacja przycina go i zmniejsza do `data:` URL w zapisie postaci, więc trafia też do PDF.
+Gotowych portretów nie ma — bez własnego widać placeholder. W etapie 2 portret zapisuje się
+razem z postacią w repo danych.
 
 ## Wygląd
 
@@ -93,7 +94,7 @@ UI na shadcn (`base-nova`, czyli komponenty Base UI) z motywem przeniesionym z o
 papier `#f7dbb4`, granat `#41437e`, czerwień `#d04f5a`, łososiowy pas `#e8916b`, tło z promieniami,
 nagłówki sekcji z paskami, pola z samą pełną wartością (bez ½ i ⅕). Czcionki: Barlow Condensed (zamiast Verlag
 Condensed i Myriad Pro Bold Cond), również w zwykłym tekście. Tytuł w nagłówku ma styl
-imienia bohatera; Rye zostaje w inicjałach na zastępczych portretach. Jeden motyw, bez trybu ciemnego:
+imienia bohatera. Jeden motyw, bez trybu ciemnego:
 jasna karta, niezależnie od ustawień systemu. Dwie strony karty to dwie zakładki: Badacz i Historia.
 
 ## PDF
@@ -113,12 +114,11 @@ Edycja tylko online.
 1. **Szkielet** ✅: React + Vite + TS w strukturze maat-core, model danych (Valibot), reguły z testami,
    widok karty w stylu polskiej karty postaci (shadcn + Base UI), druk do PDF, PWA, CI/CD z maat-core,
    postać przykładowa.
-   1a. **Portret i edycja** ✅: wybór portretu (6 placeholderów, zajęte przez inne postacie są
-   niedostępne) i edytor „Z Zewu do Pulp” w 4 krokach: archetyp, cecha główna (rośnie do 90),
+   1a. **Portret i edycja** ✅: własny portret wgrywany z karty i edytor „Z Zewu do Pulp” w 4 krokach: archetyp, cecha główna (rośnie do 90),
    100 punktów archetypu, talenty z listy. Zmiany zapisują się lokalnie w IndexedDB, do czasu
    etapu 2.
 2. **Dane i hasła:** repo `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem, odczyt i zapis
-   przez API GitHuba, link podglądu, portrety z repo.
+   przez API GitHuba, link podglądu, portrety w repo.
 3. **Konwersja z Zewu:** formularz przepisywania karty i przeliczenia Pulp.
 4. **Kreator nowej postaci.**
-5. **Dopracowanie:** wybór portretu, cache offline kart, ewentualny eksport PDF przez pdf-lib.
+5. **Dopracowanie:** cache offline kart, ewentualny eksport PDF przez pdf-lib.
