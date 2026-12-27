@@ -31,7 +31,7 @@ export function IdentityCard({
         <Sunburst x={88} y={104} className="fill-navy" />
         <PortraitUpload character={character} onChange={onPortraitChange} />
         <div className="flex min-w-0 flex-col items-start gap-2">
-          <h1 className="pulp-heading pulp-halo text-4xl leading-tight [--halo:var(--card)] sm:text-5xl">
+          <h1 className="pulp-heading pulp-halo text-4xl leading-tight tracking-normal [--halo:var(--card)] sm:text-5xl">
             {character.name}
           </h1>
           {calling && (
