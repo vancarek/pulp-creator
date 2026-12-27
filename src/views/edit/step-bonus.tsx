@@ -28,7 +28,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </p>
       <div
-        className="sticky top-[calc(12rem+5px+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2 sm:top-[calc(13rem+5px+env(safe-area-inset-top))]"
+        className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2"
         aria-live="polite"
       >
         <span className="pulp-label text-xl text-navy uppercase">

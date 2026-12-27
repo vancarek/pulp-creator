@@ -1,8 +1,7 @@
-import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 import { ArchetypeFacts, CoreFilter } from "@/components/archetype-list";
-import { PosterHead } from "@/components/poster-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -21,6 +20,7 @@ import {
   findArchetype,
 } from "@/lib/rules/archetypes";
 import { characteristicName } from "@/lib/rules/characteristics";
+import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
 
@@ -65,42 +65,66 @@ function ArchetypeOption({
   archetype,
   sheet,
   selected,
+  open,
+  onToggle,
   onSelect,
 }: {
   archetype: ArchetypeDef;
   /** The Call of Cthulhu characteristics. */
   sheet: Characteristics;
   selected: boolean;
+  /** Whether the description shows. */
+  open: boolean;
+  onToggle: () => void;
   onSelect: () => void;
 }) {
+  const id = `archetype-${archetype.id}`;
   return (
-    <article className={posterPanel(selected)}>
-      <div className="flex flex-col">
-        <PosterHead
-          as="h3"
-          picked={selected}
-          title={archetype.name}
-          pill={archetype.coreOptions
-            .map((key) => `${characteristicName(key)} ${sheet[key]}`)
-            .join(" lub ")}
-        />
-      </div>
-      <div className="flex flex-col gap-3 p-4">
-        <p className="text-lg leading-snug font-medium">
-          {archetype.description}
-        </p>
-        {archetype.coreOptions.length > 1 && (
-          <p className="pulp-label text-navy">
-            Dwie cechy do wyboru: główną wskażesz w następnym kroku.
+    <article className={cn(posterPanel(selected), "text-left")}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={onToggle}
+          className={cn(
+            "flex w-full items-center gap-3 px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
+            selected
+              ? "bg-[var(--frame)] text-chrome-foreground"
+              : "text-[var(--frame)]",
+          )}
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-2xl leading-none font-black uppercase italic">
+              {archetype.name}
+            </span>
+            <span className="mt-1 block text-base leading-tight font-semibold">
+              {archetype.coreOptions
+                .map((key) => `${characteristicName(key)} ${sheet[key]}`)
+                .join(" lub ")}
+            </span>
+          </span>
+          {selected && (
+            <CheckIcon weight="bold" aria-label="Wybrany" className="size-6" />
+          )}
+          <CaretDownIcon
+            weight="bold"
+            aria-hidden="true"
+            className={cn("size-5 shrink-0", open && "rotate-180")}
+          />
+        </button>
+      </h3>
+      {open && (
+        <div id={id} className="flex flex-col gap-3 bg-card p-4">
+          <p className="text-lg leading-snug font-medium">
+            {archetype.description}
           </p>
-        )}
-        <div aria-live="polite">
-          {selected ? (
-            <p className="pulp-label flex h-12 items-center justify-center gap-2 rounded-lg bg-navy text-xl text-chrome-foreground uppercase">
-              <CheckIcon weight="bold" />
-              Wybrany
+          {archetype.coreOptions.length > 1 && (
+            <p className="pulp-label text-navy">
+              Dwie cechy do wyboru: główną wskażesz w następnym kroku.
             </p>
-          ) : (
+          )}
+          {!selected && (
             <Button
               variant="accent"
               className="h-12 w-full text-xl"
@@ -110,11 +134,11 @@ function ArchetypeOption({
               Wybieram!
             </Button>
           )}
+          <div className="flex justify-center lg:hidden">
+            <DetailsDialog archetype={archetype} />
+          </div>
         </div>
-        <div className="flex justify-center lg:hidden">
-          <DetailsDialog archetype={archetype} />
-        </div>
-      </div>
+      )}
     </article>
   );
 }
@@ -123,6 +147,8 @@ export function StepArchetype({ state, dispatch }: StepProps) {
   const [core, setCore] = useState<CharacteristicKey | null>(null);
   const shown = archetypesWith(core);
   const chosen = findArchetype(state.character.archetypeId);
+  // One description at a time; the chosen one's to begin with.
+  const [open, setOpen] = useState(chosen?.id ?? null);
 
   function select(archetype: ArchetypeDef) {
     const [first, ...others] = archetype.coreOptions;
@@ -151,6 +177,10 @@ export function StepArchetype({ state, dispatch }: StepProps) {
                 archetype={archetype}
                 sheet={state.original}
                 selected={archetype.id === chosen?.id}
+                open={archetype.id === open}
+                onToggle={() =>
+                  setOpen(open === archetype.id ? null : archetype.id)
+                }
                 onSelect={() => select(archetype)}
               />
             </li>
@@ -159,7 +189,7 @@ export function StepArchetype({ state, dispatch }: StepProps) {
         <section
           aria-label="Szczegóły archetypu"
           aria-live="polite"
-          className="sticky top-[calc(15rem+env(safe-area-inset-top))] max-h-[calc(100dvh-22rem)] overflow-y-auto max-lg:hidden"
+          className="sticky top-[calc(5rem+env(safe-area-inset-top))] max-h-[calc(100dvh-11rem)] overflow-y-auto max-lg:hidden"
         >
           <Card>
             <CardContent className="flex flex-col gap-3">

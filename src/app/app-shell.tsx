@@ -1,5 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
 
+import { cn } from "@/lib/utils";
+
 import { APP_ROOT, routes } from "./routes";
 
 export function AppShell() {
@@ -9,9 +11,16 @@ export function AppShell() {
     pathname === APP_ROOT || pathname.startsWith(`${APP_ROOT}/`)
       ? routes.appHome
       : routes.reference;
+  // The upgrade needs the height: there the header scrolls away with the page.
+  const scrollsAway = pathname.endsWith("/edytuj");
   return (
     <>
-      <header className="pulp-marble sticky top-0 z-10 border-b-[5px] border-navy pt-[env(safe-area-inset-top)] print:hidden">
+      <header
+        className={cn(
+          "pulp-marble z-10 border-b-[5px] border-navy pt-[env(safe-area-inset-top)] print:hidden",
+          !scrollsAway && "sticky top-0",
+        )}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:h-20">
           <Link
             to={home}

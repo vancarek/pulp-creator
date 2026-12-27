@@ -31,25 +31,25 @@ const STEPS = [
   {
     title: "Archetyp",
     short: "archetyp",
-    todo: "wybierz archetyp",
+    todo: "Wybierz archetyp",
     Step: StepArchetype,
   },
   {
     title: "Cechy archetypu",
     short: "cecha",
-    todo: "cecha główna",
+    todo: "Cecha główna",
     Step: StepCharacteristics,
   },
   {
     title: "Punkty archetypu",
     short: "punkty",
-    todo: "rozdaj punkty",
+    todo: "Rozdaj punkty",
     Step: StepBonus,
   },
   {
     title: "Talenty",
     short: "talenty",
-    todo: "wybierz talenty",
+    todo: "Wybierz talenty",
     Step: StepTalents,
   },
 ];
@@ -121,28 +121,34 @@ export function CharacterEditor({
     <div className="flex flex-col gap-4 pb-24">
       {/* Always in sight: whoever comes back after a break sees where they are.
           Its height is fixed, as the steps' own sticky bars sit under it. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 flex h-32 flex-col justify-center gap-1 bg-chrome px-4 text-center text-chrome-foreground sm:top-[calc(5rem+5px+env(safe-area-inset-top))]">
-        <h1 className="pulp-logo text-2xl leading-none">
-          <b>C</b>zas <b>n</b>a <b>P</b>ulp!
-        </h1>
-        <h2 className="pulp-label truncate leading-tight">
-          {state.character.name} · {todo}
-        </h2>
-        <nav aria-label="Kroki" className="mt-1">
-          <ol className="flex justify-center gap-3">
+      <div className="sticky top-0 z-10 -mx-4 -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome px-4 pb-1 text-chrome-foreground">
+        <h1 className="sr-only">Czas na Pulp!</h1>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="pulp-label text-xl leading-tight whitespace-nowrap">
+            {todo}
+          </h2>
+          <p className="truncate text-base leading-tight font-medium">
+            {state.character.name} · {step + 1}/{STEPS.length}
+          </p>
+        </div>
+        <nav aria-label="Kroki">
+          <ol className="flex gap-1.5">
             {STEPS.map((s, index) => (
-              <li key={s.title}>
+              <li key={s.title} className="flex-1">
                 <button
                   type="button"
                   aria-label={`${index + 1} ${s.title}`}
                   aria-current={index === step ? "step" : undefined}
                   onClick={() => go(index)}
-                  className={cn(
-                    "size-11 rounded-full border-4 border-double border-chrome-foreground font-display text-lg font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring",
-                    index === step && "bg-chrome-foreground text-navy",
-                  )}
+                  // Taller than the line it draws, for a finger.
+                  className="group flex h-6 w-full items-center outline-none"
                 >
-                  {index + 1}
+                  <span
+                    className={cn(
+                      "h-1.5 w-full rounded-full bg-chrome-foreground/30 group-focus-visible:ring-3 group-focus-visible:ring-ring",
+                      index <= step && "bg-salmon",
+                    )}
+                  />
                 </button>
               </li>
             ))}
