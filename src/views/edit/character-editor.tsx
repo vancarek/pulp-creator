@@ -1,5 +1,4 @@
 import {
-  ArrowLeftIcon,
   CaretLeftIcon,
   CaretRightIcon,
   FloppyDiskIcon,
@@ -8,7 +7,7 @@ import { useEffect, useReducer, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { Character } from "@/lib/character";
 import {
   editorReducer,
@@ -31,29 +30,32 @@ import { StepTalents } from "./step-talents";
 const STEPS = [
   {
     title: "Archetyp",
-    short: "archetyp",
     todo: "Wybierz archetyp",
     Step: StepArchetype,
   },
   {
     title: "Cechy archetypu",
-    short: "cecha",
     todo: "Cecha główna",
     Step: StepCharacteristics,
   },
   {
     title: "Punkty archetypu",
-    short: "punkty",
     todo: "Rozdaj punkty",
     Step: StepBonus,
   },
   {
     title: "Talenty",
-    short: "talenty",
     todo: "Wybierz talenty",
     Step: StepTalents,
   },
 ];
+
+// The footer's buttons: equal shares of a phone, one width on a computer.
+const LOUD = "h-12 flex-1 text-lg sm:w-40 sm:flex-none";
+const QUIET = cn(
+  LOUD,
+  "border-2 border-chrome-foreground bg-transparent text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground",
+);
 
 export function CharacterEditor({
   character,
@@ -166,43 +168,37 @@ export function CharacterEditor({
             Żeby zapisać, {hints.join(" i ")}.
           </p>
         )}
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 max-[22rem]:gap-1 max-[22rem]:px-1">
-          <Link
-            to={routes.character(character.slug)}
-            aria-label="Wróć do karty"
-            className="inline-flex h-11 min-w-11 items-center justify-center rounded-md text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring max-sm:hidden sm:mr-auto"
-          >
-            <ArrowLeftIcon
-              weight="bold"
-              className="size-6"
-              aria-hidden="true"
-            />
-          </Link>
-          {!last && canSave && (
+        {/* One width for all, however many there are. */}
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">
+          {step > 0 ? (
             <Button
               variant="outline"
-              className="h-12 border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground"
-              onClick={save}
-            >
-              <FloppyDiskIcon data-icon="inline-start" weight="bold" />
-              Zapisz
-            </Button>
-          )}
-          {/* The arrow alone, so three buttons fit a narrow phone. */}
-          {step > 0 && (
-            <Button
-              variant="outline"
-              aria-label="Wstecz"
-              className="size-12 border-2 border-chrome-foreground bg-transparent text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground"
+              className={QUIET}
               onClick={() => go(step - 1)}
             >
-              <CaretLeftIcon weight="bold" className="size-6" />
+              <CaretLeftIcon data-icon="inline-start" weight="bold" />
+              Wstecz
+            </Button>
+          ) : (
+            // From the first step, back is the card.
+            <Link
+              to={routes.character(character.slug)}
+              className={cn(buttonVariants({ variant: "outline" }), QUIET)}
+            >
+              <CaretLeftIcon data-icon="inline-start" weight="bold" />
+              Wstecz
+            </Link>
+          )}
+          {!last && canSave && (
+            <Button variant="outline" className={QUIET} onClick={save}>
+              <FloppyDiskIcon data-icon="inline-start" weight="bold" />
+              Zapisz
             </Button>
           )}
           {last ? (
             <Button
               variant="accent"
-              className="h-12 flex-1 text-xl sm:flex-none sm:px-8"
+              className={LOUD}
               disabled={!canSave}
               aria-describedby={showHint ? "save-hint" : undefined}
               onClick={save}
@@ -213,10 +209,10 @@ export function CharacterEditor({
           ) : (
             <Button
               variant="accent"
-              className="h-12 flex-1 text-xl sm:flex-none sm:px-8"
+              className={LOUD}
               onClick={() => go(step + 1)}
             >
-              Dalej: {STEPS[step + 1].short}
+              Dalej
               <CaretRightIcon data-icon="inline-end" weight="bold" />
             </Button>
           )}
