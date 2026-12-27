@@ -47,7 +47,7 @@ export function StartView() {
             <Link
               to={path.to}
               className={cn(
-                "group flex w-full flex-col overflow-hidden rounded-xl border-2 border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center shadow-[6px_6px_0_var(--frame)] transition outline-none hover:-translate-y-1 hover:shadow-[8px_10px_0_var(--frame)] focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-0.5 active:shadow-[2px_2px_0_var(--frame)]",
+                "group flex w-full flex-col overflow-hidden rounded-xl border-2 border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] text-center shadow-[6px_6px_0_var(--frame)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 path.frame,
               )}
             >
@@ -55,8 +55,8 @@ export function StartView() {
                 {path.year}
               </span>
               {/* A second, inner frame and the sheet's sunburst behind the badge. */}
-              <span className="m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] bg-[repeating-conic-gradient(from_0deg_at_50%_2.75rem,color-mix(in_oklab,var(--frame)_14%,transparent)_0deg_6deg,transparent_6deg_14deg)] px-2 py-3">
-                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] transition-transform group-hover:scale-110 group-hover:-rotate-6">
+              <span className="pulp-rays m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3">
+                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)]">
                   <path.Icon
                     weight="duotone"
                     className="size-9"
@@ -68,11 +68,7 @@ export function StartView() {
                 </h2>
                 <span className="pulp-label mt-1 inline-flex items-center gap-2 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase">
                   Wybieram
-                  <ArrowRightIcon
-                    weight="bold"
-                    className="transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  <ArrowRightIcon weight="bold" aria-hidden="true" />
                 </span>
               </span>
             </Link>
