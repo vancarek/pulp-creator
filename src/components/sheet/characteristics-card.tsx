@@ -6,7 +6,7 @@ import { CHARACTERISTICS } from "@/lib/rules/characteristics";
 import type { DerivedStats } from "@/lib/rules/derived";
 import { cn } from "@/lib/utils";
 
-const statLabel = "pulp-heading w-16 shrink-0 text-3xl";
+const statLabel = "pulp-heading w-16 shrink-0 text-3xl font-bold";
 
 export function CharacteristicsCard({
   character,
