@@ -56,7 +56,7 @@ export function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
           </p>
           <ArchetypeFacts archetype={archetype} />
         </div>
-        <div className="border-t-[5px] border-pulp-red bg-chrome px-3 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="border-t-[5px] border-pulp-red bg-chrome px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
           <DialogClose
             render={<Button variant="accent" className="h-12 w-full text-lg" />}
           >

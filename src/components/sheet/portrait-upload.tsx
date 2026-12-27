@@ -1,4 +1,3 @@
-import { RAISED } from "@/lib/raised";
 import { ImageIcon, TrashIcon } from "@phosphor-icons/react";
 import { type ChangeEvent, useState } from "react";
 
@@ -84,10 +83,7 @@ export function PortraitUpload({
             type="button"
             aria-label="Usuń portret"
             onClick={() => void onChange(null)}
-            className={cn(
-              RAISED,
-              "absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-pulp-red text-chrome-foreground opacity-0 transition-all [--shade:var(--pulp-red)] group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring print:hidden [@media(hover:none)]:opacity-100",
-            )}
+            className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-pulp-red text-chrome-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring print:hidden [@media(hover:none)]:opacity-100"
           >
             <TrashIcon weight="bold" className="size-5" aria-hidden="true" />
           </button>

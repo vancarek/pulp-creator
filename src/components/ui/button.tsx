@@ -1,7 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { RAISED } from "@/lib/raised";
 import { cn } from "@/lib/utils";
 
 const variants = cva(
@@ -9,14 +8,8 @@ const variants = cva(
   {
     variants: {
       variant: {
-        default: cn(
-          RAISED,
-          "bg-primary text-primary-foreground [--shade:var(--primary)] hover:brightness-110",
-        ),
-        accent: cn(
-          RAISED,
-          "bg-accent text-accent-foreground [--shade:var(--accent)] hover:brightness-110",
-        ),
+        default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        accent: "bg-accent text-accent-foreground hover:bg-accent/85",
         outline:
           "border-primary/60 bg-card text-primary hover:bg-muted aria-expanded:bg-muted",
         secondary:
