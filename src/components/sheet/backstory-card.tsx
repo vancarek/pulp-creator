@@ -23,7 +23,7 @@ export function BackstoryCard({ character }: { character: Character }) {
     <Card>
       <SectionHeading band>Historia Bohatera</SectionHeading>
       <CardContent>
-        <dl className="grid gap-x-4 gap-y-1 md:grid-cols-2">
+        <dl className="grid gap-x-4 md:grid-cols-2">
           {FIELDS.map(([field, label]) => (
             <div
               key={field}
