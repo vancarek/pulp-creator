@@ -18,8 +18,8 @@ const HEADERS = [
 
 function CombatStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border-2 border-pulp-red/75 bg-card px-3 py-1">
-      <span className="pulp-label text-xs text-pulp-red uppercase italic">
+    <div className="flex flex-col items-center rounded-3xl border-2 border-[var(--frame)] px-3 py-1">
+      <span className="pulp-label text-center text-sm text-navy italic">
         {label}
       </span>
       <span className="font-display text-2xl font-bold">{value}</span>
@@ -48,17 +48,17 @@ export function CombatCard({
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
-      <Card className="min-w-0">
+      <Card className="min-w-0 [--frame:var(--navy)]">
         <SectionHeading className="px-4">Uzbrojenie</SectionHeading>
         <CardContent className="overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-left">
+          <table className="w-full min-w-[40rem] border-separate border-spacing-x-2 border-spacing-y-0 text-left">
             <thead>
               <tr>
                 {HEADERS.map((header) => (
                   <th
                     key={header}
                     scope="col"
-                    className="pulp-label border-b-2 border-navy/50 px-2 pb-1 text-xs text-navy uppercase italic"
+                    className="pulp-label px-1 pb-1 text-sm text-navy italic"
                   >
                     {header}
                   </th>
@@ -69,19 +69,19 @@ export function CombatCard({
               {weapons.map((weapon) => (
                 <tr
                   key={weapon.name}
-                  className="border-b border-dashed border-ink/25"
+                  className="*:border-b *:border-navy/70 *:px-1 *:pt-1.5"
                 >
-                  <th scope="row" className="pulp-label px-2 py-1.5">
+                  <th scope="row" className="pulp-label">
                     {weapon.name}
                   </th>
-                  <td className="px-2">{weapon.skill}</td>
-                  <td className="px-2">{half(weapon.skill)}</td>
-                  <td className="px-2">{fifth(weapon.skill)}</td>
-                  <td className="px-2">{weapon.damage}</td>
-                  <td className="px-2">{weapon.range}</td>
-                  <td className="px-2">{weapon.attacks}</td>
-                  <td className="px-2">{weapon.ammo}</td>
-                  <td className="px-2">{weapon.malfunction}</td>
+                  <td>{weapon.skill}</td>
+                  <td>{half(weapon.skill)}</td>
+                  <td>{fifth(weapon.skill)}</td>
+                  <td>{weapon.damage}</td>
+                  <td>{weapon.range}</td>
+                  <td>{weapon.attacks}</td>
+                  <td>{weapon.ammo}</td>
+                  <td>{weapon.malfunction}</td>
                 </tr>
               ))}
             </tbody>

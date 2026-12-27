@@ -14,7 +14,7 @@ function Tracker({
   max?: number;
 }) {
   return (
-    <div className="flex flex-col rounded-md border-2 border-navy/50 bg-card px-3 py-2">
+    <div className="flex flex-col rounded-sm border-2 border-ink/30 bg-card px-3 py-2">
       <span className="pulp-label text-xs text-navy uppercase">{label}</span>
       <span className="font-display text-3xl font-bold tabular-nums">
         {current}
@@ -43,7 +43,7 @@ export function TrackersCard({
   derived: DerivedStats;
 }) {
   return (
-    <Card className="bg-[color-mix(in_oklab,var(--salmon)_22%,var(--card))]">
+    <Card className="pulp-marble bg-salmon">
       <SectionHeading className="px-4" as="h2">
         Punkty
       </SectionHeading>

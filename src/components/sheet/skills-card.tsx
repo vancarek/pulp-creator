@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function SkillsCard({ character }: { character: Character }) {
   return (
-    <Card>
+    <Card className="[--frame:var(--navy)]">
       <SectionHeading className="px-4">Umiejętności</SectionHeading>
       <CardContent>
         <ul className="gap-x-5 sm:columns-2 lg:columns-3 xl:columns-4">
@@ -17,7 +17,7 @@ export function SkillsCard({ character }: { character: Character }) {
             return (
               <li
                 key={skill.key}
-                className="flex break-inside-avoid items-center gap-2 py-1 even:bg-paper-deep/35"
+                className="flex break-inside-avoid items-center gap-2 px-1 py-1 even:bg-navy/10"
               >
                 <span className="grid w-5 place-items-center">
                   {skill.improvable && (
@@ -41,7 +41,10 @@ export function SkillsCard({ character }: { character: Character }) {
                 </span>
                 <ValueBox
                   value={skill.value}
-                  className={cn(raised && "border-navy/80")}
+                  className={cn(
+                    raised &&
+                      "bg-[color-mix(in_oklab,var(--navy)_16%,var(--card))]",
+                  )}
                 />
               </li>
             );

@@ -23,11 +23,11 @@ export function BackstoryCard({ character }: { character: Character }) {
     <Card>
       <SectionHeading className="px-4">Historia Bohatera</SectionHeading>
       <CardContent>
-        <dl className="grid gap-x-6 gap-y-4 md:grid-cols-2">
+        <dl className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           {FIELDS.map(([field, label]) => (
             <div
               key={field}
-              className="border-b border-dashed border-ink/30 pb-2"
+              className="border-b border-navy/60 p-2 max-md:even:bg-navy/10 md:[&:nth-child(4n+3)]:bg-navy/10 md:[&:nth-child(4n+4)]:bg-navy/10"
             >
               <dt className="pulp-label text-sm text-navy">{label}</dt>
               <dd className="min-h-6 whitespace-pre-line">

@@ -6,8 +6,7 @@ import { CHARACTERISTICS } from "@/lib/rules/characteristics";
 import type { DerivedStats } from "@/lib/rules/derived";
 import { cn } from "@/lib/utils";
 
-const statLabel =
-  "w-11 font-display sm:w-14 text-3xl font-black text-navy italic [-webkit-text-stroke:0.5px_var(--pulp-red)]";
+const statLabel = "pulp-heading w-11 text-3xl sm:w-14";
 
 export function CharacteristicsCard({
   character,
@@ -44,7 +43,7 @@ export function CharacteristicsCard({
         })}
         <div className="flex items-center gap-2">
           <span className={cn(statLabel, "text-2xl")}>Ruch</span>
-          <span className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-pulp-red/75 bg-card font-display text-3xl font-bold">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-[var(--frame)] bg-card font-display text-3xl font-bold">
             {derived.move}
           </span>
         </div>
