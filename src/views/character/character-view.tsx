@@ -39,7 +39,7 @@ export function CharacterView() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-end gap-2 print:hidden">
+      <div className="flex flex-wrap justify-end gap-2 max-sm:*:flex-auto max-sm:*:px-2 print:hidden">
         <Link to="edytuj" className={buttonVariants({ variant: "outline" })}>
           <PencilSimpleIcon data-icon="inline-start" weight="bold" />
           Edytuj

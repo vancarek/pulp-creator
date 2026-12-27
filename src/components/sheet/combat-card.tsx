@@ -16,6 +16,20 @@ const HEADERS = [
   "Zawodność",
 ];
 
+/** A weapon's values, in the order of HEADERS after its name. */
+function weaponValues(weapon: Weapon) {
+  return [
+    weapon.skill,
+    half(weapon.skill),
+    fifth(weapon.skill),
+    weapon.damage,
+    weapon.range,
+    weapon.attacks,
+    weapon.ammo,
+    weapon.malfunction,
+  ];
+}
+
 function CombatStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col items-center rounded-3xl border-2 border-[var(--frame)] px-3 py-1">
@@ -50,7 +64,27 @@ export function CombatCard({
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
       <Card className="min-w-0 [--frame:var(--navy)]">
         <SectionHeading className="px-4">Uzbrojenie</SectionHeading>
-        <CardContent className="overflow-x-auto">
+        {/* Nine columns don't fit a phone: there each weapon is its own block. */}
+        <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
+          {weapons.map((weapon) => (
+            <div key={weapon.name}>
+              <h3 className="pulp-label border-b border-navy/70 text-lg">
+                {weapon.name}
+              </h3>
+              <dl className="grid grid-cols-3 gap-x-2 gap-y-1 pt-1 tabular-nums">
+                {weaponValues(weapon).map((value, i) => (
+                  <div key={HEADERS[i + 1]}>
+                    <dt className="pulp-label text-sm text-navy italic">
+                      {HEADERS[i + 1]}
+                    </dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </CardContent>
+        <CardContent className="overflow-x-auto max-sm:hidden print:block">
           <table className="w-full min-w-[40rem] border-separate border-spacing-x-2 border-spacing-y-0 text-left">
             <thead>
               <tr>
@@ -74,14 +108,9 @@ export function CombatCard({
                   <th scope="row" className="pulp-label">
                     {weapon.name}
                   </th>
-                  <td>{weapon.skill}</td>
-                  <td>{half(weapon.skill)}</td>
-                  <td>{fifth(weapon.skill)}</td>
-                  <td>{weapon.damage}</td>
-                  <td>{weapon.range}</td>
-                  <td>{weapon.attacks}</td>
-                  <td>{weapon.ammo}</td>
-                  <td>{weapon.malfunction}</td>
+                  {weaponValues(weapon).map((value, i) => (
+                    <td key={HEADERS[i + 1]}>{value}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

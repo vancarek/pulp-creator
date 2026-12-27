@@ -6,7 +6,7 @@ import { CHARACTERISTICS } from "@/lib/rules/characteristics";
 import type { DerivedStats } from "@/lib/rules/derived";
 import { cn } from "@/lib/utils";
 
-const statLabel = "pulp-heading w-11 text-3xl sm:w-14";
+const statLabel = "pulp-heading w-16 shrink-0 text-3xl";
 
 export function CharacteristicsCard({
   character,
@@ -22,22 +22,26 @@ export function CharacteristicsCard({
         {CHARACTERISTICS.map(({ key, name }) => {
           const core = character.coreCharacteristic === key;
           return (
-            <div key={key} className="flex items-center gap-2">
-              <abbr title={name} className={cn(statLabel, "no-underline")}>
+            <div key={key} className="flex items-start gap-2">
+              <abbr
+                title={name}
+                className={cn(statLabel, "leading-[3.5rem] no-underline")}
+              >
                 {key}
               </abbr>
-              <ValueBox
-                value={character.characteristics[key]}
-                size="lg"
-                className={cn(core && "border-navy ring-2 ring-navy/40")}
-              />
-              {core && (
-                <span className="pulp-label text-xs leading-tight text-navy uppercase">
-                  cecha
-                  <br />
-                  główna
-                </span>
-              )}
+              {/* The tag sits under the box: beside it there's no room on a phone. */}
+              <div className="flex flex-col items-center gap-1">
+                <ValueBox
+                  value={character.characteristics[key]}
+                  size="lg"
+                  className={cn(core && "border-navy ring-2 ring-navy/40")}
+                />
+                {core && (
+                  <span className="pulp-label text-xs leading-none text-navy uppercase">
+                    główna
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}
