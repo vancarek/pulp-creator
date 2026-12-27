@@ -113,7 +113,7 @@ Edycja tylko online.
 1. **Szkielet** ✅: React + Vite + TS w strukturze maat-core, model danych (Valibot), reguły z testami,
    widok karty w stylu polskiej karty postaci (shadcn + Base UI), druk do PDF, PWA, CI/CD z maat-core,
    postać przykładowa.
-   1a. **Portret i edycja** ✅: własny portret wgrywany z karty i edytor „Z Zewu do Pulp” w 4 krokach: archetyp, cecha główna (rośnie do 90),
+   1a. **Portret i edycja** ✅: własny portret wgrywany z karty i edytor „Czas na Pulp!” w 4 krokach: archetyp, cecha główna (rośnie do 90),
    100 punktów archetypu, talenty z listy. Zmiany zapisują się lokalnie w IndexedDB, do czasu
    etapu 2.
 2. **Dane i hasła:** repo `pulp-data`, skrypt szyfrujący tokeny, odblokowanie hasłem, odczyt i zapis

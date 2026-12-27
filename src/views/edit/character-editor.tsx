@@ -87,10 +87,11 @@ export function CharacterEditor({
     <div className="flex flex-col gap-4 pb-24">
       {/* Always in sight: whoever comes back after a break sees where they are.
           Its height is fixed, as the steps' own sticky bars sit under it. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 flex h-28 flex-col justify-center gap-1 bg-chrome px-4 text-center text-chrome-foreground sm:top-[calc(5rem+5px+env(safe-area-inset-top))]">
-        <h1 className="pulp-label text-xl leading-none uppercase">
-          Z Zewu do Pulp · {state.character.name}
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 flex h-36 flex-col justify-center gap-1 bg-chrome px-4 text-center text-chrome-foreground sm:top-[calc(5rem+5px+env(safe-area-inset-top))]">
+        <h1 className="pulp-logo text-2xl leading-none">
+          <b>C</b>zas <b>n</b>a <b>P</b>ulp!
         </h1>
+        <p className="pulp-label leading-none">{state.character.name}</p>
         <h2 className="leading-none">
           Krok {step + 1} z {STEPS.length}: <b>{title}</b>
         </h2>

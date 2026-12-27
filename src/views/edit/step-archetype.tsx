@@ -158,7 +158,7 @@ export function StepArchetype({ state, dispatch }: StepProps) {
         <section
           aria-label="Szczegóły archetypu"
           aria-live="polite"
-          className="sticky top-[calc(13rem+env(safe-area-inset-top))] max-h-[calc(100dvh-20rem)] overflow-y-auto max-lg:hidden"
+          className="sticky top-[calc(15rem+env(safe-area-inset-top))] max-h-[calc(100dvh-22rem)] overflow-y-auto max-lg:hidden"
         >
           <Card>
             <CardContent className="flex flex-col gap-3">

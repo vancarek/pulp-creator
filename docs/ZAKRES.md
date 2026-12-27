@@ -21,7 +21,7 @@ porównany z tym, co już działa.
 | Element                                                            | Stan                                                                     |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | Archetypy (22) i talenty (40) z filtrem                            | ✅ na stronie głównej                                                    |
-| Edytor „Z Zewu do Pulp” (3 kroki), karta, druk, portrety, PWA      | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
+| Edytor „Czas na Pulp!” (3 kroki), karta, druk, portrety, PWA       | ✅ w kodzie, ale **wyłączony z routingu** (strona pokazuje tylko ściągę) |
 | Przewodnik, kreator nowej postaci, ściągawka, link z kartą i kopia | ❌                                                                       |
 
 ## Moduły
@@ -35,7 +35,7 @@ streścić. Obecny PDF to tylko rozdział 2 do talentów.
 
 ### 2. Kreator: ścieżka A, konwersja postaci z 1921 r.
 
-Podstawa już jest (edytor „Z Zewu do Pulp”). Dochodzi:
+Podstawa już jest (edytor „Czas na Pulp!”). Dochodzi:
 
 - **bez przeskoku lat w liczbach:** nic nie przeliczamy (bez modyfikatorów wieku i punktów rozwoju), czas 1921 → 1937 jest tylko opisem w kroku fabularnym,
 - **cecha główna** archetypu rośnie sama do 90 (wyższa zostaje); gracz jej nie rzuca ani nie wpisuje,
@@ -88,7 +88,7 @@ więc piszemy własnymi słowami i dajemy MG do akceptacji. **Potrzebne:** te ro
 
 ## Proponowana kolejność
 
-1. **Konwersja z powrotem w nawigacji:** edytor „Z Zewu do Pulp” bez kroku przeskoku, z
+1. **Konwersja z powrotem w nawigacji:** edytor „Czas na Pulp!” bez kroku przeskoku, z
    kopiowaniem tekstu. Na razie zapis lokalny.
 2. **Postacie od MG w repo** ✅ (katalog `src/data/characters`, reset do wersji MG). Dalej:
    link z kartą w środku, „Pobierz kopię”, trwały zapis, portrety w repo.

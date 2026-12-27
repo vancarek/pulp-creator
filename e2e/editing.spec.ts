@@ -20,7 +20,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
   await expect(
-    page.getByRole("heading", { name: "Z Zewu do Pulp" }),
+    page.getByRole("heading", { name: "Czas na Pulp!" }),
   ).toBeVisible();
 
   // The CoC sheet's values are the keeper's: no step to retype them.
