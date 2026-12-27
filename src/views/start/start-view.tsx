@@ -17,7 +17,7 @@ type Path = {
   /** The button's word. */
   action: string;
   Icon: Icon;
-  /** The card's colour, as the sheet frames its sections. */
+  /** The card's colour, and the other card's for the hover. */
   frame: string;
 };
 
@@ -29,7 +29,7 @@ const PATHS: Path[] = [
     title: "Weteran lat 20.",
     action: "Wracam",
     Icon: HourglassIcon,
-    frame: "[--frame:var(--navy)]",
+    frame: "[--frame:var(--navy)] [--other:var(--pulp-red)]",
   },
   {
     to: routes.newCharacter,
@@ -37,7 +37,7 @@ const PATHS: Path[] = [
     title: "Świeża krew",
     action: "Wkraczam",
     Icon: MagnifyingGlassIcon,
-    frame: "[--frame:var(--pulp-red)]",
+    frame: "[--frame:var(--pulp-red)] [--other:var(--navy)]",
   },
 ];
 
@@ -60,11 +60,11 @@ export function StartView() {
                 path.frame,
               )}
             >
-              <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
+              <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic group-hover:text-[var(--other)] group-focus-visible:text-[var(--other)] group-active:text-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
                 {path.year}
               </span>
               {/* A second, inner frame and the sheet's sunburst behind the badge. */}
-              <span className="relative isolate m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3">
+              <span className="relative isolate m-1.5 flex flex-1 flex-col items-center gap-1.5 overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
                 <Sunburst
                   y={44}
                   className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
@@ -86,7 +86,7 @@ export function StartView() {
                 </h2>
                 <span
                   className={cn(
-                    "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
+                    "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:text-[var(--other)] group-hover:ring-card group-focus-visible:text-[var(--other)] group-focus-visible:ring-card group-active:text-[var(--other)] group-active:ring-card motion-safe:transition-[box-shadow,color]",
                     AFTER_RAYS,
                   )}
                 >
