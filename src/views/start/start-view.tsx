@@ -69,7 +69,7 @@ export function StartView() {
                   y={44}
                   className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
                 />
-                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-hover:bg-[var(--frame)] group-hover:text-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-focus-visible:bg-[var(--frame)] group-focus-visible:text-[var(--other)] group-active:border-solid group-active:border-[var(--other)] group-active:bg-[var(--frame)] group-active:text-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
+                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
                   <path.Icon
                     weight="duotone"
                     className="size-9"
