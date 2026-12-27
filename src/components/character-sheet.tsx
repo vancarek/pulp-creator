@@ -86,6 +86,8 @@ export function CharacterSheet({
             Historia
           </TabsTrigger>
         </TabsList>
+        {/* A strip of the page, so what scrolls by doesn't run into the tabs. */}
+        <div aria-hidden="true" className="-mx-4 h-3 bg-paper" />
       </div>
       <div
         onTouchStart={onTouchStart}
