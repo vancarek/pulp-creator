@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, type TouchEvent, useRef, useState } from "react";
 
 import { BackstoryCard } from "@/components/sheet/backstory-card";
 import { CharacteristicsCard } from "@/components/sheet/characteristics-card";
@@ -17,10 +17,16 @@ import {
 } from "@/components/ui/tabs";
 import type { Character } from "@/lib/character";
 import { derive } from "@/lib/rules/derived";
+import { type Point, swipeDirection } from "@/lib/swipe";
+import { cn } from "@/lib/utils";
+
+const PAGES = ["investigator", "story"] as const;
+type Page = (typeof PAGES)[number];
 
 /**
  * The sheet's two printed pages as tabs: the investigator, then their story
- * and belongings. Both stay mounted so printing (PDF) gets everything.
+ * and belongings, also turned by swiping. Both stay mounted so printing (PDF)
+ * gets everything.
  */
 export function CharacterSheet({
   character,
@@ -33,44 +39,78 @@ export function CharacterSheet({
   actions?: ReactNode;
 }) {
   const derived = derive(character);
-  return (
+  const [page, setPage] = useState<Page>("investigator");
+  // The side the page comes in from; none until it has been turned.
+  const [from, setFrom] = useState<"left" | "right">();
+  const touch = useRef<Point>(null);
+
+  function turn(next: Page) {
+    if (next === page) return;
+    setFrom(PAGES.indexOf(next) > PAGES.indexOf(page) ? "right" : "left");
+    setPage(next);
     // The other page starts at its top, wherever this one was scrolled to.
-    <Tabs
-      defaultValue="investigator"
-      onValueChange={() => window.scrollTo(0, 0)}
-    >
-      <TabsContent
-        value="investigator"
-        keepMounted
-        className="flex flex-col gap-4 print:break-after-page"
-      >
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <IdentityCard
-            character={character}
-            onPortraitChange={onPortraitChange}
-          />
-          <CharacteristicsCard character={character} derived={derived} />
-        </div>
-        <TrackersCard character={character} derived={derived} />
-        <SkillsCard character={character} />
-        <CombatCard character={character} derived={derived} />
-      </TabsContent>
-      <TabsContent
-        value="story"
-        keepMounted
-        className="flex flex-col gap-4 print:mt-4"
-      >
-        <BackstoryCard character={character} />
-        <Possessions character={character} />
-      </TabsContent>
-      <SheetFooter>
-        <TabsList className="order-[-1] w-full basis-full">
+    window.scrollTo(0, 0);
+  }
+
+  function onTouchStart({ touches }: TouchEvent) {
+    // Two fingers are zooming, not turning pages.
+    touch.current =
+      touches.length === 1
+        ? { x: touches[0].clientX, y: touches[0].clientY }
+        : null;
+  }
+
+  function onTouchEnd({ changedTouches }: TouchEvent) {
+    if (!touch.current) return;
+    const { clientX: x, clientY: y } = changedTouches[0];
+    const direction = swipeDirection(touch.current, { x, y });
+    touch.current = null;
+    if (direction) turn(direction === "left" ? "story" : "investigator");
+  }
+
+  const slide = from === "right" ? "pulp-from-right" : from && "pulp-from-left";
+
+  return (
+    <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
+      {/* Stays under the header while the page scrolls. */}
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-background px-4 py-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+        <TabsList>
           <TabsTrigger value="investigator">Badacz</TabsTrigger>
           <TabsTrigger value="story">Historia</TabsTrigger>
           <TabsIndicator />
         </TabsList>
-        {actions}
-      </SheetFooter>
+      </div>
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="overflow-x-clip print:overflow-visible"
+      >
+        <TabsContent
+          value="investigator"
+          keepMounted
+          className={cn("flex flex-col gap-4 print:break-after-page", slide)}
+        >
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <IdentityCard
+              character={character}
+              onPortraitChange={onPortraitChange}
+            />
+            <CharacteristicsCard character={character} derived={derived} />
+          </div>
+          <TrackersCard character={character} derived={derived} />
+          <SkillsCard character={character} />
+          <CombatCard character={character} derived={derived} />
+        </TabsContent>
+        <TabsContent
+          value="story"
+          keepMounted
+          className={cn("flex flex-col gap-4 print:mt-4", slide)}
+        >
+          <BackstoryCard character={character} />
+          <Possessions character={character} />
+        </TabsContent>
+      </div>
+      <SheetFooter>{actions}</SheetFooter>
     </Tabs>
   );
 }

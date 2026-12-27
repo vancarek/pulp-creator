@@ -244,6 +244,28 @@
       100% 100%;
   }
 
+  /* A sheet's page sliding in as it's turned. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pulp-from-right {
+      animation: pulp-from-right 220ms ease-out;
+    }
+    .pulp-from-left {
+      animation: pulp-from-left 220ms ease-out;
+    }
+  }
+  @keyframes pulp-from-right {
+    from {
+      transform: translateX(40%);
+      opacity: 0;
+    }
+  }
+  @keyframes pulp-from-left {
+    from {
+      transform: translateX(-40%);
+      opacity: 0;
+    }
+  }
+
   /* A solid cream edge around a title, shown by setting --halo. Stacked
      shadows rather than a text stroke, which leaves specks inside letters. */
   .pulp-halo {
