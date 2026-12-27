@@ -32,12 +32,14 @@ export function StepArchetype({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-lg leading-snug font-medium">
+      <p className="px-3 py-3 text-center text-lg leading-snug font-medium">
         Archetyp mówi, jakim typem bohatera jest Twoja postać. Daje{" "}
         {ARCHETYPE_POINTS} punktów do rozdania na umiejętności i jedną cechę
         główną, którą podnosimy do {PULP_CORE_VALUE}.
       </p>
-      <CoreFilter value={core} onChange={setCore} />
+      <div className="px-2 pt-1 pb-4">
+        <CoreFilter value={core} onChange={setCore} />
+      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
         {/* A filter starts the turning over. */}
         <ArchetypeCarousel

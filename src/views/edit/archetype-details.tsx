@@ -10,6 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import type { ArchetypeDef } from "@/lib/rules/archetypes";
+import { cn } from "@/lib/utils";
 
 /** The phone's way to the details the desktop shows beside the list. */
 export function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
@@ -53,20 +54,27 @@ export function PickButton({
   archetype,
   selected,
   onSelect,
+  className,
 }: {
   archetype: ArchetypeDef;
   selected: boolean;
   onSelect: () => void;
+  className?: string;
 }) {
   return selected ? (
-    <p className="pulp-label flex h-12 items-center justify-center gap-2 rounded-lg bg-navy text-xl text-chrome-foreground uppercase">
+    <p
+      className={cn(
+        "pulp-label flex h-12 items-center justify-center gap-2 rounded-lg bg-navy text-xl text-chrome-foreground uppercase",
+        className,
+      )}
+    >
       <CheckCircleIcon aria-hidden weight="fill" className="size-6" />
       Wybrany
     </p>
   ) : (
     <Button
       variant="accent"
-      className="h-12 w-full text-xl"
+      className={cn("h-12 w-full text-xl", className)}
       aria-label={`Wybierz: ${archetype.name}`}
       onClick={onSelect}
     >

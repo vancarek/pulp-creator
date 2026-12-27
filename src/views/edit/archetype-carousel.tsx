@@ -36,15 +36,18 @@ export function ArchetypeCarousel({
         onScroll={(event) =>
           setAt(Math.round(event.currentTarget.scrollLeft / step()))
         }
-        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] items-start gap-2.5 overflow-x-auto px-4"
+        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-2.5 overflow-x-auto px-4"
       >
         {shown.map((archetype) => (
           <li
             key={archetype.id}
-            className="w-[88%] max-w-md shrink-0 snap-center"
+            className="flex w-[88%] max-w-md shrink-0 snap-center"
           >
             <article
-              className={cn(posterPanel(archetype.id === chosen), "bg-card")}
+              className={cn(
+                posterPanel(archetype.id === chosen),
+                "flex w-full flex-col bg-card",
+              )}
             >
               {/* Solid, in the shade of the posters' darker rays; the picked
                   one in full red, its title and tag edged in cream. The title stays
@@ -74,9 +77,10 @@ export function ArchetypeCarousel({
                   {coreNames(archetype)}
                 </p>
               </div>
-              <div className="flex flex-col gap-3 p-4">
+              <div className="flex flex-1 flex-col gap-3 p-4">
                 <Description archetype={archetype} />
                 <PickButton
+                  className="mt-auto"
                   archetype={archetype}
                   selected={archetype.id === chosen}
                   onSelect={() => onSelect(archetype)}
