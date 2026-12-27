@@ -60,7 +60,7 @@ export function StartView() {
                 path.frame,
               )}
             >
-              <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic group-hover:text-[var(--other)] group-focus-visible:text-[var(--other)] group-active:text-[var(--other)] motion-safe:transition-colors motion-safe:duration-400">
+              <span className="bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
                 {path.year}
               </span>
               {/* A second, inner frame and the sheet's sunburst behind the badge. */}
@@ -69,7 +69,7 @@ export function StartView() {
                   y={44}
                   className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
                 />
-                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)]">
+                <span className="grid size-16 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:bg-[var(--other)] group-hover:text-chrome-foreground group-focus-visible:bg-[var(--other)] group-focus-visible:text-chrome-foreground group-active:bg-[var(--other)] group-active:text-chrome-foreground motion-safe:transition-colors motion-safe:duration-400">
                   <path.Icon
                     weight="duotone"
                     className="size-9"
@@ -86,7 +86,7 @@ export function StartView() {
                 </h2>
                 <span
                   className={cn(
-                    "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:text-[var(--other)] group-hover:ring-card group-focus-visible:text-[var(--other)] group-focus-visible:ring-card group-active:text-[var(--other)] group-active:ring-card motion-safe:transition-[box-shadow,color]",
+                    "pulp-label mt-1 rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent group-hover:ring-card group-focus-visible:ring-card group-active:ring-card motion-safe:transition-shadow",
                     AFTER_RAYS,
                   )}
                 >
