@@ -50,7 +50,9 @@ export function IdentityCard({
           <LabeledValue label="Archetyp">
             {archetype?.name ??
               (upgradable ? (
-                <UpgradeLink step={1}>Wybierz archetyp</UpgradeLink>
+                <UpgradeLink step={1} inline>
+                  Wybierz archetyp
+                </UpgradeLink>
               ) : (
                 "—"
               ))}
