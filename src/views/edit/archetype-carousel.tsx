@@ -46,12 +46,30 @@ export function ArchetypeCarousel({
             <article
               className={cn(posterPanel(archetype.id === chosen), "bg-card")}
             >
-              {/* Solid, in the shade of the posters' darker rays. */}
-              <div className="flex flex-col items-center gap-3 bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))] px-3 py-4 text-[var(--frame)]">
-                <h3 className="font-display text-4xl leading-none font-black text-balance uppercase italic">
+              {/* Solid, in the shade of the posters' darker rays; the picked
+                  one in full red, its title and tag edged in cream. */}
+              <div
+                className={cn(
+                  "flex flex-col items-center gap-3 px-3 py-4 text-[var(--frame)]",
+                  archetype.id === chosen
+                    ? "bg-pulp-red"
+                    : "bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))]",
+                )}
+              >
+                <h3
+                  className={cn(
+                    "pulp-halo font-display text-4xl leading-none font-black text-balance uppercase italic",
+                    archetype.id === chosen && "[--halo:var(--card)]",
+                  )}
+                >
                   {archetype.name}
                 </h3>
-                <p className="pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase">
+                <p
+                  className={cn(
+                    "pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase",
+                    archetype.id === chosen && "ring-4 ring-card",
+                  )}
+                >
                   {coreNames(archetype)}
                 </p>
               </div>
