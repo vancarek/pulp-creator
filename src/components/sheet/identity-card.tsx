@@ -8,7 +8,7 @@ export function IdentityCard({ character }: { character: Character }) {
   const archetype = findArchetype(character.archetypeId);
   return (
     <Card className="gap-0 overflow-hidden py-0">
-      <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-pulp-red italic [-webkit-text-stroke:0.5px_var(--paper)] [paint-order:stroke_fill]">
+      <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
         1937
       </div>
       <div className="flex flex-col gap-4 p-4 sm:flex-row">
