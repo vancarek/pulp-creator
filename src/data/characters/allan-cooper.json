@@ -111,7 +111,11 @@
   "spendingLevel": "",
   "cash": "125$ + 155$",
   "assets": "",
-  "fellows": [],
+  "fellows": [
+    { "character": "Dave Fitch", "player": "" },
+    { "character": "Harvey Smith", "player": "" },
+    { "character": "Lawrence O'Neal", "player": "" }
+  ],
   "notes": "",
   "updatedAt": "2026-12-22T00:00:00Z"
 }

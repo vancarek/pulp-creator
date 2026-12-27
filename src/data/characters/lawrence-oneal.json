@@ -104,7 +104,11 @@
   "spendingLevel": "",
   "cash": "175$",
   "assets": "",
-  "fellows": [],
+  "fellows": [
+    { "character": "Allan Cooper", "player": "" },
+    { "character": "Dave Fitch", "player": "" },
+    { "character": "Harvey Smith", "player": "" }
+  ],
   "notes": "",
   "updatedAt": "2026-12-22T00:00:00Z"
 }

@@ -60,16 +60,17 @@ export function Possessions({ character }: { character: Character }) {
           {character.fellows.length === 0 ? (
             <Empty />
           ) : (
-            <dl className="grid grid-cols-2 gap-2">
+            <ul className="flex flex-col gap-1">
               {character.fellows.map((fellow) => (
-                <LabeledValue
+                <li
                   key={`${fellow.character}-${fellow.player}`}
-                  label={fellow.player || "Gracz"}
+                  className="border-b border-navy/60 pb-1"
                 >
                   {fellow.character}
-                </LabeledValue>
+                  {fellow.player && ` (${fellow.player})`}
+                </li>
               ))}
-            </dl>
+            </ul>
           )}
         </CardContent>
       </Card>
