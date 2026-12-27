@@ -29,7 +29,7 @@ function Tracker({
           <span className="text-lg text-muted-foreground">/{max}</span>
         )}
       </span>
-      <span className="mt-auto pt-1 text-sm leading-tight text-muted-foreground">
+      <span className="pulp-label mt-auto pt-1 text-sm leading-tight text-muted-foreground">
         {note}
       </span>
     </div>
