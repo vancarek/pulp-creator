@@ -6,7 +6,7 @@
    There is one theme only: the printed sheet, whatever the system prefers. */
 
 @theme inline {
-  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-display:
     "Barlow Condensed", "Myriad Pro Condensed", ui-sans-serif, sans-serif;
   --font-logo: "Rye", Georgia, serif;
