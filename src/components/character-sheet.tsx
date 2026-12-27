@@ -73,7 +73,7 @@ export function CharacterSheet({
   return (
     <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
       {/* Stays under the header while the page scrolls. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-background px-4 py-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-chrome px-4 py-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
         <TabsList>
           <TabsTrigger value="investigator">Badacz</TabsTrigger>
           <TabsTrigger value="story">Historia</TabsTrigger>
