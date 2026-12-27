@@ -271,6 +271,18 @@
       3.2px -1.3px 0 var(--halo, transparent);
   }
 
+  /* A sunburst turning slowly about its centre (an SVG path's own origin). */
+  @media (prefers-reduced-motion: no-preference) {
+    .pulp-spin {
+      animation: pulp-spin 90s linear infinite;
+    }
+  }
+  @keyframes pulp-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
   /* The braided border around the printed page. The header carries the top
      edge, as its own bottom border. */
   .pulp-frame,

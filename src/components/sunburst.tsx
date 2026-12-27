@@ -40,7 +40,7 @@ export function Sunburst({
       )}
     >
       <svg x={x} y={y} overflow="visible">
-        <path d={PATH} />
+        <path d={PATH} className="pulp-spin" />
       </svg>
     </svg>
   );
