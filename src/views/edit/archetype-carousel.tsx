@@ -1,7 +1,6 @@
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 
-import { PosterHead } from "@/components/poster-head";
 import { Button } from "@/components/ui/button";
 import { posterPanel } from "@/lib/poster-panel";
 import { coreNames } from "@/lib/rules/core-names";
@@ -45,13 +44,13 @@ export function ArchetypeCarousel({
             className="w-[88%] max-w-md shrink-0 snap-center"
           >
             <article className={cn(posterPanel(archetype.id === chosen))}>
-              <div className="flex flex-col">
-                <PosterHead
-                  as="h3"
-                  picked={archetype.id === chosen}
-                  title={archetype.name}
-                  pill={coreNames(archetype)}
-                />
+              <div className="flex flex-col items-center gap-3 bg-[var(--frame)] px-3 py-4 text-chrome-foreground">
+                <h3 className="font-display text-4xl leading-none font-black text-balance uppercase italic">
+                  {archetype.name}
+                </h3>
+                <p className="pulp-label rounded-xl bg-card px-3 py-1 text-[var(--frame)] uppercase">
+                  {coreNames(archetype)}
+                </p>
               </div>
               <div className="flex flex-col gap-3 bg-card p-4">
                 <Description archetype={archetype} />
