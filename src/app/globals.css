@@ -244,6 +244,15 @@
       100% 100%;
   }
 
+  /* The step into Pulp: a deep poster red under the same halftone dots. */
+  .pulp-cta {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--paper) 25%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 5px 5px;
+  }
+
   /* A solid cream edge around a title, shown by setting --halo. Stacked
      shadows rather than a text stroke, which leaves specks inside letters. */
   .pulp-halo {
