@@ -111,7 +111,9 @@ export function PosterCard({
             action={action}
             followUp={followUp}
             asked={asked}
-            className={row ? "w-full rounded-xl px-3 py-1 text-sm" : undefined}
+            className={
+              row ? "w-45 max-w-full rounded-xl px-3 py-1 text-sm" : undefined
+            }
           />
         </span>
       </span>
