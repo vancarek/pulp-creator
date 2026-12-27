@@ -79,6 +79,9 @@
   --input: #8e8fb8;
   --ring: var(--navy);
 
+  /* The offset print behind names and the year. */
+  --print-shadow: 1px 1px 0 var(--pulp-red);
+
   --rays: #f2d2a6;
   /* A section's colour: the sheet frames some red, some navy. */
   --frame: var(--pulp-red);
@@ -144,7 +147,7 @@
       -2px 2px 0 var(--frame);
   }
 
-  /* Names and abbreviations ("KON"): condensed italic, navy edged in red. */
+  /* Names and abbreviations ("KON"): condensed italic, navy over a red print. */
   .pulp-heading {
     font-family: var(--font-display);
     font-weight: 900;
@@ -152,8 +155,7 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--navy);
-    -webkit-text-stroke: 1.5px var(--pulp-red);
-    paint-order: stroke fill;
+    text-shadow: var(--print-shadow);
   }
 
   /* The speed lines either side of a section title: three lines, with gaps
