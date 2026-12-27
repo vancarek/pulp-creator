@@ -8,13 +8,7 @@ import { Possessions } from "@/components/sheet/possessions";
 import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { SkillsCard } from "@/components/sheet/skills-card";
 import { TrackersCard } from "@/components/sheet/trackers-card";
-import {
-  Tabs,
-  TabsContent,
-  TabsIndicator,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Character } from "@/lib/character";
 import { derive } from "@/lib/rules/derived";
 import { type Point, swipeDirection } from "@/lib/swipe";
@@ -76,22 +70,21 @@ export function CharacterSheet({
   return (
     <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
       {/* Stays under the header while the page scrolls. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-chrome px-4 pb-3.5 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
-        {/* Straight on the navy: two words, the open one underlined. */}
-        <TabsList className="rounded-none border-0 bg-transparent p-0">
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 bg-chrome px-4 pt-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+        {/* A file's tabs: the open one runs into the page below. */}
+        <TabsList className="gap-1.5 rounded-none border-0 bg-transparent p-0">
           <TabsTrigger
             value="investigator"
-            className="h-8 rounded-none text-lg text-chrome-foreground/65 hover:text-chrome-foreground data-active:text-chrome-foreground"
+            className="h-10 rounded-t-xl rounded-b-none bg-chrome-foreground/20 text-lg text-chrome-foreground hover:text-chrome-foreground data-active:bg-paper data-active:text-navy"
           >
             Badacz
           </TabsTrigger>
           <TabsTrigger
             value="story"
-            className="h-8 rounded-none text-lg text-chrome-foreground/65 hover:text-chrome-foreground data-active:text-chrome-foreground"
+            className="h-10 rounded-t-xl rounded-b-none bg-chrome-foreground/20 text-lg text-chrome-foreground hover:text-chrome-foreground data-active:bg-paper data-active:text-navy"
           >
             Historia
           </TabsTrigger>
-          <TabsIndicator className="top-auto bottom-0 h-1 translate-y-0 rounded-full bg-salmon" />
         </TabsList>
       </div>
       <div
