@@ -1,3 +1,6 @@
+import { CloverIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
+
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
@@ -11,7 +14,7 @@ function Tracker({
   note,
 }: {
   label: string;
-  current: number | string;
+  current: ReactNode;
   max?: number;
   /** How the value comes about. */
   note: string;
@@ -64,7 +67,17 @@ export function TrackersCard({
         <Tracker
           label="Szczęście"
           // Rolled at the table: an empty box until then.
-          current={character.currentLuck ?? (character.luck || "—")}
+          current={
+            character.currentLuck ??
+            (character.luck || (
+              <CloverIcon
+                weight="duotone"
+                role="img"
+                aria-label="jeszcze nie wylosowane"
+                className="size-9 text-clover"
+              />
+            ))
+          }
           note="Losujemy na sesji"
         />
       </CardContent>

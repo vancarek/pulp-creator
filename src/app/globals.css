@@ -36,6 +36,7 @@
   --color-navy: var(--navy);
   --color-pulp-red: var(--pulp-red);
   --color-salmon: var(--salmon);
+  --color-clover: var(--clover);
   --color-chrome: var(--chrome);
   --color-chrome-foreground: var(--chrome-foreground);
 
@@ -56,6 +57,8 @@
   --navy: #41437e;
   --pulp-red: #d04f5a;
   --salmon: #e8916b;
+  /* A faded green of the same print, for the luck clover. */
+  --clover: #5f7f4e;
   /* Solid bars (app header, the "1930" strip, the editor's footer). */
   --chrome: #41437e;
   --chrome-foreground: #fbe9cc;
