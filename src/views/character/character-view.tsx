@@ -6,6 +6,7 @@ import { type ReactNode, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 
 import { CharacterSheet } from "@/components/character-sheet";
+import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import type { Character } from "@/lib/character";
@@ -14,7 +15,6 @@ import { isPulp } from "@/lib/pulp";
 import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
 
 import { ShareButton } from "./share-button";
-import { SheetFooter } from "./sheet-footer";
 
 export function CharacterView() {
   const { slug = "" } = useParams();
@@ -52,7 +52,6 @@ function SharedSheet({ hash }: { hash: string }) {
         Podgląd karty z linku, bez portretu i bez możliwości zmian.
       </p>
       <CharacterSheet character={character.data} />
-      <SheetFooter />
     </div>
   );
 }
@@ -114,24 +113,29 @@ function OwnSheet({ slug }: { slug: string }) {
           Wróć do wersji od MG
         </Button>
       )}
-      <CharacterSheet character={shown} onPortraitChange={changePortrait} />
-      <SheetFooter>
-        <Link
-          to="edytuj"
-          className={buttonVariants({
-            variant: "outline",
-            className: "h-11 px-2 max-sm:flex-1",
-          })}
-        >
-          <PencilSimpleIcon data-icon="inline-start" weight="bold" />
-          {isPulp(shown) ? "Edytuj" : "Przejdź do Pulpa"}
-        </Link>
-        <ShareButton
-          key={shown.updatedAt}
-          character={shown}
-          changed={changed}
-        />
-      </SheetFooter>
+      <CharacterSheet
+        character={shown}
+        onPortraitChange={changePortrait}
+        actions={
+          <>
+            <Link
+              to="edytuj"
+              className={buttonVariants({
+                variant: "outline",
+                className: "h-11 px-2 max-sm:flex-1",
+              })}
+            >
+              <PencilSimpleIcon data-icon="inline-start" weight="bold" />
+              {isPulp(shown) ? "Edytuj" : "Przejdź do Pulpa"}
+            </Link>
+            <ShareButton
+              key={shown.updatedAt}
+              character={shown}
+              changed={changed}
+            />
+          </>
+        }
+      />
     </div>
   );
 }

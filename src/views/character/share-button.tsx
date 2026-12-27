@@ -43,7 +43,7 @@ export function ShareButton({
         Kopiuj link
       </Button>
       {shared && (
-        <div className="order-first flex basis-full flex-col gap-1">
+        <div className="order-[-2] flex basis-full flex-col gap-1">
           <p
             role="status"
             className="pulp-label text-center text-chrome-foreground"

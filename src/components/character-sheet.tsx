@@ -1,8 +1,11 @@
+import type { ReactNode } from "react";
+
 import { BackstoryCard } from "@/components/sheet/backstory-card";
 import { CharacteristicsCard } from "@/components/sheet/characteristics-card";
 import { CombatCard } from "@/components/sheet/combat-card";
 import { IdentityCard } from "@/components/sheet/identity-card";
 import { Possessions } from "@/components/sheet/possessions";
+import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { SkillsCard } from "@/components/sheet/skills-card";
 import { TrackersCard } from "@/components/sheet/trackers-card";
 import {
@@ -22,18 +25,20 @@ import { derive } from "@/lib/rules/derived";
 export function CharacterSheet({
   character,
   onPortraitChange,
+  actions,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
+  /** What can be done with the sheet, next to the way back in the bottom bar. */
+  actions?: ReactNode;
 }) {
   const derived = derive(character);
   return (
-    <Tabs defaultValue="investigator">
-      <TabsList className="print:hidden">
-        <TabsTrigger value="investigator">Badacz</TabsTrigger>
-        <TabsTrigger value="story">Historia</TabsTrigger>
-        <TabsIndicator />
-      </TabsList>
+    // The other page starts at its top, wherever this one was scrolled to.
+    <Tabs
+      defaultValue="investigator"
+      onValueChange={() => window.scrollTo(0, 0)}
+    >
       <TabsContent
         value="investigator"
         keepMounted
@@ -58,6 +63,14 @@ export function CharacterSheet({
         <BackstoryCard character={character} />
         <Possessions character={character} />
       </TabsContent>
+      <SheetFooter>
+        <TabsList className="order-[-1] w-full basis-full">
+          <TabsTrigger value="investigator">Badacz</TabsTrigger>
+          <TabsTrigger value="story">Historia</TabsTrigger>
+          <TabsIndicator />
+        </TabsList>
+        {actions}
+      </SheetFooter>
     </Tabs>
   );
 }
