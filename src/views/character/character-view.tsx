@@ -124,20 +124,35 @@ function OwnSheet({ slug }: { slug: string }) {
               character={shown}
               changed={changed}
             />
-            <Link
-              to="edytuj"
-              className={buttonVariants({
-                variant: "outline",
-                className: "h-11 flex-auto px-3 sm:flex-none",
-              })}
-            >
-              {isPulp(shown) ? (
+            {isPulp(shown) ? (
+              <Link
+                to="edytuj"
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "h-12 flex-auto px-3 sm:flex-none",
+                })}
+              >
                 <PencilSimpleIcon weight="bold" />
-              ) : (
+                Edytuj
+              </Link>
+            ) : (
+              // The page's one big step, dressed like its header.
+              <Link
+                to="edytuj"
+                className={buttonVariants({
+                  className:
+                    "pulp-marble h-12 flex-auto gap-2 bg-salmon px-3 text-lg text-navy ring-2 ring-chrome-foreground hover:bg-salmon hover:brightness-105 sm:flex-none",
+                })}
+              >
                 <LightningIcon weight="fill" />
-              )}
-              {isPulp(shown) ? "Edytuj" : "Czas na Pulp!"}
-            </Link>
+                <span>
+                  Czas na{" "}
+                  <span className="pulp-logo ml-0.5 text-2xl">
+                    <b>P</b>ulp!
+                  </span>
+                </span>
+              </Link>
+            )}
           </>
         }
       />

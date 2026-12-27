@@ -26,8 +26,8 @@ export function ShareButton({
 
   return (
     <Button
-      variant="accent"
-      className="h-11 flex-auto px-3 sm:flex-none"
+      variant="outline"
+      className="h-12 border-2 border-chrome-foreground bg-transparent px-4 text-chrome-foreground hover:bg-chrome-foreground/15 hover:text-chrome-foreground"
       onClick={() => void share()}
     >
       <LinkIcon weight="bold" />
