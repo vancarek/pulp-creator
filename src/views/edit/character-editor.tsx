@@ -1,10 +1,11 @@
 import {
   ArrowLeftIcon,
-  ArrowRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
 import { useReducer, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
 import { Button } from "@/components/ui/button";
@@ -63,32 +64,39 @@ export function CharacterEditor({ character }: { character: Character }) {
 
   return (
     <div className="flex flex-col gap-4 pb-24">
-      <nav aria-label="Kroki">
-        <ol className="flex gap-1 overflow-x-auto pb-1">
-          {STEPS.map((s, index) => (
-            <li key={s.title} className="shrink-0">
-              <button
-                type="button"
-                aria-current={index === step ? "step" : undefined}
-                onClick={() => go(index)}
-                className={cn(
-                  "pulp-label flex min-h-11 items-center gap-2 rounded-md border-2 border-navy/40 bg-card px-3 text-sm whitespace-nowrap text-navy uppercase outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                  index === step &&
-                    "border-navy bg-navy text-chrome-foreground",
-                )}
-              >
-                <span className="font-display text-base">{index + 1}</span>
-                <span className={cn(index !== step && "max-sm:sr-only")}>
-                  {s.title}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <h2 className="pulp-heading text-3xl">{title}</h2>
+      {/* Always in sight: whoever comes back after a break sees where they are.
+          Its height is fixed, as the steps' own sticky bars sit under it. */}
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 -mx-4 -mt-4 flex h-28 flex-col justify-center gap-1 bg-chrome px-4 text-center text-chrome-foreground sm:top-[calc(5rem+5px+env(safe-area-inset-top))]">
+        <h1 className="pulp-label text-xl leading-none uppercase">
+          Z Zewu do Pulp · {state.character.name}
+        </h1>
+        <h2 className="leading-none">
+          Krok {step + 1} z {STEPS.length}: <b>{title}</b>
+        </h2>
+        <nav aria-label="Kroki" className="mt-1">
+          <ol className="mx-auto flex max-w-md gap-2">
+            {STEPS.map((s, index) => (
+              <li key={s.title} className="flex-1">
+                <button
+                  type="button"
+                  aria-label={`${index + 1} ${s.title}`}
+                  aria-current={index === step ? "step" : undefined}
+                  onClick={() => go(index)}
+                  className={cn(
+                    "h-10 w-full rounded-md border-2 border-chrome-foreground/50 font-display text-lg font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring",
+                    index === step &&
+                      "border-chrome-foreground bg-chrome-foreground text-navy",
+                  )}
+                >
+                  {index + 1}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
       <Step state={state} dispatch={dispatch} />
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t-4 border-double border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
         {hints.length > 0 && (
           <p
             id="save-hint"
@@ -97,14 +105,25 @@ export function CharacterEditor({ character }: { character: Character }) {
             Żeby zapisać, {hints.join(" i ")}.
           </p>
         )}
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 max-[22rem]:gap-1 max-[22rem]:px-1">
+          <Link
+            to={routes.character(character.slug)}
+            aria-label="Wróć do karty"
+            className="inline-flex h-11 min-w-11 items-center justify-center rounded-md text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring sm:mr-auto"
+          >
+            <ArrowLeftIcon
+              weight="bold"
+              className="size-6"
+              aria-hidden="true"
+            />
+          </Link>
           <Button
             variant="ghost"
-            className="text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground"
+            className="text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground max-[22rem]:px-1"
             disabled={step === 0}
             onClick={() => go(step - 1)}
           >
-            <ArrowLeftIcon data-icon="inline-start" weight="bold" />
+            <CaretLeftIcon data-icon="inline-start" weight="bold" />
             Wstecz
           </Button>
           <Button
@@ -116,13 +135,17 @@ export function CharacterEditor({ character }: { character: Character }) {
             aria-describedby={hints.length > 0 ? "save-hint" : undefined}
             onClick={save}
           >
-            <FloppyDiskIcon data-icon="inline-start" weight="bold" />
+            <FloppyDiskIcon
+              data-icon="inline-start"
+              weight="bold"
+              className="max-sm:hidden"
+            />
             Zapisz
           </Button>
           {!last && (
             <Button variant="accent" onClick={() => go(step + 1)}>
               Dalej
-              <ArrowRightIcon data-icon="inline-end" weight="bold" />
+              <CaretRightIcon data-icon="inline-end" weight="bold" />
             </Button>
           )}
         </div>
