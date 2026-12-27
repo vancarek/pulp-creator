@@ -13,7 +13,7 @@ export function SheetFooter({ children }: { children?: ReactNode }) {
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-10 -mx-4 -mb-[calc(2rem+env(safe-area-inset-bottom))] flex flex-wrap items-center gap-2 border-t-[5px] border-pulp-red bg-chrome px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:justify-end print:hidden",
+        "sticky bottom-0 z-10 full-bleed -mb-[calc(2rem+env(safe-area-inset-bottom))] flex flex-wrap items-center gap-2 border-t-[5px] border-pulp-red bg-chrome py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:justify-end print:hidden",
         // Nothing but the way back: no bar on a phone.
         !children && "max-sm:hidden",
       )}

@@ -104,6 +104,8 @@
   /* A column as tall as the screen, so the page frame can fill what the
      header leaves. */
   #root {
+    /* A full-bleed bar counts the scrollbar in; don't scroll sideways for it. */
+    overflow-x: clip;
     display: flex;
     min-height: 100dvh;
     flex-direction: column;
@@ -177,6 +179,13 @@
     background: var(--salmon);
     color: var(--ink);
   }
+}
+
+/* A bar as wide as the window, out of the page's column, its content still in
+   line with the page's. */
+@utility full-bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
 }
 
 @layer components {
