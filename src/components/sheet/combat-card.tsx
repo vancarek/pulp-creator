@@ -50,75 +50,69 @@ export function CombatCard({
   character: Character;
   derived: DerivedStats;
 }) {
-  // Every sheet starts with the unarmed row.
-  const unarmed: Weapon = {
-    name: "Nieuzbrojony",
-    skill: skillValue(character, "walka-wrecz"),
-    damage: "1K3 + MO",
-    range: "–",
-    attacks: "1",
-    ammo: "–",
-    malfunction: "–",
-  };
-  const weapons = [unarmed, ...character.weapons];
+  const { weapons } = character;
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
       <Card className="min-w-0 [--frame:var(--navy)]">
         <SectionHeading band>Uzbrojenie</SectionHeading>
-        {/* Nine columns don't fit a phone: there each weapon is its own block. */}
-        <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
-          {weapons.map((weapon) => (
-            <div key={weapon.name}>
-              <h3 className="pulp-label border-b border-navy/70 text-lg">
-                {weapon.name}
-              </h3>
-              <dl className="grid grid-cols-3 gap-x-2 gap-y-1 pt-1 tabular-nums">
-                {weaponValues(weapon).map((value, i) => (
-                  <div key={HEADERS[i + 1]}>
-                    <dt className="pulp-label text-sm text-navy italic">
-                      {HEADERS[i + 1]}
-                    </dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </CardContent>
-        <CardContent className="overflow-x-auto max-sm:hidden print:block">
-          <table className="w-full min-w-[40rem] border-separate border-spacing-x-2 border-spacing-y-0 text-left">
-            <thead>
-              <tr>
-                {HEADERS.map((header) => (
-                  <th
-                    key={header}
-                    scope="col"
-                    className="pulp-label px-1 pb-1 text-sm text-navy italic"
-                  >
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
+        {weapons.length > 0 && (
+          <>
+            {/* Nine columns don't fit a phone: there each weapon is its own block. */}
+            <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
               {weapons.map((weapon) => (
-                <tr
-                  key={weapon.name}
-                  className="*:border-b *:border-navy/70 *:px-1 *:pt-1.5"
-                >
-                  <th scope="row" className="pulp-label">
+                <div key={weapon.name}>
+                  <h3 className="pulp-label border-b border-navy/70 text-lg">
                     {weapon.name}
-                  </th>
-                  {weaponValues(weapon).map((value, i) => (
-                    <td key={HEADERS[i + 1]}>{value}</td>
-                  ))}
-                </tr>
+                  </h3>
+                  <dl className="grid grid-cols-3 gap-x-2 gap-y-1 pt-1 tabular-nums">
+                    {weaponValues(weapon).map((value, i) => (
+                      <div key={HEADERS[i + 1]}>
+                        <dt className="pulp-label text-sm text-navy italic">
+                          {HEADERS[i + 1]}
+                        </dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </CardContent>
-        <p className="px-4 text-sm text-muted-foreground">
+            </CardContent>
+            <CardContent className="overflow-x-auto max-sm:hidden print:block">
+              <table className="w-full min-w-[40rem] border-separate border-spacing-x-2 border-spacing-y-0 text-left">
+                <thead>
+                  <tr>
+                    {HEADERS.map((header) => (
+                      <th
+                        key={header}
+                        scope="col"
+                        className="pulp-label px-1 pb-1 text-sm text-navy italic"
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  {weapons.map((weapon) => (
+                    <tr
+                      key={weapon.name}
+                      className="*:border-b *:border-navy/70 *:px-1 *:pt-1.5"
+                    >
+                      <th scope="row" className="pulp-label">
+                        {weapon.name}
+                      </th>
+                      {weaponValues(weapon).map((value, i) => (
+                        <td key={HEADERS[i + 1]}>{value}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </CardContent>
+          </>
+        )}
+        <p className="pulp-label px-4 text-center text-xl text-navy">
           Uzbrojenie uzupełnimy na sesji.
         </p>
       </Card>
