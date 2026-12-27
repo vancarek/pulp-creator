@@ -221,9 +221,11 @@
       100% 100%;
   }
 
-  /* The braided border around the printed page. */
-  .pulp-frame {
-    border: 4px solid transparent;
+  /* The braided border around the printed page. The header carries the top
+     edge, as its own bottom border. */
+  .pulp-frame,
+  .pulp-braid-bottom {
+    border: 0 solid transparent;
     border-image: repeating-linear-gradient(
         45deg,
         var(--navy) 0 2px,
@@ -233,10 +235,22 @@
       )
       4;
   }
+  .pulp-frame {
+    border-width: 4px;
+  }
+  .pulp-braid-bottom {
+    border-bottom-width: 4px;
+  }
   @media (width >= 40rem) {
+    .pulp-frame,
+    .pulp-braid-bottom {
+      border-image-slice: 7;
+    }
     .pulp-frame {
       border-width: 7px;
-      border-image-slice: 7;
+    }
+    .pulp-braid-bottom {
+      border-bottom-width: 7px;
     }
   }
 

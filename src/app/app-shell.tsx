@@ -11,7 +11,7 @@ export function AppShell() {
       : routes.reference;
   return (
     <>
-      <header className="pulp-marble sticky top-0 z-10 pt-[env(safe-area-inset-top)] print:hidden">
+      <header className="pulp-marble pulp-braid-bottom sticky top-0 z-10 pt-[env(safe-area-inset-top)] print:hidden">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:h-20">
           <Link
             to={home}
@@ -21,8 +21,9 @@ export function AppShell() {
           </Link>
         </div>
       </header>
-      {/* The frame fills the screen; only its content keeps a readable width. */}
-      <main className="pulp-frame flex-1 px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] print:border-0 print:p-0">
+      {/* The frame fills the screen; only its content keeps a readable width.
+          Its top edge is the header's, so it stays while scrolling. */}
+      <main className="pulp-frame flex-1 border-t-0 px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] print:border-0 print:p-0">
         <div className="mx-auto max-w-6xl print:max-w-none">
           <Outlet />
         </div>
