@@ -52,7 +52,9 @@ test("a veteran's missing Pulp fields lead to their steps", async ({
 }) => {
   await openCharacter(page, "harvey-smith");
   await expect(page.getByText("1937", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Może to już/ })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /stare statystyki/ }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Wybierz archetyp" }).click();
   await expect(
     page.getByRole("button", { name: "1 Archetyp" }),
