@@ -51,17 +51,17 @@ export function PosterCard({
           {year}
         </span>
       )}
-      {/* A second, inner frame and the sheet's sunburst behind the badge. */}
+      {/* The sheet's sunburst, right up to the frame, behind the badge. */}
       <span
         className={cn(
-          "relative isolate m-1.5 flex flex-1 items-center overflow-hidden rounded-lg border border-[var(--frame)] px-2 py-3 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)] motion-safe:transition-colors motion-safe:duration-400",
+          "relative isolate flex flex-1 items-center overflow-hidden px-3 py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)] motion-safe:transition-colors motion-safe:duration-400",
           row ? "gap-3" : "flex-col gap-1.5",
         )}
       >
         {/* Centred on the medallion, wherever it sits. */}
         <Sunburst
-          x={row ? 56 : "50%"}
-          y={row ? "50%" : 44}
+          x={row ? 60 : "50%"}
+          y={row ? "50%" : 48}
           className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)] motion-safe:transition-[fill] motion-safe:duration-400"
         />
         <span

@@ -6,6 +6,9 @@ import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
 import { findArchetype } from "@/lib/rules/archetypes";
 
+// What each veteran did back then, in turn: the cards shouldn't all say it alike.
+const BACK_THEN = ["Kiedyś", "Niegdyś", "Ongiś", "Dawniej"];
+
 export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
 
@@ -29,7 +32,7 @@ export function HomeView() {
       )}
       {characters.status === "ok" && (
         <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2">
-          {characters.data.map((character) => (
+          {characters.data.map((character, index) => (
             <li key={character.slug} className="flex">
               <PosterCard
                 to={routes.character(character.slug)}
@@ -37,7 +40,8 @@ export function HomeView() {
                 row
                 title={character.name}
                 action={[
-                  character.occupation,
+                  character.occupation &&
+                    `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`,
                   findArchetype(character.archetypeId)?.name,
                 ]
                   .filter(Boolean)
