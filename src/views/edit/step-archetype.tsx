@@ -50,8 +50,7 @@ export function StepArchetype({ state, dispatch }: StepProps) {
       <p className="text-center text-lg leading-snug font-medium">
         Archetyp mówi, jakim typem bohatera jest Twoja postać. Daje{" "}
         {ARCHETYPE_POINTS} punktów do rozdania na umiejętności i jedną cechę
-        główną, którą podnosimy do {PULP_CORE_VALUE}. Masz w niej już więcej?
-        Nic nie tracisz.
+        główną, którą podnosimy do {PULP_CORE_VALUE}.
       </p>
       <CoreFilter value={core} onChange={setCore} />
       <div
