@@ -1,4 +1,4 @@
-import { XIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, XIcon } from "@phosphor-icons/react";
 
 import { ArchetypeFacts } from "@/components/archetype-list";
 import { Button } from "@/components/ui/button";
@@ -59,8 +59,9 @@ export function PickButton({
   onSelect: () => void;
 }) {
   return selected ? (
-    <p className="pulp-label flex h-12 items-center justify-center rounded-lg bg-navy text-xl text-chrome-foreground uppercase">
-      ✓ Wybrany
+    <p className="pulp-label flex h-12 items-center justify-center gap-2 rounded-lg bg-navy text-xl text-chrome-foreground uppercase">
+      <CheckCircleIcon aria-hidden weight="fill" className="size-6" />
+      Wybrany
     </p>
   ) : (
     <Button
