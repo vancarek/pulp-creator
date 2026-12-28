@@ -194,3 +194,20 @@ describe("the kept draft", () => {
     expect(await drafts.load()).toEqual(emptyDraft());
   });
 });
+
+describe("a saved hero", () => {
+  it("is corrected from their own choices, kept apart until saved", async () => {
+    const drafts = createNewDrafts(memoryStorage());
+    const hero = { ...rolled(), slug: "nowa-1", step: 7 };
+    expect(await drafts.hero("nowa-1")).toBeNull();
+    await drafts.keep(hero);
+    expect(await drafts.hero("nowa-1")).toEqual({ ...hero, step: 0 });
+    const changed = { ...hero, name: "Ada Marlowe" };
+    await drafts.saveCorrection(changed);
+    expect(await drafts.correction("nowa-1")).toEqual(changed);
+    expect((await drafts.hero("nowa-1"))?.name).toBe(hero.name);
+    await drafts.keep(changed);
+    expect(await drafts.correction("nowa-1")).toBeNull();
+    expect(run(emptyDraft(), { type: "restart", to: hero })).toBe(hero);
+  });
+});

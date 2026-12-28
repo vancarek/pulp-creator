@@ -85,7 +85,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   same Pulp steps, ending with sending the sheet (`SendSheet`). The choices are plain data in `src/lib/new-character.ts`
   (one draft, kept on the device): characteristics from a fixed pool, one pot
   of WYK×4 + INT×2 skill points, occupation skills marked by the player only
-  as a note. Weapons, history, belongings and the portrait are optional.
+  as a note. Weapons, history, belongings and the portrait are optional. The
+  draft is kept after saving, so "Edytuj" reopens the creator on it.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.

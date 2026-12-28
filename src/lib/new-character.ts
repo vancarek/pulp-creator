@@ -138,7 +138,8 @@ export type DraftAction =
   | { type: "job"; id: string }
   /** The upgrade's own steps speak the editor's language. */
   | { type: "editor"; action: EditorAction }
-  | { type: "restart" };
+  /** Back to nothing, or, correcting a saved hero, to what was saved. */
+  | { type: "restart"; to?: Draft };
 
 /** The draft as the upgrade's editor sees it. */
 export function toEditorState(draft: Draft): EditorState {
@@ -198,7 +199,7 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
     case "patch":
       return { ...draft, ...action.patch };
     case "restart":
-      return emptyDraft();
+      return action.to ?? emptyDraft();
     case "pick": {
       const characteristics = { ...draft.characteristics };
       if (characteristics[action.key] !== undefined) {
@@ -265,16 +266,32 @@ export function toCharacter(draft: Draft): Character {
 }
 
 const KEY = "new-character-draft";
+/** What a saved hero was made of, so it can be corrected. */
+const heroKey = (slug: string) => `hero:${slug}`;
+/** A correction not saved yet. */
+const correctionKey = (slug: string) => `hero-correction:${slug}`;
 
-/** The unfinished hero, kept on the device across reloads. */
+/** The choices behind a hero, kept on the device across reloads. */
 export function createNewDrafts(storage: KeyValueStore) {
+  async function read(key: string): Promise<Draft | null> {
+    const result = v.safeParse(DraftSchema, await storage.get<unknown>(key));
+    return result.success ? result.output : null;
+  }
   return {
-    async load(): Promise<Draft> {
-      const result = v.safeParse(DraftSchema, await storage.get<unknown>(KEY));
-      return result.success ? result.output : emptyDraft();
-    },
+    /** The hero still being made. */
+    load: async (): Promise<Draft> => (await read(KEY)) ?? emptyDraft(),
     save: (draft: Draft): Promise<void> => storage.set(KEY, draft),
     clear: (): Promise<void> => storage.delete(KEY),
+    /** A saved hero's choices; null for anyone not made here. */
+    hero: (slug: string) => read(heroKey(slug)),
+    correction: (slug: string) => read(correctionKey(slug)),
+    saveCorrection: (draft: Draft): Promise<void> =>
+      storage.set(correctionKey(draft.slug), draft),
+    /** On saving: these are the hero's choices from now on. */
+    async keep(draft: Draft): Promise<void> {
+      await storage.set(heroKey(draft.slug), { ...draft, step: 0 });
+      await storage.delete(correctionKey(draft.slug));
+    },
   };
 }
 

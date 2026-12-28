@@ -104,4 +104,17 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Wróć do wersji od MG" }),
   ).toHaveCount(0);
+
+  // Corrected in the same creator, filled in as it was left.
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Marlowe");
+  await expect(
+    page.getByRole("button", { name: "Zacznij od nowa" }),
+  ).toHaveCount(0);
+  await page.getByLabel("Imię i nazwisko").fill("Ada Vale");
+  await page.reload();
+  await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Vale");
+  await page.getByRole("button", { name: "11 Wyślij kartę" }).click();
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
 });

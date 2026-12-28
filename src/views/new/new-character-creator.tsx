@@ -64,6 +64,7 @@ const PULP_STEPS = [
   { title: "Punkty archetypu", Step: StepBonus },
 ];
 const SEND = "Wyślij kartę";
+const RESTART = "Skasować tę postać i zacząć od nowa?";
 const TITLES = [...CARD_STEPS, ...PULP_STEPS].map((s) => s.title).concat(SEND);
 
 /** What each step asks for; the card's optional ones block nothing. */
@@ -111,9 +112,19 @@ const QUIET = cn(
   "border-2 border-chrome-foreground bg-transparent text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground",
 );
 
-export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
+/** The draft without what only says where one is in it. */
+const choices = (draft: Draft) => JSON.stringify({ ...draft, step: 0 });
+
+export function NewCharacterCreator({
+  draft: initial,
+  hero,
+}: {
+  draft: Draft;
+  /** The saved choices, when correcting a hero rather than making one. */
+  hero?: Draft;
+}) {
   const navigate = useNavigate();
-  const [draft, dispatch] = useReducer(draftReducer, saved);
+  const [draft, dispatch] = useReducer(draftReducer, initial);
   const [saving, setSaving] = useState(false);
   const [confirming, setConfirming] = useState<"page" | "window" | null>(null);
 
@@ -134,8 +145,9 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
 
   useEffect(() => {
     // Nothing to keep once the hero is on their way to the store.
-    if (!saving) void newDrafts.save(draft);
-  }, [draft, saving]);
+    if (saving) return;
+    void (hero ? newDrafts.saveCorrection(draft) : newDrafts.save(draft));
+  }, [draft, saving, hero]);
 
   function go(next: number) {
     setConfirming(null);
@@ -146,13 +158,14 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
   async function save() {
     setSaving(true);
     await characterStore.save(toCharacter(draft));
-    await newDrafts.clear();
+    await newDrafts.keep(draft);
+    if (!hero) await newDrafts.clear();
     await navigate(routes.character(draft.slug), { replace: true });
   }
 
   function restart() {
     setConfirming(null);
-    dispatch({ type: "restart" });
+    dispatch({ type: "restart", to: hero });
     window.scrollTo({ top: 0 });
   }
 
@@ -212,7 +225,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
     <div className="flex flex-col gap-4 pb-24 print:pb-0">
       {/* Its height is fixed, as the steps' own sticky bars sit under it. */}
       <div className="sticky top-0 z-10 full-bleed -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome pb-1 text-chrome-foreground print:hidden">
-        <h1 className="sr-only">Nowa postać</h1>
+        <h1 className="sr-only">{hero ? "Popraw postać" : "Nowa postać"}</h1>
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="pulp-label text-xl leading-tight font-semibold whitespace-nowrap">
             {TITLES[step]}
@@ -227,7 +240,8 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
             {
               name: "Pulp",
               from: CARD_STEPS.length,
-              count: PULP_STEPS.length,
+              // Sending the sheet closes the Pulp part.
+              count: PULP_STEPS.length + 1,
             },
           ].map((part) => (
             <div
@@ -275,6 +289,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
           <Button
             variant="outline"
             className="h-11 border-2 border-pulp-red text-base text-pulp-red"
+            disabled={!!hero && choices(draft) === choices(hero)}
             onClick={() =>
               setConfirming(
                 window.matchMedia("(min-width: 1024px)").matches
@@ -294,7 +309,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
             className="flex flex-col items-center gap-2"
           >
             <p className="pulp-label text-lg text-pulp-red">
-              Skasować tę postać i zacząć od nowa?
+              {hero ? "Cofnąć wszystkie zmiany?" : RESTART}
             </p>
             <div className="flex gap-2">
               <Button
@@ -321,7 +336,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
       >
         <DialogContent className="max-w-md gap-4 p-6 text-center">
           <DialogTitle className="pulp-label text-2xl text-pulp-red">
-            Skasować tę postać i zacząć od nowa?
+            {hero ? "Cofnąć wszystkie zmiany?" : RESTART}
           </DialogTitle>
           <div className="flex justify-center gap-2">
             <Button
@@ -354,7 +369,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
             </Button>
           ) : (
             <Link
-              to={routes.appHome}
+              to={hero ? routes.character(hero.slug) : routes.appHome}
               className={cn(buttonVariants({ variant: "outline" }), QUIET)}
             >
               <CaretLeftIcon data-icon="inline-start" weight="bold" />
