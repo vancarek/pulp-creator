@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { routes } from "@/app/routes";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,11 +33,17 @@ export function SheetFooter({
   );
 }
 
-/** The same line for a computer, where it opens the sheet. */
+/** The same line for a computer, where it opens the sheet: buttons on paper. */
 export function SheetToolbar({ children }: { children?: ReactNode }) {
   return (
-    <div className="mb-4 hidden items-center justify-end gap-2 rounded-xl bg-chrome px-3 py-2 lg:flex print:hidden">
-      <BackLink />
+    <div className="hidden items-center justify-end gap-2 lg:flex print:hidden">
+      <Link
+        to={routes.investigators}
+        className={buttonVariants({ className: "mr-auto h-12 px-5" })}
+      >
+        <ArrowLeftIcon weight="bold" aria-hidden="true" />
+        Wróć
+      </Link>
       {children}
     </div>
   );

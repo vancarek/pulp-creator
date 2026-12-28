@@ -76,9 +76,13 @@ export function CharacterSheet({
   const slide = from === "right" ? "pulp-from-right" : from && "pulp-from-left";
 
   return (
-    <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
+    <Tabs
+      value={page}
+      onValueChange={(value) => turn(value as Page)}
+      className="gap-4"
+    >
       {/* Stays under the header while the page scrolls. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 full-bleed -mt-4 bg-chrome pt-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 full-bleed -mt-4 -mb-3 bg-chrome pt-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
         {/* A file's tabs: the open one runs into the page below. */}
         <TabsList className="gap-1.5 rounded-none border-0 bg-transparent p-0">
           <TabsTrigger
@@ -94,7 +98,8 @@ export function CharacterSheet({
             Historia
           </TabsTrigger>
         </TabsList>
-        {/* A strip of the page, so what scrolls by doesn't run into the tabs. */}
+        {/* A strip of the page, so what scrolls by doesn't run into the tabs;
+            it counts into the gap below (-mb-3). */}
         <div aria-hidden="true" className="full-bleed h-3 bg-paper" />
       </div>
       {/* Above both pages. */}

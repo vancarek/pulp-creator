@@ -20,7 +20,7 @@ export function SendSheet({ character }: { character: Character }) {
         </Lead>
         <div className="flex w-full max-w-xs flex-col gap-2">
           <PdfButton variant="accent" />
-          <ShareButton character={character} changed />
+          <ShareButton character={character} changed variant="outline" />
         </div>
       </div>
       {/* Only on paper: what the PDF is made of. */}

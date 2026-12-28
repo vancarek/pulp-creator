@@ -124,11 +124,7 @@ function OwnSheet({ slug }: { slug: string }) {
         below={
           <>
             {changed && !madeHere && (
-              <Button
-                variant="outline"
-                className="self-center print:hidden"
-                onClick={reset}
-              >
+              <Button className="h-12 px-5 print:hidden" onClick={reset}>
                 <ArrowCounterClockwiseIcon
                   data-icon="inline-start"
                   weight="bold"
@@ -152,9 +148,10 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   variant: "outline",
-                  // Dressed like the editor's "Wstecz": quiet on the bar.
+                  // On a phone's bar dressed like the editor's "Wstecz"; on
+                  // a computer filled, like the buttons beside it.
                   className:
-                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none",
+                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none lg:border-0 lg:bg-primary lg:px-5 lg:text-base lg:hover:bg-primary/85",
                 })}
               >
                 <PencilSimpleIcon weight="bold" />

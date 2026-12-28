@@ -19,14 +19,7 @@ export function DeleteButton({
 }) {
   return (
     <Dialog>
-      <DialogTrigger
-        render={
-          <Button
-            variant="outline"
-            className="h-12 border-pulp-red px-5 text-pulp-red print:hidden"
-          />
-        }
-      >
+      <DialogTrigger render={<Button className="h-12 px-5 print:hidden" />}>
         <TrashIcon data-icon="inline-start" weight="bold" />
         Usuń
       </DialogTrigger>
