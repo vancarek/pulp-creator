@@ -1,12 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { stored } from "./utils";
+import { raise, stored } from "./utils";
 
 const next = (page: Page) =>
   page.getByRole("button", { name: /^(Dalej|Pomiń)$/ }).click();
 
 test("a new hero, from the metric to the saved sheet", async ({ page }) => {
-  // Over a hundred taps through eleven steps: too long for the usual limit on
+  // Over a hundred taps through ten steps: too long for the usual limit on
   // the slowest browser.
   test.slow();
   await page.goto("app/nowa");
@@ -15,7 +15,16 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
   await page.getByLabel("Imię i nazwisko").fill("Ada Marlowe");
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
+  const accept = page.getByRole("button", { name: "Zatwierdź" });
+  await expect(accept).toBeDisabled();
   await page.getByRole("button", { name: "Archeolog", exact: true }).click();
+  // What the occupation can do shows before it is taken.
+  const can = page.getByRole("region", { name: "Umiejętności profesji" });
+  await expect(can).toContainText("WYK×4");
+  await expect(can.getByRole("listitem")).toHaveCount(8);
+  await expect(can).toContainText("Wycena");
+  await expect(can).not.toContainText("Majętność");
+  await accept.click();
   await page.getByLabel("Wiek").fill("29");
   await next(page);
 
@@ -37,21 +46,32 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   ).toBeVisible();
   await next(page);
 
-  // 3. 80×4 + 70×2 points, all to be spent. The choices survive a reload.
+  // 3. The occupation's 80×4 points: on its own skills only, one of them picked.
   const points = page.getByRole("region", { name: "Pozostało" });
-  await expect(points).toContainText("Pozostało460");
-  await page.getByRole("checkbox", { name: "Prawo: zawodowa" }).click();
-  for (const skill of [
-    "Prawo",
-    "Historia",
-    "Wycena",
-    "Perswazja",
-    "Okultyzm",
-  ]) {
-    for (let i = 0; i < (skill === "Okultyzm" ? 12 : 20); i++) {
-      await page.getByRole("button", { name: `${skill}: dodaj 5` }).click();
-    }
-  }
+  await expect(points).toContainText("Pozostało320");
+  await expect(
+    page.getByRole("button", { name: "Prawo: dodaj 5" }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("listitem")
+    .filter({ hasText: "Język Obcy" })
+    .getByRole("button", { name: "Wybierz" })
+    .click();
+  await page.getByRole("button", { name: "Język Obcy (grecki)" }).click();
+  // Majętność is given at the table, so the creator doesn't show it.
+  await expect(page.getByText("Majętność")).toHaveCount(0);
+  await raise(page, "Archeologia", 20);
+  await raise(page, "Język Obcy (grecki)", 100);
+  await raise(page, "Historia", 100);
+  await raise(page, "Wycena", 100);
+  await expect(points).toContainText("Pozostało0");
+  await next(page);
+
+  // 4. The hobby's 70×2, on anything. The choices survive a reload.
+  await expect(points).toContainText("Pozostało140");
+  await expect(page.getByText("Majętność")).toHaveCount(0);
+  await raise(page, "Prawo", 80);
+  await raise(page, "Okultyzm", 60);
   await expect(points).toContainText("Pozostało0");
   // Twelve fives on the last skill: the write of the last one.
   await expect
@@ -61,16 +81,14 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 4–6. All optional.
+  // 5. All optional.
   await expect(page.getByRole("button", { name: "Pomiń" })).toBeVisible();
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page.getByLabel("Broń", { exact: true }).fill("Rewolwer");
-  await next(page);
   await page.getByLabel("Co robisz od 1921 roku?").fill("Skupuję książki.");
   await next(page);
-  await next(page);
 
-  // 7–10. The Pulp layer.
+  // 6–9. The Pulp layer.
   await page
     .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
     .click();
@@ -85,8 +103,8 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   }
   await next(page);
 
-  // 11. Off to the Game Master.
-  await expect(page.getByText("Krok 11 z 11")).toBeVisible();
+  // 10. Off to the Game Master.
+  await expect(page.getByText("Krok 10 z 10")).toBeVisible();
   await page.evaluate(() => {
     window.print = () => document.body.setAttribute("data-printed", "");
   });
@@ -115,7 +133,7 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   ).toHaveCount(0);
 
   // Corrected in the same creator, filled in as it was left.
-  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("link", { name: "Edytuj", exact: true }).click();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Marlowe");
   await expect(
     page.getByRole("button", { name: "Zacznij od nowa" }),
@@ -129,7 +147,41 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     .toContain("Ada Vale");
   await page.reload();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Vale");
-  await page.getByRole("button", { name: "11 Wyślij kartę" }).click();
+  await page.getByRole("button", { name: "10 Wyślij kartę" }).click();
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
+
+  // One thing changed through its pencil, and saved without going to the end.
+  await page.getByRole("link", { name: "Edytuj: Uzbrojenie" }).click();
+  await expect(page.getByText("Krok 5 z 10")).toBeVisible();
+  await page.getByLabel("Broń", { exact: true }).fill("Derringer");
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
+  await expect(page.getByText("Derringer").first()).toBeAttached();
+  await page.getByRole("link", { name: "Edytuj: Umiejętności" }).click();
+  await expect(page.getByText("Krok 3 z 10")).toBeVisible();
+  await page.goBack();
+  await page.getByRole("link", { name: "Edytuj: Archetyp" }).click();
+  await expect(page.getByText("Krok 6 z 10")).toBeVisible();
+  await page.goBack();
+
+  // Saved as a PDF from the sheet itself, then deleted for good.
+  await page.evaluate(() => {
+    document.body.removeAttribute("data-printed");
+    window.print = () => document.body.setAttribute("data-printed", "");
+  });
+  await page.getByRole("button", { name: "Zapisz jako PDF" }).click();
+  await expect(page.locator("body[data-printed]")).toHaveCount(1);
+  const slug = page.url().split("/p/")[1];
+  await page.getByRole("button", { name: "Usuń" }).click();
+  await page.getByRole("button", { name: "Nie" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
+  await page.getByRole("button", { name: "Usuń" }).click();
+  await page.getByRole("button", { name: "Tak, usuń" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Bohaterowie" }),
+  ).toBeVisible();
+  await expect(page.getByText("Ada Vale")).toHaveCount(0);
+  await page.goto(`app/p/${slug}`);
+  await expect(page.getByText(`Nie ma postaci „${slug}”.`)).toBeVisible();
 });

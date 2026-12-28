@@ -1,8 +1,11 @@
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character, Weapon } from "@/lib/character";
 import { type DerivedStats, fifth, half } from "@/lib/rules/derived";
 import { skillValue } from "@/lib/sheet-skills";
+
+import { FightCard } from "./fight-card";
 
 const HEADERS = [
   "Broń",
@@ -30,32 +33,34 @@ function weaponValues(weapon: Weapon) {
   ];
 }
 
-function CombatStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col items-center justify-end gap-1">
-      <span className="pulp-label text-center text-sm leading-tight text-navy italic">
-        {label}
-      </span>
-      <span className="grid min-h-14 w-full place-items-center rounded-3xl border-2 border-[var(--frame)] px-3 font-display text-3xl font-bold">
-        {value}
-      </span>
-    </div>
-  );
-}
-
 export function CombatCard({
   character,
   derived,
+  editable = false,
+  baseEditable = false,
 }: {
   character: Character;
   derived: DerivedStats;
+  /** Whether the weapons lead to the step that changes them. */
+  editable?: boolean;
+  /** Whether "Walka", worked out from the characteristics, does too. */
+  baseEditable?: boolean;
 }) {
   const { weapons } = character;
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
       <Card className="min-w-0 [--frame:var(--navy)]">
-        <SectionHeading band>Uzbrojenie</SectionHeading>
+        <SectionHeading
+          band
+          edit={
+            editable && (
+              <EditLink of="Uzbrojenie" part="optional" card="uzbrojenie" />
+            )
+          }
+        >
+          Uzbrojenie
+        </SectionHeading>
         {weapons.length > 0 && (
           <>
             {/* Nine columns don't fit a phone: there each weapon is its own block. */}
@@ -118,23 +123,12 @@ export function CombatCard({
           </p>
         )}
       </Card>
-      <Card className="lg:w-52">
-        <SectionHeading band>Walka</SectionHeading>
-        <CardContent className="grid grid-cols-2 items-stretch gap-2 lg:grid-cols-1">
-          {/* The long name has a row to itself. */}
-          <div className="col-span-2 lg:col-span-1">
-            <CombatStat
-              label="Modyfikator Obrażeń"
-              value={derived.damageBonus}
-            />
-          </div>
-          <CombatStat label="Krzepa" value={String(derived.build)} />
-          <CombatStat
-            label="Unik"
-            value={String(skillValue(character, "unik"))}
-          />
-        </CardContent>
-      </Card>
+      <FightCard
+        narrow
+        editable={baseEditable}
+        derived={derived}
+        last={{ label: "Unik", value: skillValue(character, "unik") }}
+      />
     </div>
   );
 }

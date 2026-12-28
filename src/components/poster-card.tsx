@@ -1,4 +1,6 @@
+import { CaretRightIcon } from "@phosphor-icons/react";
 import {
+  Fragment,
   type MouseEvent,
   type ReactNode,
   useEffect,
@@ -29,7 +31,7 @@ const PICKED_MS = 1500;
 export function PosterCard({
   to,
   frame,
-  year,
+  years,
   row = false,
   medallion,
   medallionClassName,
@@ -40,7 +42,8 @@ export function PosterCard({
   to: string;
   /** `NAVY_FRAME` or `RED_FRAME`. */
   frame: string;
-  year?: string;
+  /** On the band across the top: one, or from one to another. */
+  years?: string[];
   row?: boolean;
   medallion: ReactNode;
   medallionClassName: string;
@@ -86,9 +89,22 @@ export function PosterCard({
         frame,
       )}
     >
-      {year && (
-        <span className="rounded-t-xl bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
-          {year}
+      {years && (
+        <span className="flex items-center justify-center gap-2 rounded-t-xl bg-[var(--frame)] py-0.5 font-display text-lg font-bold text-chrome-foreground">
+          {years.map((year, index) => (
+            <Fragment key={year}>
+              {index > 0 && (
+                <>
+                  <CaretRightIcon weight="bold" aria-hidden="true" />
+                  <span className="sr-only">do</span>
+                </>
+              )}
+              {/* The last digit's own spacing would push it off the middle. */}
+              <span className="-mr-[0.3em] tracking-[0.3em] italic">
+                {year}
+              </span>
+            </Fragment>
+          ))}
         </span>
       )}
       {/* Framed on its own: under a year band the frame starts where the band
@@ -96,7 +112,7 @@ export function PosterCard({
       <span
         className={cn(
           "flex flex-1 flex-col overflow-hidden border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))]",
-          year ? "rounded-b-xl border-t-0" : "rounded-xl",
+          years ? "rounded-b-xl border-t-0" : "rounded-xl",
         )}
       >
         {/* The sheet's sunburst, right up to the frame, behind the badge. */}
@@ -123,6 +139,8 @@ export function PosterCard({
           <span
             className={cn(
               "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] lit:border-solid lit:border-[var(--other)]",
+              // The icon's body, a tint at most until now, turns to gold.
+              "lit:[&_[opacity]]:fill-gold lit:[&_[opacity]]:opacity-100",
               medallionClassName,
             )}
           >

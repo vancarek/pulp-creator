@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
 import type { Character } from "@/lib/character";
@@ -8,14 +9,26 @@ import { rowsFor, shadedRow } from "@/lib/column-stripes";
 import { sheetSkills } from "@/lib/sheet-skills";
 import { cn } from "@/lib/utils";
 
-export function SkillsCard({ character }: { character: Character }) {
+export function SkillsCard({
+  character,
+  editable = false,
+}: {
+  character: Character;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
+}) {
   const skills = sheetSkills(character);
   const rows = (columns: number) => rowsFor(skills.length, columns);
   const shaded = (index: number, columns: number) =>
     shadedRow(index, skills.length, columns);
   return (
     <Card className="[--frame:var(--navy)]">
-      <SectionHeading band>Umiejętności</SectionHeading>
+      <SectionHeading
+        band
+        edit={editable && <EditLink of="Umiejętności" part="skills" />}
+      >
+        Umiejętności
+      </SectionHeading>
       <CardContent>
         <ul
           className="grid gap-x-1 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--two),auto)] lg:grid-cols-3 lg:grid-rows-[repeat(var(--three),auto)] xl:grid-cols-4 xl:grid-rows-[repeat(var(--four),auto)] print:grid-cols-2 print:grid-rows-[repeat(var(--two),auto)]"

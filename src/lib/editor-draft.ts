@@ -10,6 +10,7 @@ import { storage } from "./storage";
 export type EditorDraft = {
   /** The character with the choices made so far. */
   character: Character;
+  /** Counted from the archetype's: the card's steps before it are negative. */
   step: number;
 };
 

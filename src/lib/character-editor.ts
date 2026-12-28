@@ -12,6 +12,7 @@ import {
 } from "./conversion";
 import { findSkill, skillBase } from "./rules/skills";
 import { TALENTS } from "./rules/talents";
+import { skillValue } from "./sheet-skills";
 
 // The sheet editor's state: the character being edited, with its skills split
 // into what the Call of Cthulhu sheet says (`values`, `extra`) and the Pulp
@@ -253,7 +254,7 @@ export function editorReducer(
 /** The character to save: skills rebuilt with the bonus, blanks dropped. */
 export function finishEditing(state: EditorState): Character {
   const { character } = state;
-  return {
+  const finished: Character = {
     ...character,
     name: character.name.trim(),
     coreOriginal: character.coreCharacteristic
@@ -270,4 +271,38 @@ export function finishEditing(state: EditorState): Character {
       characteristics: character.characteristics,
     }),
   };
+  return {
+    ...finished,
+    // A weapon without a name is one the player thought better of.
+    weapons: character.weapons
+      .filter((w) => w.name.trim())
+      .map((w) => ({
+        ...w,
+        name: w.name.trim(),
+        skill: w.skillId ? skillValue(finished, w.skillId) : w.skill,
+      })),
+  };
+}
+
+/** The sheet from before the upgrade: Call of Cthulhu values only. */
+export function oldSheet(state: EditorState): Character {
+  return finishEditing({
+    ...state,
+    bonus: {},
+    character: {
+      ...state.character,
+      characteristics: state.original,
+      archetypeId: null,
+      coreCharacteristic: null,
+      talentIds: [],
+      talentChoices: {},
+    },
+  });
+}
+
+/** What a player may change on any sheet, a veteran's included. */
+export function optionalPart(character: Character) {
+  const { weapons, backstory, equipment, spendingLevel, cash, assets } =
+    character;
+  return { weapons, backstory, equipment, spendingLevel, cash, assets };
 }

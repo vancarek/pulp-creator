@@ -1,16 +1,17 @@
+import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 import { buttonVariants } from "@/components/ui/button";
+import type { SheetPart } from "@/lib/edit-target";
 import { cn } from "@/lib/utils";
 
 /** To the upgrade's step where something still missing on the sheet is picked. */
 export function UpgradeLink({
-  step,
+  part,
   children,
   inline = false,
 }: {
-  /** The step's number, from 1. */
-  step: number;
+  part: SheetPart;
   children: string;
   /** In a field's place: no taller than a line, so the row keeps its height. */
   inline?: boolean;
@@ -18,7 +19,7 @@ export function UpgradeLink({
   return (
     <Link
       to="edytuj"
-      state={{ step }}
+      state={{ edit: { part } }}
       className={buttonVariants({
         variant: "accent",
         className: cn(
@@ -28,6 +29,7 @@ export function UpgradeLink({
       })}
     >
       {children}
+      {inline && <PencilSimpleIcon weight="bold" aria-hidden="true" />}
     </Link>
   );
 }

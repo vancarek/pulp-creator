@@ -12,9 +12,12 @@ import { cn } from "@/lib/utils";
 export function PortraitUpload({
   character,
   onChange,
+  optional = false,
 }: {
   character: Character;
   onChange?: (portrait: string | null) => Promise<void>;
+  /** Says on the empty box that it can be left so. */
+  optional?: boolean;
 }) {
   const [error, setError] = useState(false);
   const own = character.portrait?.startsWith("data:image/")
@@ -59,7 +62,15 @@ export function PortraitUpload({
               )}
             >
               <ImageIcon weight="bold" className="size-9" aria-hidden="true" />
-              {own ? "Zmień portret" : "Dodaj portret"}
+              <span className="leading-tight">
+                {own ? "Zmień portret" : "Dodaj portret"}
+                {!own && optional && (
+                  <>
+                    <br />
+                    (opcjonalnie)
+                  </>
+                )}
+              </span>
             </span>
             {own && (
               <span className="hidden size-9 place-items-center rounded-full bg-chrome text-chrome-foreground [@media(hover:none)]:grid">

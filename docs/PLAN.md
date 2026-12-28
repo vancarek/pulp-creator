@@ -76,8 +76,8 @@ a repo aplikacji jest publiczne. Pełne opisy mogą leżeć w `pulp-data`.
 gracze rzucają na sesji; historię i ekwipunek wpisują wtedy sami.
 
 **Nowa postać:** najpierw karta po kolei: metryka (z profesją i portretem) → cechy z puli
-(80, 70, 60, 60, 50, 50, 50, 40) → umiejętności (jeden licznik WYK×4 + INT×2, zawodowe gracz zaznacza
-sam) → uzbrojenie, historia i dobytek (opcjonalne). Potem warstwa Pulp: archetyp → cecha główna
+(80, 70, 60, 60, 50, 50, 50, 40) → umiejętności zawodowe (wzór i lista z profesji) → hobby (INT×2, dowolne
+umiejętności) → uzbrojenie, historia i dobytek (opcjonalne). Potem warstwa Pulp: archetyp → cecha główna
 (rośnie do 90) → talenty → punkty archetypu → wysłanie karty. Szczęście na sesji.
 
 Na telefonie kroki z przyklejonym dolnym paskiem (punkty, Dalej/Wstecz), na komputerze formularz

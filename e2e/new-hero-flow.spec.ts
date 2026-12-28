@@ -82,16 +82,17 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   test.slow();
   await catchLinks(page);
   await page.goto("app");
-  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await page.getByRole("link", { name: /Nowy bohater/ }).click();
 
   // 1. Particulars, with an occupation that is not on the list.
   await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
   await page.getByLabel("Imię i nazwisko").fill(SHEET.name);
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
   await page.getByLabel("Inna profesja").fill("Pilotka pocztowa");
-  await page.getByRole("button", { name: "Dodaj", exact: true }).click();
+  await page.getByRole("button", { name: "Zatwierdź" }).click();
   await page.getByLabel("Wiek").fill("42");
-  await page.getByLabel("Płeć").fill("Kobieta");
+  await page.getByLabel("Płeć").click();
+  await page.getByRole("option", { name: "Kobieta" }).click();
   await page.getByLabel("Miejsce zamieszkania").fill("Arkham");
   await page.getByLabel("Miejsce urodzenia").fill("Kraków");
   await next(page);
@@ -112,18 +113,27 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   }
   await next(page);
 
-  // 3. 50×4 + 70×2 points, two of the skills not printed on the sheet.
+  // 3. The occupation's 50×4 points, on skills picked with the Game Master.
   const points = page.getByRole("region", { name: "Pozostało" });
-  await expect(points).toContainText("Pozostało340");
-  await page.getByRole("button", { name: "Dodaj język" }).click();
-  await page.getByRole("button", { name: "niemiecki" }).click();
+  await expect(points).toContainText("Pozostało200");
+  for (const skill of [
+    "Broń Palna (Krótka)",
+    "Język Obcy (niemiecki)",
+    "Nasłuchiwanie",
+    "Prawo",
+    "Unik",
+  ]) {
+    await page
+      .getByRole("button", { name: "Wybierz", exact: true })
+      .first()
+      .click();
+    await page.getByRole("button", { name: skill, exact: true }).click();
+  }
   for (const [skill, by] of Object.entries({
     "Broń Palna (Krótka)": 50,
     "Język Obcy (niemiecki)": 49,
-    Majętność: 30,
-    Nasłuchiwanie: 60,
-    "Prowadzenie Samochodu": 60,
-    Ukrywanie: 51,
+    Nasłuchiwanie: 31,
+    Prawo: 30,
   })) {
     await raise(page, skill, by);
   }
@@ -133,7 +143,21 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 4. A weapon, and one given up again.
+  // 4. The hobby's 70×2, one skill already the occupation's.
+  await expect(points).toContainText("Pozostało140");
+  await raise(page, "Nasłuchiwanie", 29);
+  await raise(page, "Prowadzenie Samochodu", 60);
+  await raise(page, "Ukrywanie", 51);
+  await expect(points).toContainText("Pozostało0");
+  // Back at the occupation's, its value is without them: 20 + 31.
+  await page.getByRole("button", { name: "Wstecz" }).click();
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "Nasłuchiwanie" }),
+  ).toContainText("51");
+  await next(page);
+  await next(page);
+
+  // 5. The optional things: a weapon, and one given up again.
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page
@@ -153,20 +177,17 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await page
     .getByLabel("Umiejętność")
     .selectOption({ label: "Broń Palna (Krótka): 70" });
-  await next(page);
-
-  // 5–6. The story and the belongings.
+  // The story and the belongings.
   for (const [label, value] of Object.entries(STORY)) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
-  await next(page);
   for (const [label, value] of Object.entries(BELONGINGS)) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
   await page.getByLabel("Co masz przy sobie?").fill("Mapa\nLatarka");
   await next(page);
 
-  // 7–10. The Pulp layer.
+  // 6–9. The Pulp layer.
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await next(page);
   await page.getByRole("button", { name: "Zręczność: 80" }).click();
@@ -184,7 +205,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 11. What the PDF is made of, the weapon's table included.
+  // 10. What the PDF is made of, the weapon's table included.
   const link = await copyLink(page);
   const colt = page.getByRole("row", { name: /^Colt/ });
   await page.emulateMedia({ media: "print" });
@@ -211,7 +232,8 @@ test("a new hero with every field filled in reaches the Game Master", async ({
     "Broń Palna (Krótka)": 85,
     "Język Obcy (niemiecki)": 50,
     "Język Ojczysty": 50,
-    Majętność: 30,
+    Majętność: 0,
+    Prawo: 35,
     "Mity Cthulhu": 0,
     Nasłuchiwanie: 80,
     "Pilotowanie (samolot)": 46,
@@ -251,12 +273,13 @@ test("a hero left half way waits, until started over", async ({ page }) => {
   await page.getByLabel("Imię i nazwisko").fill("Jan Kos");
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
   await page.getByRole("button", { name: "Lotnik", exact: true }).click();
+  await page.getByRole("button", { name: "Zatwierdź" }).click();
   await page.getByLabel("Wiek").fill("30");
   await next(page);
   await page.getByRole("button", { name: "Siła", exact: true }).click();
   // No skipping ahead to the skills with the pool not handed out.
   await expect(
-    page.getByRole("button", { name: "3 Umiejętności" }),
+    page.getByRole("button", { name: "3 Umiejętności zawodowe" }),
   ).toBeDisabled();
   await expect
     .poll(() => page.evaluate(stored, "new-character-draft"))
@@ -268,7 +291,7 @@ test("a hero left half way waits, until started over", async ({ page }) => {
     page.getByRole("heading", { name: "Harvey Smith" }),
   ).toBeVisible();
   await page.goto("app");
-  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await page.getByRole("link", { name: /Nowy bohater/ }).click();
   await expect(page.getByRole("button", { name: "Siła: 80" })).toBeVisible();
 
   // Asked first, and "no" changes nothing.
@@ -277,7 +300,7 @@ test("a hero left half way waits, until started over", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Siła: 80" })).toBeVisible();
   await page.getByRole("button", { name: "Zacznij od nowa" }).click();
   await page.getByRole("button", { name: "Tak, od nowa" }).click();
-  await expect(page.getByText("Krok 1 z 11")).toBeVisible();
+  await expect(page.getByText("Krok 1 z 10")).toBeVisible();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("");
   await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
 });

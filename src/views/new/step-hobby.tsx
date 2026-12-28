@@ -1,0 +1,132 @@
+import { Lead, LeadLine } from "@/components/lead";
+import { specializationId } from "@/lib/conversion";
+import { draftBase, skillBudget, skillPointsLeft } from "@/lib/new-character";
+import { findSkill, SKILLS } from "@/lib/rules/skills";
+import { PLAIN_FOR_ALL, SPECIALIZATIONS } from "@/lib/rules/specializations";
+
+import { ResetPoints } from "../edit/reset-points";
+import { SpecializationDialog } from "../edit/specialization-dialog";
+import { PointsCounter } from "./points-counter";
+import { LockedRow, PickRow, SkillList } from "./skill-list";
+import { SkillRow } from "./skill-row";
+import type { DraftStepProps } from "./step-props";
+
+/** The hobby points: on any skill, the occupation's included. */
+export function StepHobby({ draft, dispatch }: DraftStepProps) {
+  const left = skillPointsLeft(draft, "spent");
+  const { points, formula } = skillBudget(draft, "spent");
+
+  function pick(baseId: string, name: string) {
+    const id = specializationId(baseId, name);
+    if (draft.specials.some((s) => s.id === id)) return;
+    dispatch({
+      type: "editor",
+      action: { type: "addSpecialization", baseId, name, value: 0 },
+    });
+  }
+
+  const rows = [
+    // A bare "Nauka" is not a skill to raise; plain survival is.
+    // Majętność is the Game Master's to give, so it isn't here at all.
+    ...SKILLS.filter(
+      (s) =>
+        !s.talent &&
+        s.id !== "majetnosc" &&
+        (!s.specialization || s.id === PLAIN_FOR_ALL),
+    ).map((s) => ({ id: s.id, name: s.name, group: s.name, baseId: null })),
+    ...draft.specials
+      .filter((s) => !findSkill(s.id)?.talent)
+      .map((s) => ({
+        id: s.id,
+        name: s.label,
+        group: findSkill(s.id)?.name ?? s.label,
+        baseId: null,
+      })),
+    // After a skill's specializations, the way to another one.
+    ...Object.keys(SPECIALIZATIONS)
+      .filter((baseId) => !findSkill(baseId)?.talent)
+      .map((baseId) => {
+        const name = findSkill(baseId)?.name ?? baseId;
+        return { id: `add-${baseId}`, name, group: name, baseId };
+      }),
+  ].sort(
+    (a, b) =>
+      a.group.localeCompare(b.group, "pl") ||
+      Number(!!a.baseId) - Number(!!b.baseId) ||
+      a.name.localeCompare(b.name, "pl"),
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Lead>
+        <LeadLine bold>
+          Teraz hobby: rozdaj punkty na dowolne umiejętności.
+        </LeadLine>
+        <LeadLine>Dodajesz je do tego, co masz już z profesji.</LeadLine>
+      </Lead>
+      <ResetPoints
+        disabled={Object.values(draft.spent).every((n) => !n)}
+        onClick={() => dispatch({ type: "patch", patch: { spent: {} } })}
+      />
+      <PointsCounter left={left} of={points} formula={formula} />
+      <SkillList title="Umiejętności" rows={rows}>
+        {({ id, name, baseId }, stripe) => {
+          if (baseId) {
+            return (
+              <PickRow key={id} label={name} className={stripe}>
+                <SpecializationDialog
+                  label={SPECIALIZATIONS[baseId].add}
+                  title={name}
+                  options={SPECIALIZATIONS[baseId].names.map((name) => ({
+                    name,
+                  }))}
+                  onPick={(name) => pick(baseId, name)}
+                />
+              </PickRow>
+            );
+          }
+          const work = draft.work[id] ?? 0;
+          const base = draftBase(draft, id) + work;
+          // The Mythos is learnt in play, never bought.
+          if (id === "mity-cthulhu") {
+            return (
+              <LockedRow
+                key={id}
+                name={name}
+                value={base + (draft.spent[id] ?? 0)}
+                className={stripe}
+              />
+            );
+          }
+          // The occupation's own are taken back in the step before.
+          const own =
+            draft.specials.some((s) => s.id === id) &&
+            !work &&
+            !Object.values(draft.picks).includes(id);
+          return (
+            <SkillRow
+              key={id}
+              name={name}
+              base={base}
+              spent={draft.spent[id] ?? 0}
+              left={left}
+              className={stripe}
+              onSpend={(points) =>
+                dispatch({ type: "spend", pot: "spent", id, points })
+              }
+              onRemove={
+                own
+                  ? () =>
+                      dispatch({
+                        type: "editor",
+                        action: { type: "removeSpecialization", id },
+                      })
+                  : undefined
+              }
+            />
+          );
+        }}
+      </SkillList>
+    </div>
+  );
+}

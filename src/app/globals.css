@@ -26,6 +26,7 @@
   --font-logo: "Amarante", Georgia, serif;
 
   --color-background: var(--background);
+  --color-gold: var(--logo-gold);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -49,7 +50,6 @@
   --color-navy: var(--navy);
   --color-pulp-red: var(--pulp-red);
   --color-salmon: var(--salmon);
-  --color-clover: var(--clover);
   --color-chrome: var(--chrome);
   --color-chrome-foreground: var(--chrome-foreground);
 
@@ -70,8 +70,6 @@
   --navy: #41437e;
   --pulp-red: #d04f5a;
   --salmon: #e8916b;
-  /* A faded green of the same print, for the luck clover. */
-  --clover: #5f7f4e;
   /* Solid bars (app header, the "1930" strip, the editor's footer). */
   --chrome: #41437e;
   --chrome-foreground: #fbe9cc;
@@ -259,7 +257,7 @@
       var(--line) right bottom / 66% var(--t);
     background-repeat: no-repeat;
   }
-  .pulp-rule:last-child {
+  .pulp-rule-end {
     background-position:
       left top,
       left 0 top calc(2 * var(--t)),
@@ -327,6 +325,25 @@
   @keyframes pulp-from-left {
     from {
       transform: translateX(-2rem);
+      opacity: 0;
+    }
+  }
+
+  /* What the characteristics give, coming in from the side. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pulp-slide-in {
+      animation: pulp-slide-in 500ms ease-out both;
+    }
+    /* On a computer once the column is free. */
+    @media (width >= 64rem) {
+      .pulp-slide-in {
+        animation-delay: 400ms;
+      }
+    }
+  }
+  @keyframes pulp-slide-in {
+    from {
+      transform: translateX(110%);
       opacity: 0;
     }
   }
@@ -436,5 +453,27 @@
     [data-slot="tabs-content"][hidden] {
       display: block !important;
     }
+  }
+}
+
+/* One of two equal columns (gap-4) moving into the other's place. */
+@utility pulp-column-left {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulp-column-left 600ms ease-in-out;
+  }
+}
+@utility pulp-column-right {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulp-column-right 600ms ease-in-out;
+  }
+}
+@keyframes pulp-column-left {
+  from {
+    transform: translateX(calc(100% + 1rem));
+  }
+}
+@keyframes pulp-column-right {
+  from {
+    transform: translateX(calc(-100% - 1rem));
   }
 }

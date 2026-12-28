@@ -1,46 +1,54 @@
-import { Lead } from "@/components/lead";
+import { useState } from "react";
+
+import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
+import { FightCard } from "@/components/sheet/fight-card";
+import { TrackersCard } from "@/components/sheet/trackers-card";
 import { Card, CardContent } from "@/components/ui/card";
-import { characteristicsOf, poolLeft } from "@/lib/new-character";
+import { poolLeft, toEditorState } from "@/lib/new-character";
 import { CHARACTERISTICS } from "@/lib/rules/characteristics";
-import { buildAndDamageBonus, move, pulpHp } from "@/lib/rules/derived";
+import { derive } from "@/lib/rules/derived";
 import { cn } from "@/lib/utils";
 
 import type { DraftStepProps } from "./step-props";
 
 export function StepPool({ draft, dispatch }: DraftStepProps) {
   const [next, ...then] = poolLeft(draft);
-  const all = characteristicsOf(draft);
-  const { build, damageBonus } = buildAndDamageBonus(all);
-  const derived = [
-    ["PW", pulpHp(all)],
-    ["PM", Math.floor(all.MOC / 5)],
-    ["Poczytalność", all.MOC],
-    ["Ruch", move(all, draft.age)],
-    ["Krzepa", build],
-    ["Mod. obrażeń", damageBonus],
-  ];
+  const { character } = toEditorState(draft);
+  const derived = derive(character);
+
+  // The columns move only when the pool runs out (or is opened again) here,
+  // not when the step is come back to.
+  const done = next === undefined;
+  const [was, setWas] = useState(done);
+  const [moved, setMoved] = useState(false);
+  if (was !== done) {
+    setWas(done);
+    setMoved(true);
+  }
 
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
-        <span className="block">Stukaj cechy od najważniejszej.</span>
-        <span className="block">
-          Każda dostaje kolejną liczbę. Stuknij jeszcze raz, żeby ją cofnąć.
-        </span>
+        <LeadLine>Wybierz cechy od najważniejszej.</LeadLine>
+        <LeadLine>
+          Każda dostaje kolejną liczbę. Wybierz jeszcze raz, żeby ją cofnąć.
+        </LeadLine>
       </Lead>
-      {/* Side by side on a computer: the choice, and what it gives. */}
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
-        {/* Its height is kept, so the cards don't move under the finger. */}
+      {/* Side by side on a computer: the next number and the characteristics;
+          with the last one given these move left, and what comes of them
+          slides in on the right. */}
+      <div className="flex flex-col gap-4 overflow-x-clip lg:grid lg:grid-cols-2 lg:items-start">
+        {/* Its height is kept until then, so the cards don't move under the
+            finger; on a phone it folds up. */}
         <div
           aria-live="polite"
-          className="flex h-40 flex-col items-center justify-center lg:col-start-1 lg:row-start-1"
+          className={cn(
+            "flex h-40 flex-col items-center justify-center overflow-hidden motion-safe:transition-[height,margin] motion-safe:duration-500",
+            done && "-mb-4 h-0 lg:hidden",
+          )}
         >
-          {next === undefined ? (
-            <p className="pulp-label text-2xl text-navy uppercase">
-              Cała pula rozdana
-            </p>
-          ) : (
+          {!done && (
             <>
               <p className="pulp-label text-lg text-navy uppercase">
                 Teraz przyznajesz
@@ -54,63 +62,62 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
             </>
           )}
         </div>
-        <div
-          role="group"
-          aria-label="Cechy"
-          className="grid grid-cols-2 gap-2.5 md:grid-cols-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid-cols-2"
+        {/* Laid out as on the sheet, with the names spelled out. */}
+        <Card
+          className={cn(
+            !done && "lg:col-start-2",
+            moved && (done ? "lg:pulp-column-left" : "lg:pulp-column-right"),
+          )}
         >
-          {CHARACTERISTICS.map(({ key, name }) => {
-            const value = draft.characteristics[key];
-            const set = value !== undefined;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={set}
-                aria-label={set ? `${name}: ${value}` : name}
-                onClick={() => dispatch({ type: "pick", key })}
-                className={cn(
-                  "flex h-20 items-center gap-2 rounded-tr-xl border-2 border-pulp-red bg-card px-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
-                  set && "bg-navy text-card",
-                )}
-              >
-                <span className="flex min-w-0 flex-1 flex-col">
+          <SectionHeading band>Cechy</SectionHeading>
+          <CardContent
+            role="group"
+            aria-label="Cechy"
+            className="grid grid-cols-2 gap-x-3 gap-y-2 max-sm:px-2.5 md:grid-cols-4 lg:grid-cols-2 lg:gap-x-6"
+          >
+            {CHARACTERISTICS.map(({ key, name }) => {
+              const value = draft.characteristics[key];
+              const set = value !== undefined;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={set}
+                  aria-label={set ? `${name}: ${value}` : name}
+                  onClick={() => dispatch({ type: "pick", key })}
+                  className="flex items-center justify-between gap-1 rounded-sm p-1 text-left outline-none hover:bg-navy/10 focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <span className="flex min-w-0 flex-col">
+                    <span className="pulp-heading text-3xl leading-none">
+                      {key}
+                    </span>
+                    <span className="pulp-label text-sm leading-tight">
+                      {name}
+                    </span>
+                  </span>
+                  {/* An empty box waits for its number. */}
                   <span
                     className={cn(
-                      "text-3xl",
-                      set ? "font-display font-black italic" : "pulp-heading",
+                      "grid h-14 w-16 shrink-0 place-items-center rounded-tr-lg border-2 border-[var(--frame)] font-display text-3xl font-bold tabular-nums max-[380px]:w-13",
+                      set ? "bg-card" : "border-dashed",
                     )}
                   >
-                    {key}
+                    {set && <span className="pulp-pop">{value}</span>}
                   </span>
-                  <span className="pulp-label text-sm leading-tight">
-                    {name}
-                  </span>
-                </span>
-                <span className="font-display text-4xl font-bold tabular-nums">
-                  {value}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        {next === undefined && (
-          <Card className="lg:col-start-1 lg:row-start-2">
-            <SectionHeading band>Z cech wynika</SectionHeading>
-            <CardContent>
-              <dl className="grid grid-cols-3 gap-2 text-center">
-                {derived.map(([name, value]) => (
-                  <div
-                    key={name}
-                    className="border-2 border-[var(--frame)] py-1"
-                  >
-                    <dt className="pulp-label text-sm">{name}</dt>
-                    <dd className="font-display text-2xl font-bold">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </CardContent>
-          </Card>
+                </button>
+              );
+            })}
+          </CardContent>
+        </Card>
+        {done && (
+          // The sheet's own two cards, so they look the same there.
+          <div className={cn("flex flex-col gap-4", moved && "pulp-slide-in")}>
+            <TrackersCard character={character} derived={derived} />
+            <FightCard
+              derived={derived}
+              last={{ label: "Ruch", value: derived.move }}
+            />
+          </div>
         )}
       </div>
     </div>

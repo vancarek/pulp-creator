@@ -59,10 +59,13 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Cards are framed like the sheet's sections: red by default, navy with
   `[--frame:var(--navy)]` (skills, weapons, money, equipment). Titles, speed
   lines and value boxes inside follow `--frame`.
+- A page that is one choice between poster cards ("Kim jesteś?", "Bohaterowie") is a
+  `ChoiceView`, so both keep the same places.
+- "Zew Cthulhu" in the copy always has a non-breaking space in it.
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
-- The PDF is the browser's printing (the last step's button calls it): both tabs
+- The PDF is the browser's printing (`PdfButton`, on the last step and on the sheet): both tabs
   print (see the `[hidden]` override in `globals.css`), app chrome is
   `print:hidden`.
 
@@ -73,19 +76,29 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   migration for `pulp-data`.
 - Rules data in `src/lib/rules/`. `skills.ts` matches the printed sheet;
   `archetypes.ts` and `talents.ts` are drafts to verify against the book.
+  `occupations.ts` is taken from the book.
 
 ## Editing
 
 - `src/lib/character-editor.ts` is the editor's reducer (pure, unit-tested):
   skills split into the CoC sheet's values and the archetype's bonus on top,
   capped at `ARCHETYPE_POINTS`. `finishEditing` rebuilds the stored skills.
+- Everyone goes through one creator, `CreatorShell` (`src/views/edit/creator-shell.tsx`):
+  the card's steps, then the Pulp ones. A veteran (from the keeper's JSON files)
+  only looks at Metryka, Cechy and Umiejętności, and starts at Archetyp;
+  "Opcjonalne" is theirs to change, save on its own, and restore to the keeper's
+  version (`characterStore.original`).
+- The pencils on the sheet (`EditLink`) name a part of it (`src/lib/edit-target.ts`);
+  each creator maps the parts to its own steps (`STEP_OF`). A veteran's copied
+  parts (Metryka, Cechy, Punkty, Walka, Umiejętności) have no pencil.
 - Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
   and dropped on save, or when the character they started from changes.
 - A new hero (`src/views/new`) fills the card first, then goes through the
   same Pulp steps, ending with sending the sheet (`SendSheet`). The choices are plain data in `src/lib/new-character.ts`
-  (one draft, kept on the device): characteristics from a fixed pool, one pot
-  of WYK×4 + INT×2 skill points, occupation skills marked by the player only
-  as a note. Weapons, history, belongings and the portrait are optional. The
+  (one draft, kept on the device): characteristics from a fixed pool, then two
+  pots of skill points: the occupation's (`work`, only on the skills its slots in
+  `src/lib/rules/occupations.ts` allow) and the hobby ones (`spent`, INT×2, on anything).
+  Majętność and Mity Cthulhu take neither (`GIVEN_IN_PLAY`); Majętność isn't shown in the creator at all. Weapons, history and belongings share one optional step; the portrait is optional too. The
   draft is kept after saving, so "Edytuj" reopens the creator on it.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the

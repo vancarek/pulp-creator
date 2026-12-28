@@ -4,15 +4,19 @@ import {
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 
+import { routes } from "@/app/routes";
 import { CharacterSheet } from "@/components/character-sheet";
+import { DeleteButton } from "@/components/sheet/delete-button";
+import { PdfButton } from "@/components/sheet/pdf-button";
 import { ShareButton } from "@/components/sheet/share-button";
 import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import type { Character } from "@/lib/character";
 import { characterStore } from "@/lib/character-store";
+import { newDrafts } from "@/lib/new-character";
 import { isPulp } from "@/lib/pulp";
 import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
 
@@ -55,6 +59,7 @@ function SharedSheet({ hash }: { hash: string }) {
 }
 
 function OwnSheet({ slug }: { slug: string }) {
+  const navigate = useNavigate();
   // Bumped after a reset so the sheet and the button reload.
   const [version, setVersion] = useState(0);
   // The last save from this page, shown without reloading the sheet.
@@ -88,6 +93,12 @@ function OwnSheet({ slug }: { slug: string }) {
     setVersion((n) => n + 1);
   }
 
+  async function remove() {
+    await characterStore.reset(slug);
+    await newDrafts.forget(slug);
+    await navigate(routes.investigators, { replace: true });
+  }
+
   if (character.status === "loading") {
     return <Notice>Wczytywanie…</Notice>;
   }
@@ -110,14 +121,11 @@ function OwnSheet({ slug }: { slug: string }) {
       <CharacterSheet
         character={shown}
         onPortraitChange={changePortrait}
+        baseEditable={characterStore.original(slug) === null}
         below={
           <>
             {changed && !madeHere && (
-              <Button
-                variant="outline"
-                className="self-center print:hidden"
-                onClick={reset}
-              >
+              <Button className="h-12 px-5 print:hidden" onClick={reset}>
                 <ArrowCounterClockwiseIcon
                   data-icon="inline-start"
                   weight="bold"
@@ -130,6 +138,8 @@ function OwnSheet({ slug }: { slug: string }) {
               character={shown}
               changed={changed}
             />
+            <PdfButton className="h-12 px-5 print:hidden" />
+            {madeHere && <DeleteButton name={shown.name} onDelete={remove} />}
           </>
         }
         actions={
@@ -139,9 +149,10 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   variant: "outline",
-                  // Dressed like the editor's "Wstecz": quiet on the bar.
+                  // On a phone's bar dressed like the editor's "Wstecz"; on
+                  // a computer filled, like the buttons beside it.
                   className:
-                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none",
+                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none lg:border-0 lg:bg-primary lg:px-5 lg:text-base lg:hover:bg-primary/85",
                 })}
               >
                 <PencilSimpleIcon weight="bold" />
@@ -153,7 +164,7 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   className:
-                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
+                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none lg:px-6",
                 })}
               >
                 <span className="pulp-logo text-xl leading-none">

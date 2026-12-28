@@ -1,9 +1,7 @@
-import { FilePdfIcon } from "@phosphor-icons/react";
-
 import { CharacterSheet } from "@/components/character-sheet";
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
+import { PdfButton } from "@/components/sheet/pdf-button";
 import { ShareButton } from "@/components/sheet/share-button";
-import { Button } from "@/components/ui/button";
 import type { Character } from "@/lib/character";
 
 /**
@@ -15,16 +13,13 @@ export function SendSheet({ character }: { character: Character }) {
     <>
       <div className="flex flex-col items-center gap-4 print:hidden">
         <Lead className="max-w-md text-center text-balance lg:max-w-2xl lg:text-3xl">
-          <span className="block">Twój Bohater jest gotowy.</span>
-          <span className="block">
-            Zapisz kartę jako <b>PDF</b> i wyślij ją <b>Mistrzowi Gry</b>.
-          </span>
+          <LeadLine>Twój Bohater jest gotowy.</LeadLine>
+          <LeadLine bold>
+            Zapisz kartę jako PDF i wyślij ją Mistrzowi Gry.
+          </LeadLine>
         </Lead>
         <div className="flex w-full max-w-xs flex-col gap-2">
-          <Button variant="accent" onClick={() => window.print()}>
-            <FilePdfIcon data-icon="inline-start" weight="bold" />
-            Zapisz jako PDF
-          </Button>
+          <PdfButton variant="accent" />
           <ShareButton character={character} changed />
         </div>
       </div>

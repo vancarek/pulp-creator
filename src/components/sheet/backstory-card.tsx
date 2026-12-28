@@ -1,5 +1,6 @@
 import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 
@@ -19,12 +20,28 @@ const FIELDS: [keyof Backstory, string][] = [
   ["encounters", "Spotkania z dziwnymi istotami"],
 ];
 
-export function BackstoryCard({ character }: { character: Character }) {
+export function BackstoryCard({
+  character,
+  editable = false,
+}: {
+  character: Character;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
+}) {
   return (
     <Card>
-      <SectionHeading band>Historia Bohatera</SectionHeading>
+      <SectionHeading
+        band
+        edit={
+          editable && (
+            <EditLink of="Historia Bohatera" part="optional" card="historia" />
+          )
+        }
+      >
+        Historia Bohatera
+      </SectionHeading>
       <CardContent>
-        {/* Only a new hero is asked about these years. */}
+        {/* Shows once there is something to say about these years. */}
         {character.backstory.past && (
           <dl className="p-2">
             <LabeledValue large label="Lata 1921–1937">

@@ -1,4 +1,5 @@
 import { LabeledValue } from "@/components/labeled-value";
+import { EditLink } from "@/components/sheet/edit-link";
 import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Sunburst } from "@/components/sunburst";
@@ -9,12 +10,15 @@ import { findArchetype } from "@/lib/rules/archetypes";
 export function IdentityCard({
   character,
   onPortraitChange,
-  upgradable = false,
+  editable = false,
+  baseEditable = false,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
-  /** Whether what's missing can be picked from here. */
-  upgradable?: boolean;
+  /** Whether the archetype leads to the step that changes it. */
+  editable?: boolean;
+  /** Whether the rest, copied for a veteran, does too. */
+  baseEditable?: boolean;
 }) {
   const archetype = findArchetype(character.archetypeId);
   const calling = [character.occupation, archetype?.name]
@@ -22,8 +26,15 @@ export function IdentityCard({
     .join(" / ");
   return (
     <Card className="gap-0 overflow-hidden py-0 lg:absolute lg:inset-0">
-      <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
+      <div className="relative bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
         1937
+        {baseEditable && (
+          <EditLink
+            of="Metryka"
+            part="identity"
+            className="size-8 text-chrome-foreground hover:bg-white/15 hover:text-chrome-foreground"
+          />
+        )}
       </div>
       {/* The poster cards' hover look, always on behind the face and name. */}
       <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center lg:gap-4 lg:text-center">
@@ -55,14 +66,22 @@ export function IdentityCard({
             {character.sex}
           </LabeledValue>
           <LabeledValue large label="Archetyp">
-            {archetype?.name ??
-              (upgradable ? (
-                <UpgradeLink step={1} inline>
-                  Wybierz archetyp
-                </UpgradeLink>
-              ) : (
-                "—"
-              ))}
+            {archetype && editable ? (
+              <span className="flex items-center gap-1">
+                {archetype.name}
+                <EditLink
+                  of="Archetyp"
+                  part="archetype"
+                  className="relative top-auto right-auto size-8 shrink-0 translate-y-0 text-navy hover:bg-navy"
+                />
+              </span>
+            ) : editable ? (
+              <UpgradeLink part="archetype" inline>
+                Wybierz archetyp
+              </UpgradeLink>
+            ) : (
+              archetype?.name
+            )}
           </LabeledValue>
           <LabeledValue large label="Miejsce zamieszkania">
             {character.residence}

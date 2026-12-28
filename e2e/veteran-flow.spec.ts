@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   catchLinks,
   copyLink,
-  type ExpectedSheet,
+  expectCharacteristic,
   expectSheet,
   next,
   onAnotherDevice,
@@ -12,6 +12,7 @@ import {
   raise,
   section,
   sheetSkills,
+  type ExpectedSheet,
 } from "./utils";
 
 // The whole way of each of the keeper's veterans: from the first question to
@@ -228,7 +229,7 @@ for (const veteran of VETERANS) {
 
     // From the first question to the old sheet.
     await page.goto("app");
-    await page.getByRole("link", { name: /Weteran lat 20/ }).click();
+    await page.getByRole("link", { name: /Powrót bohatera/ }).click();
     await page.getByRole("link", { name: new RegExp(sheet.name) }).click();
     const before = await sheetSkills(page);
     await page.getByRole("link", { name: "Czas na Pulp!" }).click();
@@ -268,7 +269,7 @@ for (const veteran of VETERANS) {
       "Pozostało0",
     );
     await next(page);
-    await expect(page.getByText("Krok 5 z 5")).toBeVisible();
+    await expect(page.getByText("Krok 9 z 9")).toBeVisible();
 
     // What the PDF is made of, and what the link carries, before saving.
     const link = await copyLink(page);
@@ -283,7 +284,7 @@ for (const veteran of VETERANS) {
     expect(await sheetSkills(page)).toEqual({ ...before, ...veteran.raised });
     await page.reload();
     await expectSheet(page, sheet);
-    await expect(page.getByText(/stare statystyki/)).toHaveCount(0);
+    await expect(page.getByText(/statystyki z Zew\sCthulhu/)).toHaveCount(0);
 
     // The Game Master sees the same from the link, with nothing to change;
     // their own copy of the character stays the old one.
@@ -292,9 +293,11 @@ for (const veteran of VETERANS) {
       await expect(gm.getByText("Podgląd karty z linku")).toBeVisible();
       await expectSheet(gm, sheet);
       expect(await sheetSkills(gm)).toEqual({ ...before, ...veteran.raised });
-      await expect(gm.getByRole("link", { name: "Edytuj" })).toHaveCount(0);
+      await expect(
+        gm.getByRole("link", { name: "Edytuj", exact: true }),
+      ).toHaveCount(0);
       await openCharacter(gm, slug);
-      await expect(gm.getByText(/stare statystyki/)).toBeVisible();
+      await expect(gm.getByText(/statystyki z Zew\sCthulhu/)).toBeVisible();
     });
   });
 }
@@ -314,10 +317,10 @@ test("a veteran upgraded already can change their mind", async ({ page }) => {
   await raise(page, "Historia", 50);
   await next(page);
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
-  await expect(section(page, "Cechy")).toContainText("MOC90");
+  await expectCharacteristic(page, "MOC", 90);
 
   // Another archetype: its points are given anew, and Moc is as it was.
-  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("link", { name: "Edytuj", exact: true }).click();
   await page.getByRole("button", { name: "Wybierz: Osiłek" }).click();
   await next(page);
   await next(page);
@@ -333,8 +336,8 @@ test("a veteran upgraded already can change their mind", async ({ page }) => {
   await expect(
     page.getByText("Odkrywca / Osiłek", { exact: true }),
   ).toBeVisible();
-  await expect(section(page, "Cechy")).toContainText("MOC45");
-  await expect(section(page, "Cechy")).toContainText("S90");
+  await expectCharacteristic(page, "MOC", 45);
+  await expectCharacteristic(page, "S", 90);
   // S 90 + BC 40 is past the threshold.
   await expect(section(page, "Walka")).toContainText("+1K4");
   expect(await sheetSkills(page)).toEqual({

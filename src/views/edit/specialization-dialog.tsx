@@ -1,14 +1,9 @@
-import { CaretDownIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
+import { DialogBar } from "@/components/dialog-bar";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { ValueBox } from "@/components/value-box";
 
@@ -19,8 +14,6 @@ export function SpecializationDialog({
   options,
   onPick,
   typed = true,
-  otherLabel = "Inna specjalizacja",
-  field = false,
 }: {
   label: string;
   title: string;
@@ -29,10 +22,6 @@ export function SpecializationDialog({
   onPick: (name: string) => void;
   /** Whether something off the list can be typed in. */
   typed?: boolean;
-  /** What the typed-in entry is called. */
-  otherLabel?: string;
-  /** A line of a form holding the pick, not a button that adds one. */
-  field?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [own, setOwn] = useState("");
@@ -49,37 +38,16 @@ export function SpecializationDialog({
         render={
           <Button
             variant="outline"
-            className={
-              field
-                ? "h-11 w-full justify-between border-2 border-input px-3 text-base"
-                : "w-full border-2 border-dashed border-navy text-navy"
-            }
+            className="w-full border-2 border-dashed border-navy text-navy"
           />
         }
       >
-        {!field && <PlusIcon data-icon="inline-start" weight="bold" />}
+        <PlusIcon data-icon="inline-start" weight="bold" />
         {label}
-        {field && <CaretDownIcon data-icon="inline-end" weight="bold" />}
       </DialogTrigger>
       {/* A sheet from the foot of the screen. */}
       <DialogContent className="top-auto bottom-0 left-0 flex max-h-[85dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none rounded-t-2xl border-0 p-0 transition-transform duration-300 data-ending-style:translate-y-full data-starting-style:translate-y-full motion-reduce:transition-none sm:left-1/2 sm:max-w-md sm:-translate-x-1/2">
-        <div className="flex items-center justify-between gap-3 rounded-t-2xl bg-navy py-2 pr-2 pl-4">
-          <DialogTitle className="pulp-halo font-display text-2xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
-            {title}
-          </DialogTitle>
-          <DialogClose
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Zamknij"
-                className="text-card hover:bg-transparent hover:text-pulp-red"
-              />
-            }
-          >
-            <XIcon weight="bold" className="size-6" />
-          </DialogClose>
-        </div>
+        <DialogBar title={title} className="rounded-t-2xl" />
         <ul className="min-h-0 flex-1 overflow-y-auto">
           {options.map(({ name, value = null, hint }) => (
             <li key={name} className="even:bg-navy/10">
@@ -118,7 +86,7 @@ export function SpecializationDialog({
             }}
           >
             <Input
-              aria-label={otherLabel}
+              aria-label="Inna specjalizacja"
               placeholder="Inna…"
               value={own}
               onChange={(event) => setOwn(event.target.value)}

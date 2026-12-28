@@ -27,19 +27,25 @@ type Page = (typeof PAGES)[number];
 export function CharacterSheet({
   character,
   onPortraitChange,
+  baseEditable = false,
   actions,
   below,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
+  /**
+   * Whether the card's own values can be changed too: a veteran's are the Game
+   * Master's, copied from the Call of Cthulhu sheet.
+   */
+  baseEditable?: boolean;
   /** What can be done with the sheet, next to the way back in the bottom bar. */
   actions?: ReactNode;
   /** What closes the sheet, under either page. */
   below?: ReactNode;
 }) {
   const derived = derive(character);
-  // Only a sheet that can be changed leads to the upgrade.
-  const upgradable = !!onPortraitChange;
+  // Only a sheet that can be changed leads to the creator's steps.
+  const editable = !!onPortraitChange;
   const untouched =
     !isPulp(character) &&
     character.talentIds.length === 0 &&
@@ -76,9 +82,13 @@ export function CharacterSheet({
   const slide = from === "right" ? "pulp-from-right" : from && "pulp-from-left";
 
   return (
-    <Tabs value={page} onValueChange={(value) => turn(value as Page)}>
+    <Tabs
+      value={page}
+      onValueChange={(value) => turn(value as Page)}
+      className="gap-4"
+    >
       {/* Stays under the header while the page scrolls. */}
-      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 full-bleed -mt-4 bg-chrome pt-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
+      <div className="sticky top-[calc(4rem+5px+env(safe-area-inset-top))] z-10 full-bleed -mt-4 -mb-3 bg-chrome pt-2 sm:top-[calc(5rem+5px+env(safe-area-inset-top))] print:hidden">
         {/* A file's tabs: the open one runs into the page below. */}
         <TabsList className="gap-1.5 rounded-none border-0 bg-transparent p-0">
           <TabsTrigger
@@ -94,7 +104,8 @@ export function CharacterSheet({
             Historia
           </TabsTrigger>
         </TabsList>
-        {/* A strip of the page, so what scrolls by doesn't run into the tabs. */}
+        {/* A strip of the page, so what scrolls by doesn't run into the tabs;
+            it counts into the gap below (-mb-3). */}
         <div aria-hidden="true" className="full-bleed h-3 bg-paper" />
       </div>
       {/* Above both pages. */}
@@ -102,7 +113,7 @@ export function CharacterSheet({
         {below}
         {actions}
       </SheetToolbar>
-      {upgradable && untouched && <UpgradeAlert />}
+      {editable && untouched && <UpgradeAlert />}
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -124,16 +135,30 @@ export function CharacterSheet({
               <IdentityCard
                 character={character}
                 onPortraitChange={onPortraitChange}
-                upgradable={upgradable}
+                editable={editable}
+                baseEditable={baseEditable}
               />
             </div>
             <div className="flex flex-col gap-4">
-              <CharacteristicsCard character={character} derived={derived} />
-              <TrackersCard character={character} derived={derived} />
+              <CharacteristicsCard
+                character={character}
+                derived={derived}
+                editable={baseEditable}
+              />
+              <TrackersCard
+                character={character}
+                derived={derived}
+                editable={baseEditable}
+              />
             </div>
           </div>
-          <SkillsCard character={character} />
-          <CombatCard character={character} derived={derived} />
+          <SkillsCard character={character} editable={baseEditable} />
+          <CombatCard
+            character={character}
+            derived={derived}
+            editable={editable}
+            baseEditable={baseEditable}
+          />
         </TabsContent>
         <TabsContent
           value="story"
@@ -143,12 +168,14 @@ export function CharacterSheet({
             page === "story" && slide,
           )}
         >
-          <BackstoryCard character={character} />
-          <Possessions character={character} upgradable={upgradable} />
+          <BackstoryCard character={character} editable={editable} />
+          <Possessions character={character} editable={editable} />
         </TabsContent>
       </div>
       {/* On a phone these close the sheet instead. */}
-      <div className="flex flex-col pt-3 empty:hidden lg:hidden">{below}</div>
+      <div className="flex flex-wrap justify-center gap-2 pt-3 *:flex-auto empty:hidden sm:*:flex-none lg:hidden">
+        {below}
+      </div>
       <SheetFooter className="lg:hidden">{actions}</SheetFooter>
     </Tabs>
   );

@@ -31,7 +31,7 @@ export function ShareButton({
   return (
     <Button
       variant="outline"
-      className="h-12 px-5 sm:self-center print:hidden"
+      className="h-12 border-2 border-primary px-5 sm:self-center print:hidden"
       onClick={() => void share()}
     >
       <LinkIcon weight="bold" />

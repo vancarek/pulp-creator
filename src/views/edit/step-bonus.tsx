@@ -5,7 +5,7 @@ import {
 } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
 import { PointsLeft } from "./points-left";
+import { ResetPoints } from "./reset-points";
 import { SpecializationDialog } from "./specialization-dialog";
 
 export function StepBonus({ state, dispatch }: StepProps) {
@@ -128,23 +129,22 @@ export function StepBonus({ state, dispatch }: StepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        Archetyp daje Ci <b>{ARCHETYPE_POINTS} punktów</b> na przypisane do
-        niego umiejętności. Dodajesz je do tego, co już masz na karcie.
-        {given.length > 0 &&
-          ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
-        {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
+        <LeadLine bold>
+          Archetyp daje Ci {ARCHETYPE_POINTS} punktów na przypisane do niego
+          umiejętności.
+        </LeadLine>
+        <LeadLine>
+          Dodajesz je do tego, co już masz na karcie.
+          {given.length > 0 &&
+            ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
+          {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
+        </LeadLine>
       </Lead>
-      <PointsLeft left={left} />
-      {/* Every skill's points at once; in sight even with nothing to take back. */}
-      <Button
-        variant="outline"
-        className="h-11 self-center text-base"
+      <ResetPoints
         disabled={left === ARCHETYPE_POINTS}
         onClick={() => dispatch({ type: "clear", part: "bonus" })}
-      >
-        <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-        Resetuj punkty
-      </Button>
+      />
+      <PointsLeft left={left} />
       {/* The rows reach the frame, so the card adds no room of its own. */}
       <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>

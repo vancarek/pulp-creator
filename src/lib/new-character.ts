@@ -1,4 +1,5 @@
 import type { KeyValueStore } from "@maat-apps/core/storage";
+import { isRecord } from "@maat-apps/core/validation";
 import * as v from "valibot";
 
 import {
@@ -15,12 +16,19 @@ import {
   finishEditing,
 } from "./character-editor";
 import { PULP_CORE_VALUE } from "./conversion";
+import {
+  findOccupation,
+  occupationPoints,
+  type SkillOption,
+  slotOptions,
+} from "./rules/occupations";
 import { findSkill, skillBase } from "./rules/skills";
 import { skillValue } from "./sheet-skills";
 import { storage } from "./storage";
 
 // A new hero in the making: what the player has chosen so far, as plain data.
-// The card comes first (values from a fixed pool, one pot of skill points),
+// The card comes first (values from a fixed pool, the occupation's skill points
+// and then the hobby ones),
 // then the Pulp layer on top, which the upgrade's own editor handles.
 
 /** The values to hand out, one to a characteristic. */
@@ -56,10 +64,12 @@ const DraftSchema = v.object({
   characteristics: v.partial(
     v.object(v.entriesFromList([...CHARACTERISTIC_KEYS], count)),
   ),
-  /** Skill points from the card's pot, by skill id. */
+  /** The occupation's points, by skill id. */
+  work: points,
+  /** What the occupation's open slots were filled with, by the slot's index. */
+  picks: v.optional(v.record(v.string(), v.string()), {}),
+  /** The hobby points, by skill id. */
   spent: points,
-  /** Skills marked as the occupation's: a note for the player, no rule. */
-  jobs: v.optional(v.array(v.string()), []),
   specials: v.optional(
     v.array(v.object({ id: v.string(), label: v.string() })),
     [],
@@ -113,15 +123,74 @@ function raised(draft: Draft): Characteristics {
   return core ? { ...all, [core]: Math.max(all[core], PULP_CORE_VALUE) } : all;
 }
 
-/** The card's one pot of skill points: WYK×4 and INT×2. */
-export function skillBudget(draft: Draft): number {
-  const { WYK, INT } = characteristicsOf(draft);
-  return WYK * 4 + INT * 2;
+/** Never bought: the Mythos is learnt in play, Majętność given at the table. */
+export const GIVEN_IN_PLAY = ["mity-cthulhu", "majetnosc"];
+
+/** The two pots of skill points: the occupation's, and the hobby ones. */
+export type Pot = "work" | "spent";
+
+export function skillBudget(
+  draft: Draft,
+  pot: Pot,
+): { points: number; formula: string } {
+  const all = characteristicsOf(draft);
+  return pot === "work"
+    ? occupationPoints(findOccupation(draft.occupation), all)
+    : { points: all.INT * 2, formula: "INT×2" };
 }
 
-export function skillPointsLeft(draft: Draft): number {
-  const spent = Object.values(draft.spent).reduce((sum, n) => sum + n, 0);
-  return skillBudget(draft) - spent;
+export function skillPointsLeft(draft: Draft, pot: Pot): number {
+  const spent = Object.values(draft[pot]).reduce((sum, n) => sum + n, 0);
+  return skillBudget(draft, pot).points - spent;
+}
+
+export type JobSkill = {
+  slot: number;
+  /** What it can be; just the one where the book leaves no choice. */
+  options: SkillOption[];
+  /** What it is; null until picked. */
+  skill: SkillOption | null;
+};
+
+/** The occupation's skills, with what the player has picked for the open ones. */
+export function jobSkills(draft: Draft): JobSkill[] {
+  const slots = findOccupation(draft.occupation).slots.map((slot, index) => {
+    const options = slotOptions(slot, draft.specials);
+    const id = draft.picks[index];
+    const skill =
+      options.length === 1
+        ? options[0]
+        : (options.find((o) => o.id === id) ?? null);
+    return { slot: index, options, skill };
+  });
+  // A skill counts once: what one slot has, another can't offer.
+  return slots.map((job) => ({
+    ...job,
+    options: job.options.filter(
+      (o) => !slots.some((s) => s !== job && s.skill?.id === o.id),
+    ),
+  }));
+}
+
+/** Without the specializations among these that nothing uses any more. */
+function withoutUnused(draft: Draft, ids: string[]): Draft {
+  const used = (id: string) =>
+    !!draft.work[id] ||
+    !!draft.spent[id] ||
+    !!draft.bonus[id] ||
+    Object.values(draft.picks).includes(id);
+  return {
+    ...draft,
+    specials: draft.specials.filter((s) => !ids.includes(s.id) || used(s.id)),
+  };
+}
+
+function withSpecial(draft: Draft, skill: SkillOption): Draft {
+  const known =
+    !findSkill(skill.id) ||
+    findSkill(skill.id)?.id === skill.id ||
+    draft.specials.some((s) => s.id === skill.id);
+  return known ? draft : { ...draft, specials: [...draft.specials, skill] };
 }
 
 /** A skill's starting value for this hero. */
@@ -134,8 +203,9 @@ export type DraftAction =
   | { type: "patch"; patch: Partial<Draft> }
   /** Hands the next value to a characteristic, or takes its value back. */
   | { type: "pick"; key: CharacteristicKey }
-  | { type: "spend"; id: string; points: number }
-  | { type: "job"; id: string }
+  | { type: "spend"; pot: Pot; id: string; points: number }
+  /** Fills one of the occupation's open slots, or empties it. */
+  | { type: "job"; slot: number; skill: SkillOption | null }
   /** The upgrade's own steps speak the editor's language. */
   | { type: "editor"; action: EditorAction }
   /** Back to nothing, or, correcting a saved hero, to what was saved. */
@@ -144,14 +214,15 @@ export type DraftAction =
 /** The draft as the upgrade's editor sees it. */
 export function toEditorState(draft: Draft): EditorState {
   const characteristics = raised(draft);
-  const total = (id: string) => draftBase(draft, id) + (draft.spent[id] ?? 0);
+  const bought = (id: string) => (draft.work[id] ?? 0) + (draft.spent[id] ?? 0);
+  const total = (id: string) => draftBase(draft, id) + bought(id);
   const specials = new Set(draft.specials.map((s) => s.id));
   return {
     original: characteristicsOf(draft),
     values: Object.fromEntries(
-      Object.entries(draft.spent)
-        .filter(([id, n]) => n > 0 && !specials.has(id))
-        .map(([id]) => [id, total(id)]),
+      Object.keys({ ...draft.work, ...draft.spent })
+        .filter((id) => bought(id) > 0 && !specials.has(id))
+        .map((id) => [id, total(id)]),
     ),
     extra: draft.specials.map((s) => ({
       ...s,
@@ -196,8 +267,18 @@ export function toEditorState(draft: Draft): EditorState {
 
 export function draftReducer(draft: Draft, action: DraftAction): Draft {
   switch (action.type) {
-    case "patch":
-      return { ...draft, ...action.patch };
+    case "patch": {
+      let next = { ...draft, ...action.patch };
+      // Another occupation has other skills: its points are spent anew.
+      if (next.occupation !== draft.occupation) {
+        next = { ...next, work: {}, picks: {} };
+      }
+      if (next.work === draft.work && next.picks === draft.picks) return next;
+      return withoutUnused(next, [
+        ...Object.keys(draft.work),
+        ...Object.values(draft.picks),
+      ]);
+    }
     case "restart":
       return action.to ?? emptyDraft();
     case "pick": {
@@ -211,17 +292,29 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
       return { ...draft, characteristics };
     }
     case "spend": {
-      const current = draft.spent[action.id] ?? 0;
+      const { pot, id } = action;
+      if (GIVEN_IN_PLAY.includes(id)) return draft;
+      const current = draft[pot][id] ?? 0;
       // Never more than is left; taking back always works.
-      const most = current + Math.max(0, skillPointsLeft(draft));
-      const next = Math.min(most, Math.max(0, action.points));
-      return { ...draft, spent: { ...draft.spent, [action.id]: next } };
+      const most = current + Math.max(0, skillPointsLeft(draft, pot));
+      const points = Math.min(most, Math.max(0, action.points));
+      const next = { ...draft, [pot]: { ...draft[pot], [id]: points } };
+      if (pot === "spent") return next;
+      // A specialization the occupation names is written in with its points.
+      const skill = jobSkills(draft).find((j) => j.skill?.id === id)?.skill;
+      return points && skill
+        ? withSpecial(next, skill)
+        : withoutUnused(next, [id]);
     }
     case "job": {
-      const jobs = draft.jobs.includes(action.id)
-        ? draft.jobs.filter((id) => id !== action.id)
-        : [...draft.jobs, action.id];
-      return { ...draft, jobs };
+      const picks = { ...draft.picks };
+      const work = { ...draft.work };
+      const was = picks[action.slot];
+      delete picks[action.slot];
+      delete work[was];
+      if (action.skill) picks[action.slot] = action.skill.id;
+      const next = withoutUnused({ ...draft, picks, work }, [was]);
+      return action.skill ? withSpecial(next, action.skill) : next;
     }
     case "editor": {
       const next = editorReducer(toEditorState(draft), action.action);
@@ -233,10 +326,15 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
         (s) => !specials.some((n) => n.id === s.id),
       );
       const spent = { ...draft.spent };
-      for (const s of gone) delete spent[s.id];
+      const work = { ...draft.work };
+      for (const s of gone) {
+        delete spent[s.id];
+        delete work[s.id];
+      }
       return {
         ...draft,
         spent,
+        work,
         specials,
         archetypeId: next.character.archetypeId,
         coreCharacteristic: next.character.coreCharacteristic,
@@ -274,7 +372,13 @@ const correctionKey = (slug: string) => `hero-correction:${slug}`;
 /** The choices behind a hero, kept on the device across reloads. */
 export function createNewDrafts(storage: KeyValueStore) {
   async function read(key: string): Promise<Draft | null> {
-    const result = v.safeParse(DraftSchema, await storage.get<unknown>(key));
+    let stored = await storage.get<unknown>(key);
+    // From when there was one pot: nobody can tell whose its points were, so
+    // both pots start full.
+    if (isRecord(stored) && !("work" in stored)) {
+      stored = { ...stored, spent: {} };
+    }
+    const result = v.safeParse(DraftSchema, stored);
     return result.success ? result.output : null;
   }
   return {
@@ -291,6 +395,11 @@ export function createNewDrafts(storage: KeyValueStore) {
     async keep(draft: Draft): Promise<void> {
       await storage.set(heroKey(draft.slug), { ...draft, step: 0 });
       await storage.delete(correctionKey(draft.slug));
+    },
+    /** The hero is deleted, and their choices with them. */
+    async forget(slug: string): Promise<void> {
+      await storage.delete(heroKey(slug));
+      await storage.delete(correctionKey(slug));
     },
   };
 }

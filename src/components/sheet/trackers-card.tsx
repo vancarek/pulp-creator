@@ -1,50 +1,31 @@
-import { CloverIcon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import { DiceSixIcon } from "@phosphor-icons/react";
 
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import type { DerivedStats } from "@/lib/rules/derived";
 
-function Tracker({
-  label,
-  current,
-  max,
-  note,
-}: {
-  label: string;
-  current: ReactNode;
-  max?: number;
-  /** How the value comes about. */
-  note: string;
-}) {
-  return (
-    <div className="flex flex-col rounded-sm border-2 border-ink/30 bg-card px-3 py-2">
-      <span className="pulp-label text-xs text-navy uppercase">{label}</span>
-      {/* As tall as a line of digits, so an icon sits where a number would. */}
-      <span className="flex h-9 items-baseline font-display text-3xl font-bold tabular-nums">
-        {current}
-        {max !== undefined && (
-          <span className="text-lg text-muted-foreground">/{max}</span>
-        )}
-      </span>
-      <span className="pulp-label mt-auto pt-1 text-sm leading-tight text-muted-foreground">
-        {note}
-      </span>
-    </div>
-  );
-}
+import { Tracker } from "./tracker";
 
 export function TrackersCard({
   character,
   derived,
+  editable = false,
 }: {
   character: Character;
   derived: DerivedStats;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
 }) {
   return (
     <Card>
-      <SectionHeading band>Punkty</SectionHeading>
+      <SectionHeading
+        band
+        edit={editable && <EditLink of="Punkty" part="characteristics" />}
+      >
+        Punkty
+      </SectionHeading>
       <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-2">
         <Tracker
           label="Punkty Wytrzymałości"
@@ -56,7 +37,7 @@ export function TrackersCard({
           label="Punkty Poczytalności"
           current={character.currentSanity ?? derived.sanity}
           max={derived.maxSanity}
-          note="= MOC"
+          note="= MOC (max to 99 - Mity Cthulhu)"
         />
         <Tracker
           label="Punkty Magii"
@@ -66,21 +47,25 @@ export function TrackersCard({
         />
         <Tracker
           label="Szczęście"
-          // Rolled at the table: an empty box until then.
-          current={
-            character.currentLuck ??
-            (character.luck || (
-              <CloverIcon
-                weight="duotone"
-                role="img"
-                aria-label="jeszcze nie wylosowane"
-                className="size-7 self-center text-clover"
-              />
-            ))
-          }
-          note="Losujemy na sesji"
+          // Rolled at the table: until then, how.
+          current={character.currentLuck ?? (character.luck || <LuckRoll />)}
+          note="Wylosujemy na sesji"
         />
       </CardContent>
     </Card>
+  );
+}
+
+/** (2K6 + 6) × 5, with a die for the "K6". */
+function LuckRoll() {
+  return (
+    <span
+      role="img"
+      aria-label="(2K6 + 6) × 5"
+      className="inline-flex items-center self-center text-2xl whitespace-nowrap max-[380px]:text-xl"
+    >
+      (2
+      <DiceSixIcon weight="fill" className="mx-1 size-7 text-navy" />+ 6) × 5
+    </span>
   );
 }
