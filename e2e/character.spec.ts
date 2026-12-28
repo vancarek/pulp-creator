@@ -11,6 +11,30 @@ test("the app starts by asking who you are", async ({ page }) => {
   await expect(page).toHaveURL(/\/app\/badacze$/);
 });
 
+test("a picked card stays lit until it opens, unless another is picked", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("app");
+  const veteran = page.getByRole("link", { name: /Weteran lat 20/ });
+  const fresh = page.getByRole("link", { name: /Świeża krew/ });
+  // The part behind the medallion takes the other card's colour.
+  const poster = (card: typeof fresh) => card.locator(".isolate");
+  const NAVY = "rgb(65, 67, 126)";
+
+  await veteran.click();
+  await fresh.click();
+  // Neither the mouse nor the focus is what keeps it lit.
+  await page.mouse.move(0, 0);
+  await fresh.blur();
+  await expect(poster(fresh)).toHaveCSS("background-color", NAVY);
+  await expect(veteran).not.toHaveAttribute("data-picked");
+  await expect(page).toHaveURL(/\/app$/);
+
+  await page.clock.runFor(2000);
+  await expect(page).toHaveURL(/\/app\/nowa$/);
+});
+
 test("home lists the characters and opens one", async ({ page }) => {
   await goHome(page);
   await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
