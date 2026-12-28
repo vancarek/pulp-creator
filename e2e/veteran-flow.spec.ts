@@ -229,7 +229,7 @@ for (const veteran of VETERANS) {
 
     // From the first question to the old sheet.
     await page.goto("app");
-    await page.getByRole("link", { name: /Weteran lat 20/ }).click();
+    await page.getByRole("link", { name: /Powrót bohatera/ }).click();
     await page.getByRole("link", { name: new RegExp(sheet.name) }).click();
     const before = await sheetSkills(page);
     await page.getByRole("link", { name: "Czas na Pulp!" }).click();

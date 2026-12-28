@@ -1,8 +1,9 @@
-import { DropIcon, HourglassIcon, type Icon } from "@phosphor-icons/react";
+import { DropIcon, type Icon, LightningIcon } from "@phosphor-icons/react";
 
 import { routes } from "@/app/routes";
 import { ChoiceList, ChoiceView } from "@/components/choice-view";
 import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
+import { cn } from "@/lib/utils";
 
 type Path = {
   to: string;
@@ -15,25 +16,38 @@ type Path = {
   frame: string;
 };
 
-// The app's first question: convert a character from the 1920s, or start fresh.
-const PATHS: Path[] = [
-  {
-    to: routes.investigators,
-    year: "1920",
-    title: "Weteran lat 20.",
-    action: "Wracam!",
-    Icon: HourglassIcon,
-    frame: NAVY_FRAME,
-  },
-  {
-    to: routes.newCharacter,
-    year: "1937",
-    title: "Świeża krew",
-    action: "Wkraczam!",
-    Icon: DropIcon,
-    frame: RED_FRAME,
-  },
-];
+// The app's first question: go on with a character there is already, from the
+// 1920s or made here, or start fresh.
+const RETURNING: Path = {
+  to: routes.investigators,
+  year: "1920 > 1937",
+  title: "Powrót bohatera",
+  action: "To jeszcze nie koniec!",
+  Icon: LightningIcon,
+  frame: NAVY_FRAME,
+};
+const FRESH: Path = {
+  to: routes.newCharacter,
+  year: "1937",
+  title: "Świeża krew",
+  action: "Dołączam do przygody",
+  Icon: DropIcon,
+  frame: RED_FRAME,
+};
+
+/** A card's title within a sentence, looking as it does on the card. */
+function CardName({ of: { title, frame } }: { of: Path }) {
+  return (
+    <span
+      className={cn(
+        "pulp-heading pulp-halo text-[1.12em] leading-none whitespace-nowrap text-[var(--frame)]",
+        frame,
+      )}
+    >
+      {title}
+    </span>
+  );
+}
 
 export function StartView() {
   return (
@@ -42,12 +56,16 @@ export function StartView() {
       prompt="Wybierz swoją drogę."
       about={[
         "Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie?",
-        "Pod „Weteran lat 20.” już na Ciebie czeka.",
-        "Tworzysz nową postać od zera? Wybierz „Świeża krew”.",
+        <>
+          Wybierz <CardName of={RETURNING} />
+        </>,
+        <>
+          Tworzysz nową postać od zera? Wybierz <CardName of={FRESH} />
+        </>,
       ]}
     >
       <ChoiceList>
-        {PATHS.map((path) => (
+        {[RETURNING, FRESH].map((path) => (
           <li key={path.to}>
             <PosterCard
               to={path.to}

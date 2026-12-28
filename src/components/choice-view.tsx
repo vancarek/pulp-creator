@@ -21,7 +21,7 @@ export function ChoiceView({
   backTo?: string;
   prompt: string;
   /** A line to a sentence. */
-  about: string[];
+  about: ReactNode[];
   children: ReactNode;
 }) {
   return (
@@ -41,8 +41,8 @@ export function ChoiceView({
         <LeadLine bold>{prompt}</LeadLine>
         {/* As wide on every such page. */}
         <span className="mx-auto mt-3 block max-w-2xl">
-          {about.map((line) => (
-            <LeadLine key={line}>{line}</LeadLine>
+          {about.map((line, index) => (
+            <LeadLine key={index}>{line}</LeadLine>
           ))}
         </span>
       </Lead>
