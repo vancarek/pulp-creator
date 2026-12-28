@@ -29,7 +29,7 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
         </div>
         {/* On a computer the face stands beside the particulars. */}
         <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          {/* The "Świeża krew" card's hover look, always on behind the face. */}
+          {/* The "Nowy bohater" card's hover look, always on behind the face. */}
           <div className="relative isolate flex flex-col items-center overflow-hidden bg-navy p-4 lg:justify-center">
             <Sunburst x="50%" y="50%" className="fill-pulp-red" />
             <PortraitUpload

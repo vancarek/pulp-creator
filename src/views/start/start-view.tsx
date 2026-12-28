@@ -1,4 +1,4 @@
-import { DropIcon, type Icon, LightningIcon } from "@phosphor-icons/react";
+import { type Icon, LightningIcon, StarIcon } from "@phosphor-icons/react";
 
 import { routes } from "@/app/routes";
 import { ChoiceList, ChoiceView } from "@/components/choice-view";
@@ -29,9 +29,9 @@ const RETURNING: Path = {
 const FRESH: Path = {
   to: routes.newCharacter,
   year: "1937",
-  title: "Świeża krew",
+  title: "Nowy bohater",
   action: "Dołączam do przygody",
-  Icon: DropIcon,
+  Icon: StarIcon,
   frame: RED_FRAME,
 };
 

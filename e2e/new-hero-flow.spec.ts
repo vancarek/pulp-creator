@@ -82,7 +82,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   test.slow();
   await catchLinks(page);
   await page.goto("app");
-  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await page.getByRole("link", { name: /Nowy bohater/ }).click();
 
   // 1. Particulars, with an occupation that is not on the list.
   await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
@@ -291,7 +291,7 @@ test("a hero left half way waits, until started over", async ({ page }) => {
     page.getByRole("heading", { name: "Harvey Smith" }),
   ).toBeVisible();
   await page.goto("app");
-  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await page.getByRole("link", { name: /Nowy bohater/ }).click();
   await expect(page.getByRole("button", { name: "Siła: 80" })).toBeVisible();
 
   // Asked first, and "no" changes nothing.

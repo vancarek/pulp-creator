@@ -4,7 +4,7 @@ import { goHome, openCharacter } from "./utils";
 
 test("the app starts by asking who you are", async ({ page }) => {
   await page.goto("app");
-  await page.getByRole("link", { name: /Świeża krew/ }).click();
+  await page.getByRole("link", { name: /Nowy bohater/ }).click();
   await expect(page).toHaveURL(/\/app\/nowa$/);
   await page.goBack();
   await page.getByRole("link", { name: /Powrót bohatera/ }).click();
@@ -17,7 +17,7 @@ test("a picked card stays lit until it opens, unless another is picked", async (
   await page.clock.install();
   await page.goto("app");
   const veteran = page.getByRole("link", { name: /Powrót bohatera/ });
-  const fresh = page.getByRole("link", { name: /Świeża krew/ });
+  const fresh = page.getByRole("link", { name: /Nowy bohater/ });
   // The part behind the medallion takes the other card's colour.
   const poster = (card: typeof fresh) => card.locator(".isolate");
   const NAVY = "rgb(65, 67, 126)";
