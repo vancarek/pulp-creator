@@ -65,15 +65,24 @@ function field(page: Page, label: string) {
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 
+/** A characteristic's value in "Cechy". */
+export async function expectCharacteristic(
+  page: Page,
+  key: string,
+  value: number,
+) {
+  await expect(
+    section(page, "Cechy").getByText(key, { exact: true }).locator("../.."),
+    // The full name in between shows on a computer only.
+  ).toHaveText(new RegExp(`^${key}\\D*${value}$`));
+}
+
 /** Both pages of a sheet, on the screen or as printed. */
 export async function expectSheet(page: Page, sheet: ExpectedSheet) {
   await expect(page.getByRole("heading", { name: sheet.name })).toBeVisible();
   await expect(page.getByText(sheet.calling, { exact: true })).toBeVisible();
   for (const [key, value] of Object.entries(sheet.characteristics)) {
-    await expect(
-      section(page, "Cechy").getByText(key, { exact: true }).locator("../.."),
-      // The full name in between shows on a computer only.
-    ).toHaveText(new RegExp(`^${key}\\D*${value}$`));
+    await expectCharacteristic(page, key, value);
   }
   await expect(section(page, "Cechy")).toContainText(`Ruch${sheet.move}`);
   const points = section(page, "Punkty");

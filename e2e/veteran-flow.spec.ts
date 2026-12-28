@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   catchLinks,
   copyLink,
-  type ExpectedSheet,
+  expectCharacteristic,
   expectSheet,
   next,
   onAnotherDevice,
@@ -12,6 +12,7 @@ import {
   raise,
   section,
   sheetSkills,
+  type ExpectedSheet,
 } from "./utils";
 
 // The whole way of each of the keeper's veterans: from the first question to
@@ -314,7 +315,7 @@ test("a veteran upgraded already can change their mind", async ({ page }) => {
   await raise(page, "Historia", 50);
   await next(page);
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
-  await expect(section(page, "Cechy")).toContainText("MOC90");
+  await expectCharacteristic(page, "MOC", 90);
 
   // Another archetype: its points are given anew, and Moc is as it was.
   await page.getByRole("link", { name: "Edytuj" }).click();
@@ -333,8 +334,8 @@ test("a veteran upgraded already can change their mind", async ({ page }) => {
   await expect(
     page.getByText("Odkrywca / Osiłek", { exact: true }),
   ).toBeVisible();
-  await expect(section(page, "Cechy")).toContainText("MOC45");
-  await expect(section(page, "Cechy")).toContainText("S90");
+  await expectCharacteristic(page, "MOC", 45);
+  await expectCharacteristic(page, "S", 90);
   // S 90 + BC 40 is past the threshold.
   await expect(section(page, "Walka")).toContainText("+1K4");
   expect(await sheetSkills(page)).toEqual({
