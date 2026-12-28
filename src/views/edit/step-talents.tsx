@@ -35,8 +35,17 @@ export function StepTalents({ state, dispatch }: StepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        Bohater Pulp ma {TALENT_SLOTS} talenty.
-        {archetype && ` ${archetype.name}: ${archetype.talents}.`}
+        {/* A talent the book requires makes the choice less than free. */}
+        {!archetype?.talents.startsWith("obowiązkowo") && (
+          <span className="block">
+            Każdy bohater Pulp może wybrać dowolne dwa talenty.
+          </span>
+        )}
+        {archetype && archetype.talents !== "dowolne dwa" && (
+          <span className="block">
+            {archetype.name}: {archetype.talents}.
+          </span>
+        )}
       </Lead>
       <div
         className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex flex-wrap items-center gap-2 rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2"
