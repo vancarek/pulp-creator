@@ -13,6 +13,8 @@ import { storage } from "./storage";
 export type CharacterStore = {
   list(): Promise<Character[]>;
   get(slug: string): Promise<Character | null>;
+  /** The keeper's version, without this device's changes; null without one. */
+  original(slug: string): Character | null;
   save(character: Character): Promise<Character>;
   /** Whether this device holds changes over a bundled character. */
   isCustomized(slug: string): Promise<boolean>;
@@ -70,6 +72,8 @@ export function createCharacterStore({
       const sample = unlisted.find((c) => c.slug === slug);
       return sample ? ((await drafts()).get(slug) ?? sample) : null;
     },
+    original: (slug) =>
+      [...base, ...unlisted].find((c) => c.slug === slug) ?? null,
     async save(character) {
       const saved = { ...character, updatedAt: now().toISOString() };
       const edited = await drafts();

@@ -11,7 +11,11 @@ import { CharacterEditor } from "./character-editor";
 
 type Loaded =
   | { hero: Draft; correction: Draft }
-  | { character: Character; draft: EditorDraft | null };
+  | {
+      character: Character;
+      draft: EditorDraft | null;
+      original: Character | null;
+    };
 
 export function EditView() {
   const { slug = "" } = useParams();
@@ -22,7 +26,11 @@ export function EditView() {
     // A hero made here is corrected in the creator that made them.
     const hero = await newDrafts.hero(slug);
     if (!hero) {
-      return { character: found, draft: await editorDrafts.load(found) };
+      return {
+        character: found,
+        draft: await editorDrafts.load(found),
+        original: characterStore.original(slug),
+      };
     }
     // The portrait may have been changed on the sheet since.
     const onSheet = (draft: Draft) => ({ ...draft, portrait: found.portrait });

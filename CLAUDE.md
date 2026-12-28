@@ -59,7 +59,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Cards are framed like the sheet's sections: red by default, navy with
   `[--frame:var(--navy)]` (skills, weapons, money, equipment). Titles, speed
   lines and value boxes inside follow `--frame`.
-- A page that is one choice between poster cards ("Kim jesteś?", "Badacze") is a
+- A page that is one choice between poster cards ("Kim jesteś?", "Bohaterowie") is a
   `ChoiceView`, so both keep the same places.
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
@@ -82,6 +82,13 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/lib/character-editor.ts` is the editor's reducer (pure, unit-tested):
   skills split into the CoC sheet's values and the archetype's bonus on top,
   capped at `ARCHETYPE_POINTS`. `finishEditing` rebuilds the stored skills.
+- Everyone goes through one creator, `CreatorShell` (`src/views/edit/creator-shell.tsx`):
+  the card's steps, then the Pulp ones. A veteran (from the keeper's JSON files)
+  only looks at Metryka, Cechy and Umiejętności, and starts at Archetyp;
+  "Opcjonalne" is theirs to change, save on its own, and restore to the keeper's
+  version (`characterStore.original`).
+- The pencils on the sheet (`EditLink`) name a part of it (`src/lib/edit-target.ts`);
+  each creator maps the parts to its own steps (`STEP_OF`).
 - Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
   and dropped on save, or when the character they started from changes.
 - A new hero (`src/views/new`) fills the card first, then goes through the

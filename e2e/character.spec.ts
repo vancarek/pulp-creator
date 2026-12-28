@@ -37,7 +37,9 @@ test("a picked card stays lit until it opens, unless another is picked", async (
 
 test("home lists the characters and opens one", async ({ page }) => {
   await goHome(page);
-  await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Bohaterowie" }),
+  ).toBeVisible();
   await page.getByRole("link", { name: /Harvey Smith/ }).click();
   await expect(page).toHaveURL(/\/p\/harvey-smith$/);
   await expect(
@@ -82,20 +84,20 @@ test("a veteran's missing Pulp fields lead to their steps", async ({
   await openCharacter(page, "harvey-smith");
   await expect(page.getByText("1937", { exact: true })).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /stare statystyki/ }),
+    page.getByRole("link", { name: /statystyki z Zew Cthulhu/ }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Wybierz archetyp" }).click();
   await expect(
-    page.getByRole("button", { name: "1 Archetyp" }),
+    page.getByRole("button", { name: "5 Archetyp" }),
   ).toHaveAttribute("aria-current", "step");
   await page.goBack();
   await page.getByRole("tab", { name: "Historia" }).click();
   await page.getByRole("link", { name: "Wybierz talenty" }).click();
   // No skipping ahead: without an archetype that is as far as it goes.
   await expect(
-    page.getByRole("button", { name: "1 Archetyp" }),
+    page.getByRole("button", { name: "5 Archetyp" }),
   ).toHaveAttribute("aria-current", "step");
-  await expect(page.getByRole("button", { name: "3 Talenty" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "7 Talenty" })).toBeDisabled();
 });
 
 test("a changed sheet travels in its link", async ({ page }) => {

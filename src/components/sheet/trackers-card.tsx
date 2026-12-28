@@ -1,6 +1,7 @@
 import { DiceSixIcon } from "@phosphor-icons/react";
 
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import type { DerivedStats } from "@/lib/rules/derived";
@@ -10,13 +11,21 @@ import { Tracker } from "./tracker";
 export function TrackersCard({
   character,
   derived,
+  editable = false,
 }: {
   character: Character;
   derived: DerivedStats;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
 }) {
   return (
     <Card>
-      <SectionHeading band>Punkty</SectionHeading>
+      <SectionHeading
+        band
+        edit={editable && <EditLink of="Punkty" part="characteristics" />}
+      >
+        Punkty
+      </SectionHeading>
       <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-2">
         <Tracker
           label="Punkty Wytrzymałości"

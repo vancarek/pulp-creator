@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   editorReducer,
   finishEditing,
+  oldSheet,
   pointsLeft,
   sheetValue,
   startEditing,
@@ -188,6 +189,53 @@ describe("finishEditing", () => {
     expect(done.name).toBe("Jan");
     expect(done.skills).toContainEqual({ id: "unik", value: 50, ticked: true });
     expect(done.talentIds).toEqual(["twardziel"]);
+  });
+});
+
+describe("a weapon on a veteran's sheet", () => {
+  const weapon = {
+    name: "Nóż",
+    skill: 40,
+    damage: "",
+    range: "",
+    attacks: "",
+    ammo: "",
+    malfunction: "",
+  };
+
+  it("follows its skill where that is known, and keeps its value where not", () => {
+    const start = character({
+      skills: [{ id: "unik", value: 50 }],
+      weapons: [
+        { ...weapon, name: " Unik ", skillId: "unik" },
+        weapon,
+        { ...weapon, name: " " },
+      ],
+    });
+    const state = editorReducer(startEditing(start), {
+      type: "bonus",
+      id: "unik",
+      points: 20,
+    });
+    expect(finishEditing(state).weapons).toEqual([
+      { ...weapon, name: "Unik", skill: 70, skillId: "unik" },
+      weapon,
+    ]);
+  });
+});
+
+describe("oldSheet", () => {
+  it("shows the values from before the upgrade", () => {
+    const start = character({ skills: [{ id: "unik", value: 50 }] });
+    const actions: EditorAction[] = [
+      { type: "field", patch: { coreCharacteristic: "ZR" } },
+      { type: "bonus", id: "unik", points: 20 },
+    ];
+    const state = actions.reduce(editorReducer, startEditing(start));
+    const old = oldSheet(state);
+    expect(old.characteristics).toEqual(start.characteristics);
+    expect(old.skills.find((s) => s.id === "unik")?.value).toBe(50);
+    expect(old.coreCharacteristic).toBeNull();
   });
 });
 

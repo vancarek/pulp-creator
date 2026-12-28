@@ -133,7 +133,7 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   ).toHaveCount(0);
 
   // Corrected in the same creator, filled in as it was left.
-  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("link", { name: "Edytuj", exact: true }).click();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Marlowe");
   await expect(
     page.getByRole("button", { name: "Zacznij od nowa" }),
@@ -151,6 +151,16 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
 
+  // One thing changed through its pencil, and saved without going to the end.
+  await page.getByRole("link", { name: "Edytuj: Uzbrojenie" }).click();
+  await expect(page.getByText("Krok 5 z 10")).toBeVisible();
+  await page.getByLabel("Broń", { exact: true }).fill("Derringer");
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
+  await expect(page.getByText("Derringer").first()).toBeAttached();
+  await page.getByRole("link", { name: "Edytuj: Umiejętności" }).click();
+  await expect(page.getByText("Krok 3 z 10")).toBeVisible();
+  await page.goBack();
+
   // Saved as a PDF from the sheet itself, then deleted for good.
   await page.evaluate(() => {
     document.body.removeAttribute("data-printed");
@@ -165,7 +175,9 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
   await page.getByRole("button", { name: "Usuń" }).click();
   await page.getByRole("button", { name: "Tak, usuń" }).click();
-  await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Bohaterowie" }),
+  ).toBeVisible();
   await expect(page.getByText("Ada Vale")).toHaveCount(0);
   await page.goto(`app/p/${slug}`);
   await expect(page.getByText(`Nie ma postaci „${slug}”.`)).toBeVisible();

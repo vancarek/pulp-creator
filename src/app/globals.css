@@ -256,7 +256,7 @@
       var(--line) right bottom / 66% var(--t);
     background-repeat: no-repeat;
   }
-  .pulp-rule:last-child {
+  .pulp-rule-end {
     background-position:
       left top,
       left 0 top calc(2 * var(--t)),

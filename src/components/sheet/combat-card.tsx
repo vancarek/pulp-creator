@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character, Weapon } from "@/lib/character";
 import { type DerivedStats, fifth, half } from "@/lib/rules/derived";
@@ -35,16 +36,28 @@ function weaponValues(weapon: Weapon) {
 export function CombatCard({
   character,
   derived,
+  editable = false,
 }: {
   character: Character;
   derived: DerivedStats;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
 }) {
   const { weapons } = character;
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
       <Card className="min-w-0 [--frame:var(--navy)]">
-        <SectionHeading band>Uzbrojenie</SectionHeading>
+        <SectionHeading
+          band
+          edit={
+            editable && (
+              <EditLink of="Uzbrojenie" part="optional" card="uzbrojenie" />
+            )
+          }
+        >
+          Uzbrojenie
+        </SectionHeading>
         {weapons.length > 0 && (
           <>
             {/* Nine columns don't fit a phone: there each weapon is its own block. */}
@@ -109,6 +122,7 @@ export function CombatCard({
       </Card>
       <FightCard
         narrow
+        editable={editable}
         derived={derived}
         last={{ label: "Unik", value: skillValue(character, "unik") }}
       />

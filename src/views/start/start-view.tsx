@@ -41,7 +41,8 @@ export function StartView() {
       title="Kim jesteś?"
       prompt="Wybierz swoją drogę."
       about={[
-        "Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie? Pod „Weteran lat 20.” już na Ciebie czeka.",
+        "Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie?",
+        "Pod „Weteran lat 20.” już na Ciebie czeka.",
         "Tworzysz nową postać od zera? Wybierz „Świeża krew”.",
       ]}
     >

@@ -22,7 +22,7 @@ export function HomeView() {
 
   return (
     <ChoiceView
-      title="Badacze"
+      title="Bohaterowie"
       backTo={routes.appHome}
       prompt="Wybierz swoją postać."
       about={[

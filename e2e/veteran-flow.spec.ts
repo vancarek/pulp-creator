@@ -269,7 +269,7 @@ for (const veteran of VETERANS) {
       "Pozostało0",
     );
     await next(page);
-    await expect(page.getByText("Krok 5 z 5")).toBeVisible();
+    await expect(page.getByText("Krok 9 z 9")).toBeVisible();
 
     // What the PDF is made of, and what the link carries, before saving.
     const link = await copyLink(page);
@@ -284,7 +284,7 @@ for (const veteran of VETERANS) {
     expect(await sheetSkills(page)).toEqual({ ...before, ...veteran.raised });
     await page.reload();
     await expectSheet(page, sheet);
-    await expect(page.getByText(/stare statystyki/)).toHaveCount(0);
+    await expect(page.getByText(/statystyki z Zew Cthulhu/)).toHaveCount(0);
 
     // The Game Master sees the same from the link, with nothing to change;
     // their own copy of the character stays the old one.
@@ -293,9 +293,11 @@ for (const veteran of VETERANS) {
       await expect(gm.getByText("Podgląd karty z linku")).toBeVisible();
       await expectSheet(gm, sheet);
       expect(await sheetSkills(gm)).toEqual({ ...before, ...veteran.raised });
-      await expect(gm.getByRole("link", { name: "Edytuj" })).toHaveCount(0);
+      await expect(
+        gm.getByRole("link", { name: "Edytuj", exact: true }),
+      ).toHaveCount(0);
       await openCharacter(gm, slug);
-      await expect(gm.getByText(/stare statystyki/)).toBeVisible();
+      await expect(gm.getByText(/statystyki z Zew Cthulhu/)).toBeVisible();
     });
   });
 }
@@ -318,7 +320,7 @@ test("a veteran upgraded already can change their mind", async ({ page }) => {
   await expectCharacteristic(page, "MOC", 90);
 
   // Another archetype: its points are given anew, and Moc is as it was.
-  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("link", { name: "Edytuj", exact: true }).click();
   await page.getByRole("button", { name: "Wybierz: Osiłek" }).click();
   await next(page);
   await next(page);

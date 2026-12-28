@@ -22,8 +22,8 @@ export function UpgradeAlert() {
       {/* On a computer the stamp and the words sit together in the middle. */}
       <span className="@container flex min-w-0 flex-1 flex-col items-center gap-1 text-center lg:[container-type:normal] lg:flex-none lg:items-start lg:text-left">
         {/* One line on any phone: the size follows the room beside the stamp. */}
-        <span className="text-[length:min(1.125rem,7.6cqw)] leading-snug font-medium whitespace-nowrap lg:text-lg">
-          Ta karta ma jeszcze stare statystyki.
+        <span className="text-[length:min(1.125rem,6.2cqw)] leading-snug font-medium whitespace-nowrap lg:text-lg">
+          Ta karta ma jeszcze statystyki z Zew Cthulhu.
         </span>
         <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap">
           <b>C</b>zas <b>n</b>a <b>P</b>ulp?

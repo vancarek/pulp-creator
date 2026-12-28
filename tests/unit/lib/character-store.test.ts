@@ -52,6 +52,13 @@ describe("createCharacterStore", () => {
     await s.reset("nobody");
   });
 
+  it("keeps the keeper's version at hand under the changes", async () => {
+    const s = store();
+    await s.save(character({ slug: "jan", luck: 80 }));
+    expect(s.original("jan")?.luck).toBe(50);
+    expect(s.original("nobody")).toBeNull();
+  });
+
   it("tells a character made on this device from the keeper's", async () => {
     const s = store(memoryStorage());
     await s.save(character({ slug: "nowa-1" }));

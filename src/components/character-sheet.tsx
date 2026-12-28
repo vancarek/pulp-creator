@@ -38,8 +38,8 @@ export function CharacterSheet({
   below?: ReactNode;
 }) {
   const derived = derive(character);
-  // Only a sheet that can be changed leads to the upgrade.
-  const upgradable = !!onPortraitChange;
+  // Only a sheet that can be changed leads to the creator's steps.
+  const editable = !!onPortraitChange;
   const untouched =
     !isPulp(character) &&
     character.talentIds.length === 0 &&
@@ -107,7 +107,7 @@ export function CharacterSheet({
         {below}
         {actions}
       </SheetToolbar>
-      {upgradable && untouched && <UpgradeAlert />}
+      {editable && untouched && <UpgradeAlert />}
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -129,16 +129,28 @@ export function CharacterSheet({
               <IdentityCard
                 character={character}
                 onPortraitChange={onPortraitChange}
-                upgradable={upgradable}
+                editable={editable}
               />
             </div>
             <div className="flex flex-col gap-4">
-              <CharacteristicsCard character={character} derived={derived} />
-              <TrackersCard character={character} derived={derived} />
+              <CharacteristicsCard
+                character={character}
+                derived={derived}
+                editable={editable}
+              />
+              <TrackersCard
+                character={character}
+                derived={derived}
+                editable={editable}
+              />
             </div>
           </div>
-          <SkillsCard character={character} />
-          <CombatCard character={character} derived={derived} />
+          <SkillsCard character={character} editable={editable} />
+          <CombatCard
+            character={character}
+            derived={derived}
+            editable={editable}
+          />
         </TabsContent>
         <TabsContent
           value="story"
@@ -148,8 +160,8 @@ export function CharacterSheet({
             page === "story" && slide,
           )}
         >
-          <BackstoryCard character={character} />
-          <Possessions character={character} upgradable={upgradable} />
+          <BackstoryCard character={character} editable={editable} />
+          <Possessions character={character} editable={editable} />
         </TabsContent>
       </div>
       {/* On a phone these close the sheet instead. */}

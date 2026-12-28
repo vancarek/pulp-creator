@@ -37,11 +37,14 @@ export function ChoiceView({
       >
         {title}
       </SectionHeading>
-      <Lead className="text-xl leading-snug sm:text-2xl sm:leading-snug">
+      <Lead className="pb-6 text-xl leading-snug sm:text-2xl sm:leading-snug">
         <LeadLine bold>{prompt}</LeadLine>
-        {about.map((line) => (
-          <LeadLine key={line}>{line}</LeadLine>
-        ))}
+        {/* As wide on every such page. */}
+        <span className="mx-auto mt-3 block max-w-2xl">
+          {about.map((line) => (
+            <LeadLine key={line}>{line}</LeadLine>
+          ))}
+        </span>
       </Lead>
       {children}
     </section>

@@ -68,6 +68,8 @@ const WeaponSchema = v.object({
   name: v.pipe(v.string(), v.nonEmpty()),
   /** The skill value the weapon rolls against. */
   skill: valueSchema,
+  /** The skill itself, where it is known: then the value follows it. */
+  skillId: v.optional(v.string()),
   damage: text,
   range: text,
   attacks: text,

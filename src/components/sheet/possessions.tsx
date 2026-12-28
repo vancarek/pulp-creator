@@ -1,5 +1,6 @@
 import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
@@ -12,17 +13,22 @@ function Empty() {
 
 export function Possessions({
   character,
-  upgradable = false,
+  editable = false,
 }: {
   character: Character;
-  /** Whether missing talents can be picked from here. */
-  upgradable?: boolean;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
 }) {
-  const missing = upgradable && character.talentIds.length < TALENT_SLOTS;
+  const missing = editable && character.talentIds.length < TALENT_SLOTS;
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Card>
-        <SectionHeading band>Talenty</SectionHeading>
+        <SectionHeading
+          band
+          edit={editable && <EditLink of="Talenty" part="talents" />}
+        >
+          Talenty
+        </SectionHeading>
         <CardContent className="flex flex-col gap-3">
           {character.talentIds.length > 0 && (
             <dl className="flex flex-col gap-2">
@@ -43,7 +49,7 @@ export function Possessions({
             </dl>
           )}
           {missing && (
-            <UpgradeLink step={3}>
+            <UpgradeLink part="talents">
               {character.talentIds.length
                 ? "Dobierz talent"
                 : "Wybierz talenty"}
@@ -53,7 +59,16 @@ export function Possessions({
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading band>Gotówka i Dobytek</SectionHeading>
+        <SectionHeading
+          band
+          edit={
+            editable && (
+              <EditLink of="Gotówka i Dobytek" part="optional" card="dobytek" />
+            )
+          }
+        >
+          Gotówka i Dobytek
+        </SectionHeading>
         <CardContent>
           <dl className="flex flex-col gap-2">
             <LabeledValue large label="Poziom wydatków">
@@ -69,7 +84,16 @@ export function Possessions({
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading band>Ekwipunek</SectionHeading>
+        <SectionHeading
+          band
+          edit={
+            editable && (
+              <EditLink of="Ekwipunek" part="optional" card="ekwipunek" />
+            )
+          }
+        >
+          Ekwipunek
+        </SectionHeading>
         <CardContent className="text-2xl font-bold whitespace-pre-line">
           {character.equipment || <Empty />}
         </CardContent>

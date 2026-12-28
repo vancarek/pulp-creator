@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
+import { EditLink } from "@/components/sheet/edit-link";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
 import type { Character } from "@/lib/character";
@@ -12,13 +13,21 @@ const statLabel = "pulp-heading w-16 shrink-0 text-3xl leading-none font-bold";
 export function CharacteristicsCard({
   character,
   derived,
+  editable = false,
 }: {
   character: Character;
   derived: DerivedStats;
+  /** Whether it leads to the steps that change it. */
+  editable?: boolean;
 }) {
   return (
     <Card>
-      <SectionHeading band>Cechy</SectionHeading>
+      <SectionHeading
+        band
+        edit={editable && <EditLink of="Cechy" part="characteristics" />}
+      >
+        Cechy
+      </SectionHeading>
       {/* Three columns reach both edges; on a computer the names are spelled
           out, as in the creator. */}
       <CardContent className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-[repeat(3,auto)] md:justify-between lg:grid-cols-3 lg:gap-x-4 xl:gap-x-6">

@@ -4,13 +4,12 @@ import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FIELD_VALUE } from "@/lib/field-value";
-import { type DraftWeapon, toCharacter } from "@/lib/new-character";
-import { SKILLS } from "@/lib/rules/skills";
+import { findSkill, SKILLS } from "@/lib/rules/skills";
 import { skillValue } from "@/lib/sheet-skills";
 import { cn } from "@/lib/utils";
 
 import { TextField } from "./fields";
-import type { DraftStepProps } from "./step-props";
+import type { FormWeapon, OptionalProps } from "./step-optional";
 
 // What a weapon can be rolled with.
 const WEAPON_SKILLS = SKILLS.filter((s) =>
@@ -27,7 +26,7 @@ const FIELDS = [
   ["malfunction", "Zawodność"],
 ] as const;
 
-const BLANK: DraftWeapon = {
+const BLANK: FormWeapon = {
   name: "",
   skillId: "walka-wrecz",
   damage: "",
@@ -37,22 +36,26 @@ const BLANK: DraftWeapon = {
   malfunction: "",
 };
 
-export function WeaponsCard({ draft, dispatch }: DraftStepProps) {
-  const card = toCharacter(draft);
-  const set = (weapons: DraftWeapon[]) =>
-    dispatch({ type: "patch", patch: { weapons } });
+export function WeaponsCard({ value, card, onChange }: OptionalProps) {
+  const { weapons } = value;
+  const set = (weapons: FormWeapon[]) => onChange({ weapons });
+  // Also the sheet's own: "Walka Wręcz (Boks)".
+  const own = card.skills.filter(({ id }) => {
+    const base = findSkill(id)?.id;
+    return base !== id && WEAPON_SKILLS.some((s) => s.id === base);
+  });
+  const skills = [
+    ...WEAPON_SKILLS,
+    ...own.map((s) => ({ id: s.id, name: s.label ?? s.id })),
+  ];
 
   return (
-    <Card className="[--frame:var(--navy)]">
+    <Card id="uzbrojenie" className="scroll-mt-20 [--frame:var(--navy)]">
       <SectionHeading band>Uzbrojenie</SectionHeading>
       <CardContent className="flex flex-col gap-4">
-        {draft.weapons.map((weapon, index) => {
-          const change = (patch: Partial<DraftWeapon>) =>
-            set(
-              draft.weapons.map((w, i) =>
-                i === index ? { ...w, ...patch } : w,
-              ),
-            );
+        {weapons.map((weapon, index) => {
+          const change = (patch: Partial<FormWeapon>) =>
+            set(weapons.map((w, i) => (i === index ? { ...w, ...patch } : w)));
           return (
             <fieldset
               // Rows have no identity of their own, and every input is held.
@@ -76,10 +79,13 @@ export function WeaponsCard({ draft, dispatch }: DraftStepProps) {
                     "h-11 w-full rounded-lg border-2 border-input bg-card px-3 text-base",
                     FIELD_VALUE,
                   )}
-                  value={weapon.skillId}
+                  value={weapon.skillId ?? ""}
                   onChange={(e) => change({ skillId: e.target.value })}
                 >
-                  {WEAPON_SKILLS.map((s) => (
+                  {!weapon.skillId && (
+                    <option value="">Jak na karcie: {weapon.skill}</option>
+                  )}
+                  {skills.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name}: {skillValue(card, s.id)}
                     </option>
@@ -97,7 +103,7 @@ export function WeaponsCard({ draft, dispatch }: DraftStepProps) {
               <Button
                 variant="ghost"
                 className="self-end lg:h-11"
-                onClick={() => set(draft.weapons.filter((_, i) => i !== index))}
+                onClick={() => set(weapons.filter((_, i) => i !== index))}
               >
                 <TrashIcon data-icon="inline-start" weight="bold" />
                 Usuń
@@ -108,7 +114,7 @@ export function WeaponsCard({ draft, dispatch }: DraftStepProps) {
         <Button
           variant="outline"
           className="h-11 w-full border-2 border-dashed border-navy text-navy"
-          onClick={() => set([...draft.weapons, BLANK])}
+          onClick={() => set([...weapons, BLANK])}
         >
           <PlusIcon data-icon="inline-start" weight="bold" />
           Dodaj broń
