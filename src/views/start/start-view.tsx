@@ -25,7 +25,7 @@ const RETURNING: Path = {
   title: "Powrót bohatera",
   about:
     // The game's name stays on one line.
-    "Masz już postać z\u00a0kampanii Zew\u00a0Cthulhu albo stworzoną na tej stronie.",
+    "Twoja postać ma już kartę: z\u00a0kampanii Zew\u00a0Cthulhu albo z\u00a0tej strony.",
   action: "To jeszcze nie koniec!",
   Icon: LightningIcon,
   frame: NAVY_FRAME,
@@ -34,7 +34,7 @@ const FRESH: Path = {
   to: routes.newCharacter,
   years: ["1937"],
   title: "Nowy bohater",
-  about: "Tworzysz nową postać od zera.",
+  about: "Twoja postać nie ma jeszcze karty: stworzysz ją tutaj krok po kroku.",
   action: "Dołączam do przygody!",
   Icon: StarIcon,
   frame: RED_FRAME,
