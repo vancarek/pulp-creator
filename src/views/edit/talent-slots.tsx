@@ -22,7 +22,7 @@ export function TalentSlots({
         <span className="pulp-halo font-display text-4xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
           Talenty
         </span>
-        <span className="pulp-halo font-display text-5xl leading-none font-bold text-pulp-red tabular-nums [--halo:var(--card)]">
+        <span className="font-display text-5xl leading-none font-bold tabular-nums">
           {chosen.length}/{TALENT_SLOTS}
         </span>
       </p>
