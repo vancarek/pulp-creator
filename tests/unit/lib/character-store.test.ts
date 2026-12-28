@@ -52,6 +52,15 @@ describe("createCharacterStore", () => {
     await s.reset("nobody");
   });
 
+  it("tells a character made on this device from the keeper's", async () => {
+    const s = store(memoryStorage());
+    await s.save(character({ slug: "nowa-1" }));
+    await s.save(character({ slug: "jan", luck: 80 }));
+    expect(await s.isLocal("nowa-1")).toBe(true);
+    expect(await s.isLocal("jan")).toBe(false);
+    expect(await s.isLocal("nobody")).toBe(false);
+  });
+
   it("keeps a hidden character out of the list but reachable", async () => {
     const hiddenStore = createCharacterStore({
       bundled: [rawCharacter({ slug: "jan" })],

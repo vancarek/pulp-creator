@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { openCharacter } from "./utils";
+import { openCharacter, stored } from "./utils";
 
 test("an uploaded portrait shows on the sheet until removed", async ({
   page,
@@ -136,23 +136,6 @@ test("archetype details open from the poster on any screen", async ({
   }
 });
 
-/** The unfinished upgrade as the device holds it. */
-function savedDraft(slug: string) {
-  return new Promise<string>((resolve) => {
-    const open = indexedDB.open("pulp-creator");
-    open.onsuccess = () => {
-      const get = open.result
-        .transaction("kv")
-        .objectStore("kv")
-        .get(`editor-draft:${slug}`);
-      get.onsuccess = () => {
-        open.result.close();
-        resolve(JSON.stringify(get.result ?? null));
-      };
-    };
-  });
-}
-
 test("unsaved choices survive a reload", async ({ page }) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
@@ -163,7 +146,7 @@ test("unsaved choices survive a reload", async ({ page }) => {
   await expect(looks).toHaveAttribute("aria-pressed", "true");
   // Writing to the device takes a moment longer than showing the choice.
   await expect
-    .poll(() => page.evaluate(savedDraft, "przyklad"))
+    .poll(() => page.evaluate(stored, "editor-draft:przyklad"))
     .toContain('"coreCharacteristic":"WYG"');
   await page.reload();
   await expect(looks).toHaveAttribute("aria-pressed", "true");

@@ -65,6 +65,10 @@ function OwnSheet({ slug }: { slug: string }) {
     [slug, version],
   );
 
+  const local = useAsync(() => characterStore.isLocal(slug), [slug]);
+  // Made here: nothing to go back to, and its address alone opens nowhere else.
+  const madeHere = local.status === "ok" && local.data;
+
   const loaded = character.status === "ok" ? character.data : null;
   const edited = saved?.slug === slug ? saved : null;
   const shown = edited ?? loaded;
@@ -97,7 +101,9 @@ function OwnSheet({ slug }: { slug: string }) {
   if (!shown) return <Notice>Nie ma postaci „{slug}”.</Notice>;
 
   const changed =
-    edited !== null || (customized.status === "ok" && customized.data);
+    madeHere ||
+    edited !== null ||
+    (customized.status === "ok" && customized.data);
 
   return (
     <div className="flex flex-col gap-3">
@@ -106,7 +112,7 @@ function OwnSheet({ slug }: { slug: string }) {
         onPortraitChange={changePortrait}
         below={
           <>
-            {changed && (
+            {changed && !madeHere && (
               <Button
                 variant="outline"
                 className="self-center print:hidden"
