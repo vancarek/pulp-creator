@@ -1,9 +1,8 @@
 import { DropIcon, HourglassIcon, type Icon } from "@phosphor-icons/react";
 
 import { routes } from "@/app/routes";
-import { Lead, LeadLine } from "@/components/lead";
+import { ChoiceList, ChoiceView } from "@/components/choice-view";
 import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
-import { SectionHeading } from "@/components/section-heading";
 
 type Path = {
   to: string;
@@ -38,43 +37,28 @@ const PATHS: Path[] = [
 
 export function StartView() {
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4 lg:max-w-none">
-      <SectionHeading
-        as="h1"
-        titleClassName="text-4xl whitespace-nowrap sm:text-5xl"
-      >
-        Kim jesteś?
-      </SectionHeading>
-      <Lead className="sm:mx-auto sm:max-w-2xl lg:max-w-none">
-        <LeadLine>
-          Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie?
-          Pod „Weteran lat 20.” już na Ciebie czeka.
-        </LeadLine>
-        <LeadLine>
-          Tworzysz nową postać od zera? Wybierz „Świeża krew”.
-        </LeadLine>
-      </Lead>
-      <ul className="grid gap-4 sm:grid-cols-2">
+    <ChoiceView
+      title="Kim jesteś?"
+      prompt="Wybierz swoją drogę."
+      about={[
+        "Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie? Pod „Weteran lat 20.” już na Ciebie czeka.",
+        "Tworzysz nową postać od zera? Wybierz „Świeża krew”.",
+      ]}
+    >
+      <ChoiceList>
         {PATHS.map((path) => (
-          <li key={path.to} className="flex">
+          <li key={path.to}>
             <PosterCard
               to={path.to}
               frame={path.frame}
               year={path.year}
               title={path.title}
               action={path.action}
-              medallionClassName="size-16"
-              medallion={
-                <path.Icon
-                  weight="duotone"
-                  className="size-9"
-                  aria-hidden="true"
-                />
-              }
+              medallion={<path.Icon weight="duotone" aria-hidden="true" />}
             />
           </li>
         ))}
-      </ul>
-    </section>
+      </ChoiceList>
+    </ChoiceView>
   );
 }

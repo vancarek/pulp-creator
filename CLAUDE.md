@@ -59,6 +59,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Cards are framed like the sheet's sections: red by default, navy with
   `[--frame:var(--navy)]` (skills, weapons, money, equipment). Titles, speed
   lines and value boxes inside follow `--frame`.
+- A page that is one choice between poster cards ("Kim jesteś?", "Badacze") is a
+  `ChoiceView`, so both keep the same places.
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.

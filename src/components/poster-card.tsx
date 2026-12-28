@@ -23,16 +23,13 @@ const PICKED_MS = 1500;
 
 /**
  * A choice to tap, drawn like a poster: a sunburst behind a round medallion,
- * the title and a pill — stacked under a year band, or in a row without one,
- * the medallion to the left.
+ * the title and a pill beside it, under a year band where the year matters.
  */
 export function PosterCard({
   to,
   frame,
   year,
-  row = false,
   medallion,
-  medallionClassName,
   title,
   action,
   followUp,
@@ -41,9 +38,7 @@ export function PosterCard({
   /** `NAVY_FRAME` or `RED_FRAME`. */
   frame: string;
   year?: string;
-  row?: boolean;
   medallion: ReactNode;
-  medallionClassName: string;
   title: string;
   action: string;
   /** A question the pill asks on the way, after the card is picked. */
@@ -99,58 +94,24 @@ export function PosterCard({
           year ? "rounded-b-xl border-t-0" : "rounded-xl",
         )}
       >
-        {/* The sheet's sunburst, right up to the frame, behind the badge. */}
-        <span
-          className={cn(
-            "relative isolate flex flex-1 items-center overflow-hidden py-4 lit:bg-[var(--other)]",
-            // A row is tight so a long name stays on one line on a 360px phone.
-            row
-              ? "gap-2 px-2 lg:gap-4 lg:px-4 lg:py-12"
-              : "flex-col gap-1.5 px-3",
-          )}
-        >
-          {/* Centred on the medallion, wherever it sits. */}
-          <Sunburst
-            x={row ? 48 : "50%"}
-            y={row ? "50%" : 48}
-            className={cn(RAYS, row && "lg:hidden")}
-          />
-          {/* A computer's row has a larger medallion, so its middle is
-              further in. */}
-          {row && (
-            <Sunburst x={88} y="50%" className={cn(RAYS, "max-lg:hidden")} />
-          )}
-          <span
-            className={cn(
-              "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] lit:border-solid lit:border-[var(--other)]",
-              medallionClassName,
-            )}
-          >
+        {/* The sheet's sunburst, right up to the frame, behind the badge.
+            Tight, so a long name stays on one line on a 360px phone. */}
+        <span className="relative isolate flex flex-1 items-center gap-2 overflow-hidden px-2 py-4 lg:gap-4 lg:px-4 lg:py-12 lit:bg-[var(--other)]">
+          {/* Centred on the medallion, which is larger on a computer. */}
+          <Sunburst x={48} y="50%" className={cn(RAYS, "lg:hidden")} />
+          <Sunburst x={88} y="50%" className={cn(RAYS, "max-lg:hidden")} />
+          <span className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] lg:size-36 lit:border-solid lit:border-[var(--other)] [&_svg]:size-11 lg:[&_svg]:size-20">
             {medallion}
           </span>
-          <span
-            className={cn(
-              "flex flex-col items-center gap-1.5",
-              row && "min-w-0 flex-1 self-center lg:gap-4",
-            )}
-          >
-            <h2
-              className={cn(
-                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] lit:[--halo:var(--card)]",
-                row ? "text-3xl tracking-normal lg:text-5xl" : "text-4xl",
-              )}
-            >
+          <span className="flex min-w-0 flex-1 flex-col items-center gap-1.5 self-center lg:gap-4">
+            <h2 className="pulp-heading pulp-halo text-3xl leading-none tracking-normal text-balance text-[var(--frame)] lg:text-5xl lit:[--halo:var(--card)]">
               {title}
             </h2>
             <PosterPill
               action={action}
               followUp={followUp}
               asked={picked && !!followUp}
-              className={cn(
-                "px-4 py-1 text-sm",
-                row &&
-                  "w-45 max-w-full rounded-xl px-3 lg:w-auto lg:px-6 lg:py-2 lg:text-xl",
-              )}
+              className="w-45 max-w-full rounded-xl px-3 py-1 text-sm lg:w-auto lg:px-6 lg:py-2 lg:text-xl"
             />
           </span>
         </span>

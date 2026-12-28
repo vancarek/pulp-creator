@@ -1,7 +1,4 @@
-import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
-
 import { Lead, LeadLine } from "@/components/lead";
-import { Button } from "@/components/ui/button";
 import { specializationId, specializationLabel } from "@/lib/conversion";
 import {
   draftBase,
@@ -17,6 +14,7 @@ import {
   slotPrompt,
 } from "@/lib/rules/occupations";
 
+import { ResetPoints } from "../edit/reset-points";
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { PointsCounter } from "./points-counter";
 import { PickRow, SkillList } from "./skill-list";
@@ -76,16 +74,11 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
             : "Nie ma jej na liście, więc wybierz je razem z Mistrzem Gry."}
         </LeadLine>
       </Lead>
-      <PointsCounter left={left} of={points} formula={formula} />
-      <Button
-        variant="outline"
-        className="h-11 self-center text-base"
+      <ResetPoints
         disabled={Object.values(draft.work).every((n) => !n)}
         onClick={() => dispatch({ type: "patch", patch: { work: {} } })}
-      >
-        <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-        Resetuj punkty
-      </Button>
+      />
+      <PointsCounter left={left} of={points} formula={formula} />
       <SkillList title="Umiejętności" rows={jobSkills(draft)}>
         {(job, stripe) => {
           if (job.skill) return row(job, job.skill, stripe);

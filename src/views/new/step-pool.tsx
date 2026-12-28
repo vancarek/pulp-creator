@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { FightCard } from "@/components/sheet/fight-card";
@@ -15,6 +17,16 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
   const { character } = toEditorState(draft);
   const derived = derive(character);
 
+  // The columns move only when the pool runs out (or is opened again) here,
+  // not when the step is come back to.
+  const done = next === undefined;
+  const [was, setWas] = useState(done);
+  const [moved, setMoved] = useState(false);
+  if (was !== done) {
+    setWas(done);
+    setMoved(true);
+  }
+
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
@@ -23,18 +35,20 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
           Każda dostaje kolejną liczbę. Wybierz jeszcze raz, żeby ją cofnąć.
         </LeadLine>
       </Lead>
-      {/* Side by side on a computer: the choice, and what it gives. */}
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
-        {/* Its height is kept, so the cards don't move under the finger. */}
+      {/* Side by side on a computer: the next number and the characteristics;
+          with the last one given these move left, and what comes of them
+          slides in on the right. */}
+      <div className="flex flex-col gap-4 overflow-x-clip lg:grid lg:grid-cols-2 lg:items-start">
+        {/* Its height is kept until then, so the cards don't move under the
+            finger; on a phone it folds up. */}
         <div
           aria-live="polite"
-          className="flex h-40 flex-col items-center justify-center lg:col-start-1 lg:row-start-1"
+          className={cn(
+            "flex h-40 flex-col items-center justify-center overflow-hidden motion-safe:transition-[height,margin] motion-safe:duration-500",
+            done && "-mb-4 h-0 lg:hidden",
+          )}
         >
-          {next === undefined ? (
-            <p className="pulp-label text-2xl text-navy uppercase">
-              Cała pula rozdana
-            </p>
-          ) : (
+          {!done && (
             <>
               <p className="pulp-label text-lg text-navy uppercase">
                 Teraz przyznajesz
@@ -49,7 +63,12 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
           )}
         </div>
         {/* Laid out as on the sheet, with the names spelled out. */}
-        <Card className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <Card
+          className={cn(
+            !done && "lg:col-start-2",
+            moved && (done ? "lg:pulp-column-left" : "lg:pulp-column-right"),
+          )}
+        >
           <SectionHeading band>Cechy</SectionHeading>
           <CardContent
             role="group"
@@ -90,9 +109,9 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
             })}
           </CardContent>
         </Card>
-        {next === undefined && (
+        {done && (
           // The sheet's own two cards, so they look the same there.
-          <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
+          <div className={cn("flex flex-col gap-4", moved && "pulp-slide-in")}>
             <TrackersCard character={character} derived={derived} />
             <FightCard
               derived={derived}

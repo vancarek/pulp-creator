@@ -27,8 +27,8 @@ export function InvestigatorBadge({ character }: { character: Character }) {
   }
   const Keepsake = KEEPSAKES[character.slug];
   return Keepsake ? (
-    <Keepsake className="size-11" />
+    <Keepsake />
   ) : (
-    <DetectiveIcon weight="duotone" className="size-11" aria-hidden="true" />
+    <DetectiveIcon weight="duotone" aria-hidden="true" />
   );
 }

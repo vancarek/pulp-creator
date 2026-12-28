@@ -1,12 +1,10 @@
-import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
-
 import { Lead, LeadLine } from "@/components/lead";
-import { Button } from "@/components/ui/button";
 import { specializationId } from "@/lib/conversion";
 import { draftBase, skillBudget, skillPointsLeft } from "@/lib/new-character";
 import { findSkill, SKILLS } from "@/lib/rules/skills";
 import { PLAIN_FOR_ALL, SPECIALIZATIONS } from "@/lib/rules/specializations";
 
+import { ResetPoints } from "../edit/reset-points";
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { PointsCounter } from "./points-counter";
 import { LockedRow, PickRow, SkillList } from "./skill-list";
@@ -66,17 +64,11 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
         </LeadLine>
         <LeadLine>Dodajesz je do tego, co masz już z profesji.</LeadLine>
       </Lead>
-      <PointsCounter left={left} of={points} formula={formula} />
-      {/* Every skill's points at once; in sight even with nothing to take back. */}
-      <Button
-        variant="outline"
-        className="h-11 self-center text-base"
+      <ResetPoints
         disabled={Object.values(draft.spent).every((n) => !n)}
         onClick={() => dispatch({ type: "patch", patch: { spent: {} } })}
-      >
-        <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-        Resetuj punkty
-      </Button>
+      />
+      <PointsCounter left={left} of={points} formula={formula} />
       <SkillList title="Umiejętności" rows={rows}>
         {({ id, name, baseId }, stripe) => {
           if (baseId) {
