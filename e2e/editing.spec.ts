@@ -223,6 +223,10 @@ test("a gadget is picked along with its talent", async ({ page }) => {
   await next.click();
   await next.click();
   await page.getByRole("tab", { name: "Użytkowe" }).click();
+  // What mad science is can be read before choosing.
+  await page.getByRole("button", { name: "Szalona nauka" }).first().click();
+  await expect(page.getByRole("dialog")).toContainText("Plecak odrzutowy");
+  await page.getByRole("button", { name: "Zamknij" }).click();
   await page.getByRole("button", { name: "Talent Gadżet" }).click();
   await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
   // The talent comes with a gadget, so one is asked for.

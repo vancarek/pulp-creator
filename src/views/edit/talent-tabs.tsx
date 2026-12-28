@@ -5,9 +5,11 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TALENT_CHOICES } from "@/lib/rules/talent-choices";
 import { TALENT_CATEGORIES, TALENTS } from "@/lib/rules/talents";
+import { WEIRD_SCIENCE_TALENTS } from "@/lib/rules/weird-science";
 import { cn } from "@/lib/utils";
 
 import { SpecializationDialog } from "./specialization-dialog";
+import { WeirdScienceDialog } from "./weird-science-dialog";
 
 /** The four tables on tabs; a talent is picked by touching its row. */
 export function TalentTabs({
@@ -96,6 +98,11 @@ export function TalentTabs({
                         />
                       )}
                     </button>
+                    {WEIRD_SCIENCE_TALENTS.includes(t.id) && (
+                      <div className="flex justify-center pb-1">
+                        <WeirdScienceDialog />
+                      </div>
+                    )}
                     {extra && (
                       <div className="flex flex-col gap-2 px-4 py-3">
                         {choices[t.id] && (

@@ -61,7 +61,7 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     2,
     "Szybka Regeneracja",
-    "Naturalne leczenie daje do +3 PW dziennie.",
+    "Naturalne leczenie daje do +3 Punktów Wytrzymałości dziennie.",
   ),
   t(
     "fizyczne",
@@ -110,13 +110,13 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     1,
     "Hart Ducha",
-    "Nie tracisz PP za atakowanie ludzi, widok ran ani trupa.",
+    "Nie tracisz Punktów Poczytalności za atakowanie ludzi, widok ran ani trupa.",
   ),
   t(
     "umysłowe",
     2,
     "Nerwy ze Stali",
-    "Szczęście zastępuje utratę PP: jeden punkt Szczęścia za jeden PP.",
+    "Szczęście zastępuje utratę Punktów Poczytalności: jeden punkt Szczęścia za jeden Punkt Poczytalności.",
   ),
   t("umysłowe", 3, "Silna Wola", "Kość premiowa do rzutu na MOC."),
   t(
@@ -219,18 +219,14 @@ export const TALENTS: TalentDef[] = [
     "Bez kostki karnej za kolejne strzały z broni krótkiej.",
   ),
 
-  t(
-    "użytkowe",
-    1,
-    "Zakapior",
-    "Kość premiowa do rzutu na Zastraszanie (decyduje Strażnik).",
-    { skillDie: true },
-  ),
+  t("użytkowe", 1, "Zakapior", "Kość premiowa do rzutu na Zastraszanie.", {
+    skillDie: true,
+  }),
   t(
     "użytkowe",
     2,
     "Gadżet",
-    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91). Wymaga zgody Strażnika.",
+    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91). Wymaga zgody Mistrza Gry.",
   ),
   t(
     "użytkowe",
