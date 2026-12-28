@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Lead } from "@/components/lead";
+import { Button } from "@/components/ui/button";
 import { PULP_CORE_VALUE } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
 import {
@@ -16,6 +17,8 @@ import type { StepProps } from "./editor-props";
 export function StepCharacteristics({ state, dispatch }: StepProps) {
   const { character, original } = state;
   const [tapped, setTapped] = useState(false);
+  // TEMPORARY: the head's two backgrounds to try, one of them to stay.
+  const [tone, setTone] = useState("red");
   const archetype = findArchetype(character.archetypeId);
 
   if (!archetype) {
@@ -30,7 +33,33 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col items-start gap-3 px-1 pt-2">
+      <div
+        role="group"
+        aria-label="Tło nagłówka (test)"
+        className="flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-navy/50 p-2"
+      >
+        <span className="pulp-label text-navy">Test:</span>
+        {[
+          ["red", "Czerwone"],
+          ["navy", "Fioletowe"],
+        ].map(([id, label]) => (
+          <Button
+            key={id}
+            size="sm"
+            variant={id === tone ? "default" : "outline"}
+            aria-pressed={id === tone}
+            onClick={() => setTone(id)}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+      <div
+        className={cn(
+          "flex flex-col items-start gap-3 rounded-xl p-4",
+          tone === "red" ? "bg-pulp-red" : "bg-navy",
+        )}
+      >
         <h3 className="pulp-halo font-display text-4xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
           {archetype.name}
         </h3>
