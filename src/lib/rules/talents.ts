@@ -43,7 +43,7 @@ const t = (
   roll,
   // The group's reading of the rule, said wherever a bonus die is given.
   summary: skillDie
-    ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności.`
+    ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności na sesji.`
     : summary,
 });
 
@@ -52,7 +52,7 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     1,
     "Bystry Wzrok",
-    "Kość premiowa do rzutu na Spostrzegawczość.",
+    "Kość premiowa do rzutów na Spostrzegawczość.",
     {
       skillDie: true,
     },
@@ -73,13 +73,13 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     4,
     "Żelazna Kondycja",
-    "Kość premiowa do rzutu na KONDYCJĘ, także do Ruchu w pościgu.",
+    "Kość premiowa do rzutów na KONDYCJĘ, także do Ruchu w pościgu.",
   ),
   t(
     "fizyczne",
     5,
     "Ciężarowiec",
-    "Kość premiowa do rzutu na SIŁĘ przy podnoszeniu rzeczy i ludzi.",
+    "Kość premiowa do rzutów na SIŁĘ przy podnoszeniu rzeczy i ludzi.",
   ),
   t(
     "fizyczne",
@@ -99,10 +99,10 @@ export const TALENTS: TalentDef[] = [
     "Twardziel",
     "Za 5 Szczęścia ignorujesz do 5 punktów obrażeń z jednej rundy walki.",
   ),
-  t("fizyczne", 9, "Czuły Słuch", "Kość premiowa do rzutu na Nasłuchiwanie.", {
+  t("fizyczne", 9, "Czuły Słuch", "Kość premiowa do rzutów na Nasłuchiwanie.", {
     skillDie: true,
   }),
-  t("fizyczne", 10, "Bajerant", "Kość premiowa do rzutu na Urok Osobisty.", {
+  t("fizyczne", 10, "Bajerant", "Kość premiowa do rzutów na Urok Osobisty.", {
     skillDie: true,
   }),
 
@@ -118,7 +118,7 @@ export const TALENTS: TalentDef[] = [
     "Nerwy ze Stali",
     "Szczęście zastępuje utratę Punktów Poczytalności: jeden punkt Szczęścia za jeden Punkt Poczytalności.",
   ),
-  t("umysłowe", 3, "Silna Wola", "Kość premiowa do rzutu na MOC."),
+  t("umysłowe", 3, "Silna Wola", "Kość premiowa do rzutów na MOC."),
   t(
     "umysłowe",
     4,
@@ -129,20 +129,20 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     5,
     "Lingwista",
-    "Rozpoznajesz język mowy i pisma; kość premiowa do rzutu na Język.",
+    "Rozpoznajesz język mowy i pisma; kość premiowa do rzutów na Język.",
     { skillDie: true },
   ),
   t(
     "umysłowe",
     6,
     "Magiczna Intuicja",
-    "Nauka czarów trwa o połowę krócej; kość premiowa do rzutu na czarowanie.",
+    "Nauka czarów trwa o połowę krócej; kość premiowa do rzutów na czarowanie.",
   ),
   t(
     "umysłowe",
     7,
     "Fotograficzna Pamięć",
-    "Zapamiętujesz mnóstwo szczegółów; kość premiowa do rzutu na Wiedzę.",
+    "Zapamiętujesz mnóstwo szczegółów; kość premiowa do rzutów na Wiedzę.",
   ),
   t(
     "umysłowe",
@@ -160,7 +160,7 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     10,
     "Bystry Umysł",
-    "Szybko kojarzysz fakty; kość premiowa do rzutu na Inteligencję (nie Pomysłowości).",
+    "Szybko kojarzysz fakty; kość premiowa do rzutów na Inteligencję (nie Pomysłowości).",
   ),
 
   t("bojowe", 1, "Czujność", "Nie da się Ciebie zaskoczyć w walce."),
@@ -219,7 +219,7 @@ export const TALENTS: TalentDef[] = [
     "Bez kostki karnej za kolejne strzały z broni krótkiej.",
   ),
 
-  t("użytkowe", 1, "Zakapior", "Kość premiowa do rzutu na Zastraszanie.", {
+  t("użytkowe", 1, "Zakapior", "Kość premiowa do rzutów na Zastraszanie.", {
     skillDie: true,
   }),
   t(
@@ -245,28 +245,28 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     6,
     "Cień",
-    "Kość premiowa do rzutu na Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    "Kość premiowa do rzutów na Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     7,
     "Majsterkowicz",
-    "Kość premiowa do rzutu na Elektrykę, Mechanikę i Obsługę Ciężkiego Sprzętu.",
+    "Kość premiowa do rzutów na Elektrykę, Mechanikę i Obsługę Ciężkiego Sprzętu.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     8,
     "Zwierzęcy Towarzysz",
-    "Zaczynasz z wiernym zwierzakiem; kość premiowa do rzutu na Tresurę Zwierząt.",
+    "Zaczynasz z wiernym zwierzakiem; kość premiowa do rzutów na Tresurę Zwierząt.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     9,
     "Mistrz Kamuflażu",
-    "Za 10 Szczęścia kość premiowa do rzutu na Charakteryzację i Aktorstwo (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+    "Za 10 Szczęścia kość premiowa do rzutów na Charakteryzację i Aktorstwo (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
     { skillDie: true },
   ),
   t(
