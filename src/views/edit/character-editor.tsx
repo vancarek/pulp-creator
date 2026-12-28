@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { StepArchetype } from "./step-archetype";
 import { StepBonus } from "./step-bonus";
 import { StepCharacteristics } from "./step-characteristics";
+import { StepSend } from "./step-send";
 import { StepTalents } from "./step-talents";
 
 // Only the Pulp upgrade: the Call of Cthulhu values come ready from the keeper's
@@ -52,6 +53,11 @@ const STEPS = [
     title: "Punkty archetypu",
     todo: "Rozdaj punkty",
     Step: StepBonus,
+  },
+  {
+    title: "Wysłanie karty",
+    todo: "Wyślij kartę",
+    Step: StepSend,
   },
 ];
 
@@ -102,6 +108,8 @@ export function CharacterEditor({
         (id) => !TALENT_CHOICES[id] || !!state.character.talentChoices[id],
       ),
     left === 0,
+    // Sending is up to the player: there's nothing to check.
+    true,
   ];
   // No skipping ahead: the first step still to do is as far as one can go.
   const firstOpen = done.indexOf(false);
@@ -163,10 +171,10 @@ export function CharacterEditor({
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-24">
+    <div className="flex flex-col gap-4 pb-24 print:pb-0">
       {/* Always in sight: whoever comes back after a break sees where they are.
           Its height is fixed, as the steps' own sticky bars sit under it. */}
-      <div className="sticky top-0 z-10 full-bleed -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome pb-1 text-chrome-foreground">
+      <div className="sticky top-0 z-10 full-bleed -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome pb-1 text-chrome-foreground print:hidden">
         <h1 className="sr-only">Czas na Pulp!</h1>
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="pulp-label text-xl leading-tight font-semibold whitespace-nowrap">
@@ -202,7 +210,7 @@ export function CharacterEditor({
         </nav>
       </div>
       <Step state={state} dispatch={dispatch} />
-      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
+      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center print:hidden">
         {clear && (
           <Button
             variant="outline"
@@ -260,7 +268,7 @@ export function CharacterEditor({
           </div>
         )}
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)] print:hidden">
         {/* One width for all, however many there are. */}
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">
           {step > 0 ? (

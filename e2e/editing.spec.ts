@@ -57,16 +57,26 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await expect(points).toContainText("Pozostało100");
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
-  // No saving until every point is spent.
-  await expect(page.getByRole("button", { name: "Zapisz" })).toBeDisabled();
+  // No going on until every point is spent.
+  await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
   await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
     "Pozostało0",
   );
-  await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Zapisz" }).click();
+  // Last, the sheet goes to the Game Master.
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await expect(page.getByText("Krok 5 z 5")).toBeVisible();
+  await page.evaluate(() => {
+    window.print = () => document.body.setAttribute("data-printed", "");
+  });
+  await page.getByRole("button", { name: "Zapisz jako PDF" }).click();
+  await expect(page.locator("body[data-printed]")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Skopiuj link do karty" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
 
   await expect(page).toHaveURL(/\/p\/przyklad$/);
   await expect(page.getByText("Historia (05%)")).toBeVisible();

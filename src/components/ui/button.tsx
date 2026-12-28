@@ -9,7 +9,7 @@ const variants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/85",
-        // White and large: what it takes to read on the sheet's red.
+        // Large: what it takes to read on the sheet's red.
         accent: "bg-accent text-xl text-accent-foreground hover:bg-accent/85",
         outline:
           "border-primary/60 bg-card text-primary hover:bg-muted aria-expanded:bg-muted",
