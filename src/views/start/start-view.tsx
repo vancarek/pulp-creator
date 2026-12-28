@@ -35,7 +35,7 @@ const FRESH: Path = {
   years: ["1937"],
   title: "Nowy bohater",
   about: "Tworzysz nową postać od zera?",
-  action: "Dołączam do przygody",
+  action: "Dołączam do przygody!",
   Icon: StarIcon,
   frame: RED_FRAME,
 };
