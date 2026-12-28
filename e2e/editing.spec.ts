@@ -40,7 +40,14 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   ).toContainText(/Kondycja.*90/);
   await page.getByRole("button", { name: "Dalej" }).click();
 
-  // 3. The archetype's 100 points.
+  // 3. Two talents, before the points: one may bring a skill to put them in.
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
+  await page.getByRole("button", { name: "Talent Hart Ducha" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  // 4. The archetype's 100 points, the last step.
   const points = page.getByRole("region", { name: "Pozostało" });
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
@@ -51,18 +58,13 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   // No saving until every point is spent.
-  await expect(page.getByRole("button", { name: "Zapisz" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Zapisz" })).toBeDisabled();
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
   await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
     "Pozostało0",
   );
-  await page.getByRole("button", { name: "Dalej" }).click();
-
-  // 4. Talents, the last step: no luck roll, no story.
-  await page.getByRole("tab", { name: "Umysłowe" }).click();
-  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
   await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
   await page.getByRole("button", { name: "Zapisz" }).click();
 
@@ -155,6 +157,10 @@ test("the points, or the whole upgrade, can be started over", async ({
   await page.getByRole("button", { name: /^Wygląd/ }).click();
   await expect(clear).toHaveCount(0);
   await next.click();
+  await expect(clear).toBeDisabled();
+  await page.getByRole("button", { name: "Talent Bystry Wzrok" }).click();
+  await page.getByRole("button", { name: "Talent Czuły Słuch" }).click();
+  await next.click();
 
   await expect(clear).toBeDisabled();
   await page
@@ -179,6 +185,15 @@ test("a specialization is picked from a list", async ({ page }) => {
   await page.getByRole("button", { name: "Wybierz: Mistyk" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
+  await page.getByRole("button", { name: "Talent Moc Parapsychiczna" }).click();
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  // The talent's own skill, one power of it.
+  await page.getByRole("button", { name: "Dodaj moc" }).click();
+  await page.getByRole("button", { name: "medium" }).click();
+  await expect(page.getByRole("button", { name: "Dodaj moc" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Dodaj język" }).click();
   await page.getByRole("button", { name: "niemiecki" }).click();

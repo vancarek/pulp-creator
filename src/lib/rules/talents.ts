@@ -29,6 +29,8 @@ const t = (
   roll: number,
   name: string,
   summary: string,
+  /** The die goes to a skill, not to a characteristic's test. */
+  { skillDie = false } = {},
 ): TalentDef => ({
   id: name
     .toLowerCase()
@@ -40,13 +42,15 @@ const t = (
   category,
   roll,
   // The group's reading of the rule, said wherever a bonus die is given.
-  summary: /premiow/i.test(summary)
+  summary: skillDie
     ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności.`
     : summary,
 });
 
 export const TALENTS: TalentDef[] = [
-  t("fizyczne", 1, "Bystry Wzrok", "Kostka premiowa do Spostrzegawczości."),
+  t("fizyczne", 1, "Bystry Wzrok", "Kostka premiowa do Spostrzegawczości.", {
+    skillDie: true,
+  }),
   t(
     "fizyczne",
     2,
@@ -75,7 +79,7 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     6,
     "Mocna Głowa",
-    "Za 5 Szczęścia unikasz skutków upicia się w sztok.",
+    "Za 5 Szczęścia unikasz skutków upicia się w sztok. W Pulp Cthulhu picie alkoholu chroni Poczytalność i ten talent nie odbiera tego efektu.",
   ),
   t(
     "fizyczne",
@@ -89,8 +93,12 @@ export const TALENTS: TalentDef[] = [
     "Twardziel",
     "Za 5 Szczęścia ignorujesz do 5 punktów obrażeń z jednej rundy walki.",
   ),
-  t("fizyczne", 9, "Czuły Słuch", "Kostka premiowa do Nasłuchiwania."),
-  t("fizyczne", 10, "Bajerant", "Kostka premiowa do Uroku Osobistego."),
+  t("fizyczne", 9, "Czuły Słuch", "Kostka premiowa do Nasłuchiwania.", {
+    skillDie: true,
+  }),
+  t("fizyczne", 10, "Bajerant", "Kostka premiowa do Uroku Osobistego.", {
+    skillDie: true,
+  }),
 
   t(
     "umysłowe",
@@ -116,6 +124,7 @@ export const TALENTS: TalentDef[] = [
     5,
     "Lingwista",
     "Rozpoznajesz język mowy i pisma; kostka premiowa do Języka.",
+    { skillDie: true },
   ),
   t(
     "umysłowe",
@@ -133,13 +142,13 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     8,
     "Wiedza Tajemna",
-    "Jedna specjalizacja Wiedzy Tajemnej (np. o Snach, Wampirach); wymaga punktów umiejętności.",
+    "Jedna specjalizacja Wiedzy Tajemnej (np. o Snach, Wampirach); wymaga punktów umiejętności. Daje nową umiejętność: punkty rozdasz na nią w następnym kroku.",
   ),
   t(
     "umysłowe",
     9,
     "Moc Parapsychiczna",
-    "Jedna moc parapsychiczna: wróżbiarstwo, medium, czytanie aury, jasnowidzenie lub telekineza.",
+    "Jedna moc parapsychiczna: wróżbiarstwo, medium, czytanie aury, jasnowidzenie lub telekineza. Daje nową umiejętność: punkty rozdasz na nią w następnym kroku.",
   ),
   t(
     "umysłowe",
@@ -209,6 +218,7 @@ export const TALENTS: TalentDef[] = [
     1,
     "Zakapior",
     "Łatwiejsze albo premiowane testy Zastraszania (decyduje Strażnik).",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
@@ -234,24 +244,28 @@ export const TALENTS: TalentDef[] = [
     6,
     "Cień",
     "Łatwiejsze albo premiowane Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     7,
     "Majsterkowicz",
     "Łatwiejsze albo premiowane testy Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     8,
     "Zwierzęcy Towarzysz",
     "Zaczynasz z wiernym zwierzakiem; kostka premiowa do Tresury Zwierząt.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     9,
     "Mistrz Kamuflażu",
     "Za 10 Szczęścia kostka premiowa do Charakteryzacji i Aktorstwa (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",

@@ -43,6 +43,25 @@ export type EditorAction =
 
 export const TALENT_SLOTS = 2;
 
+/** Without what a talent no longer chosen had brought. */
+function withoutTalentSkills(
+  state: EditorState,
+  talentIds: string[],
+): EditorState {
+  const lost = (id: string) => {
+    const talent = findSkill(id)?.talent;
+    return !!talent && !talentIds.includes(talent);
+  };
+  return {
+    ...state,
+    character: { ...state.character, talentIds },
+    extra: state.extra.filter((s) => !lost(s.id)),
+    bonus: Object.fromEntries(
+      Object.entries(state.bonus).filter(([id]) => !lost(id)),
+    ),
+  };
+}
+
 /** The characteristics with the core one raised (never lowered). */
 function raised(
   characteristics: Character["characteristics"],
@@ -125,7 +144,7 @@ export function editorReducer(
     case "clear":
       return action.part === "bonus"
         ? { ...state, bonus: {} }
-        : { ...state, character: { ...character, talentIds: [] } };
+        : withoutTalentSkills(state, []);
     case "restart":
       return startEditing(action.character);
     case "field": {
@@ -203,7 +222,7 @@ export function editorReducer(
       const { talentIds } = character;
       if (talentIds.includes(action.id)) {
         const rest = talentIds.filter((id) => id !== action.id);
-        return { ...state, character: { ...character, talentIds: rest } };
+        return withoutTalentSkills(state, rest);
       }
       if (talentIds.length >= TALENT_SLOTS) return state;
       return {

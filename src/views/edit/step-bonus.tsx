@@ -29,7 +29,16 @@ export function StepBonus({ state, dispatch }: StepProps) {
   const left = pointsLeft(state);
   // The archetype's own skills; a specialization counts as its base skill.
   const allowed = archetype?.skills.length ? new Set(archetype.skills) : null;
-  const choices = archetype ? specializationChoices(archetype) : [];
+  const { talentIds } = state.character;
+  // A talent may bring a skill of its own: one of its kind, no more.
+  const given = SKILLS.filter((s) => s.talent && talentIds.includes(s.talent));
+  for (const skill of given) allowed?.add(skill.id);
+  const choices = [
+    ...(archetype ? specializationChoices(archetype) : []),
+    ...given
+      .filter((skill) => !state.extra.some((s) => s.id.startsWith(skill.id)))
+      .map((skill) => ({ baseId: skill.id, any: true, fixed: [] })),
+  ];
   const { characteristics } = state.character;
   const total = (id: string) => sheetValue(state, id) + (state.bonus[id] ?? 0);
 
@@ -74,7 +83,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
     ...SKILLS.filter(
       // A bare "Nauka" is not a skill to raise, unless the card has it so.
       (s) =>
-        !allowed ||
+        (!allowed && !s.talent) ||
         !s.specialization ||
         s.id === PLAIN_FOR_ALL ||
         state.values[s.id] !== undefined ||
@@ -108,6 +117,8 @@ export function StepBonus({ state, dispatch }: StepProps) {
       <Lead>
         Archetyp daje Ci <b>{ARCHETYPE_POINTS} punktów</b> na przypisane do
         niego umiejętności. Dodajesz je do tego, co już masz na karcie.
+        {given.length > 0 &&
+          ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
       <PointsLeft left={left} />

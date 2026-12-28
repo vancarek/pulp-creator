@@ -16,6 +16,7 @@ import {
   finishEditing,
   pointsLeft,
   startEditing,
+  TALENT_SLOTS,
 } from "@/lib/character-editor";
 import { characterStore } from "@/lib/character-store";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
@@ -42,14 +43,14 @@ const STEPS = [
     Step: StepCharacteristics,
   },
   {
-    title: "Punkty archetypu",
-    todo: "Rozdaj punkty",
-    Step: StepBonus,
-  },
-  {
     title: "Talenty",
     todo: "Wybierz talenty",
     Step: StepTalents,
+  },
+  {
+    title: "Punkty archetypu",
+    todo: "Rozdaj punkty",
+    Step: StepBonus,
   },
 ];
 
@@ -91,8 +92,13 @@ export function CharacterEditor({
   const archetype = findArchetype(archetypeId);
   const coreMissing =
     !!archetype && !(core && archetype.coreOptions.includes(core));
-  // What each step asks for; the talents close the list and block nothing.
-  const done = [!!archetype, !!archetype && !coreMissing, left === 0, true];
+  // What each step asks for.
+  const done = [
+    !!archetype,
+    !!archetype && !coreMissing,
+    state.character.talentIds.length === TALENT_SLOTS,
+    left === 0,
+  ];
   // No skipping ahead: the first step still to do is as far as one can go.
   const firstOpen = done.indexOf(false);
   const furthest = firstOpen === -1 ? STEPS.length - 1 : firstOpen;
@@ -100,18 +106,18 @@ export function CharacterEditor({
   const { todo, Step } = STEPS[step];
   const last = step === STEPS.length - 1;
 
-  // "Wyczyść ten krok", only on the points and the talents: the first two
+  // "Wyczyść ten krok", only on the talents and the points: the first two
   // choices take one tap to change.
   const clearers = [
     null,
     null,
     {
-      empty: left === ARCHETYPE_POINTS,
-      run: () => dispatch({ type: "clear", part: "bonus" }),
-    },
-    {
       empty: state.character.talentIds.length === 0,
       run: () => dispatch({ type: "clear", part: "talents" }),
+    },
+    {
+      empty: left === ARCHETYPE_POINTS,
+      run: () => dispatch({ type: "clear", part: "bonus" }),
     },
   ];
   const clear = clearers[step];

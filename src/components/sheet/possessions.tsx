@@ -40,7 +40,7 @@ export function Possessions({
             </ul>
           )}
           {missing && (
-            <UpgradeLink step={4}>
+            <UpgradeLink step={3}>
               {character.talentIds.length
                 ? "Dobierz talent"
                 : "Wybierz talenty"}

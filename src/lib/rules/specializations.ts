@@ -38,6 +38,20 @@ export const SPECIALIZATIONS: Record<string, { add: string; names: string[] }> =
         "zoologia",
       ],
     },
+    "moc-parapsychiczna": {
+      add: "Dodaj moc",
+      names: [
+        "czytanie aury",
+        "jasnowidzenie",
+        "medium",
+        "telekineza",
+        "wróżbiarstwo",
+      ],
+    },
+    "wiedza-tajemna": {
+      add: "Dodaj wiedzę tajemną",
+      names: ["o snach", "o wampirach"],
+    },
     pilotowanie: {
       add: "Dodaj pilotowanie",
       names: ["balon", "łódź", "samolot", "sterowiec"],
