@@ -48,9 +48,15 @@ const t = (
 });
 
 export const TALENTS: TalentDef[] = [
-  t("fizyczne", 1, "Bystry Wzrok", "Kostka premiowa do Spostrzegawczości.", {
-    skillDie: true,
-  }),
+  t(
+    "fizyczne",
+    1,
+    "Bystry Wzrok",
+    "Kość premiowa do rzutu na Spostrzegawczość.",
+    {
+      skillDie: true,
+    },
+  ),
   t(
     "fizyczne",
     2,
@@ -67,13 +73,13 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     4,
     "Żelazna Kondycja",
-    "Kostka premiowa do testów KONDYCJI, także do Ruchu w pościgu.",
+    "Kość premiowa do rzutu na KONDYCJĘ, także do Ruchu w pościgu.",
   ),
   t(
     "fizyczne",
     5,
     "Ciężarowiec",
-    "Kostka premiowa do testów SIŁY przy podnoszeniu rzeczy i ludzi.",
+    "Kość premiowa do rzutu na SIŁĘ przy podnoszeniu rzeczy i ludzi.",
   ),
   t(
     "fizyczne",
@@ -93,10 +99,10 @@ export const TALENTS: TalentDef[] = [
     "Twardziel",
     "Za 5 Szczęścia ignorujesz do 5 punktów obrażeń z jednej rundy walki.",
   ),
-  t("fizyczne", 9, "Czuły Słuch", "Kostka premiowa do Nasłuchiwania.", {
+  t("fizyczne", 9, "Czuły Słuch", "Kość premiowa do rzutu na Nasłuchiwanie.", {
     skillDie: true,
   }),
-  t("fizyczne", 10, "Bajerant", "Kostka premiowa do Uroku Osobistego.", {
+  t("fizyczne", 10, "Bajerant", "Kość premiowa do rzutu na Urok Osobisty.", {
     skillDie: true,
   }),
 
@@ -112,7 +118,7 @@ export const TALENTS: TalentDef[] = [
     "Nerwy ze Stali",
     "Szczęście zastępuje utratę PP: jeden punkt Szczęścia za jeden PP.",
   ),
-  t("umysłowe", 3, "Silna Wola", "Kostka premiowa do testów MOCY."),
+  t("umysłowe", 3, "Silna Wola", "Kość premiowa do rzutu na MOC."),
   t(
     "umysłowe",
     4,
@@ -123,20 +129,20 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     5,
     "Lingwista",
-    "Rozpoznajesz język mowy i pisma; kostka premiowa do Języka.",
+    "Rozpoznajesz język mowy i pisma; kość premiowa do rzutu na Język.",
     { skillDie: true },
   ),
   t(
     "umysłowe",
     6,
     "Magiczna Intuicja",
-    "Nauka czarów trwa o połowę krócej; kostka premiowa do czarowania.",
+    "Nauka czarów trwa o połowę krócej; kość premiowa do rzutu na czarowanie.",
   ),
   t(
     "umysłowe",
     7,
     "Fotograficzna Pamięć",
-    "Zapamiętujesz mnóstwo szczegółów; kostka premiowa do Wiedzy.",
+    "Zapamiętujesz mnóstwo szczegółów; kość premiowa do rzutu na Wiedzę.",
   ),
   t(
     "umysłowe",
@@ -154,7 +160,7 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     10,
     "Bystry Umysł",
-    "Szybko kojarzysz fakty; kostka premiowa do Inteligencji (nie Pomysłowości).",
+    "Szybko kojarzysz fakty; kość premiowa do rzutu na Inteligencję (nie Pomysłowości).",
   ),
 
   t("bojowe", 1, "Czujność", "Nie da się Ciebie zaskoczyć w walce."),
@@ -217,7 +223,7 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     1,
     "Zakapior",
-    "Dodatkowa kość premiowa do testów Zastraszania (decyduje Strażnik).",
+    "Kość premiowa do rzutu na Zastraszanie (decyduje Strażnik).",
     { skillDie: true },
   ),
   t(
@@ -243,28 +249,28 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     6,
     "Cień",
-    "Dodatkowa kość premiowa do testów Ukrywania; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    "Kość premiowa do rzutu na Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     7,
     "Majsterkowicz",
-    "Dodatkowa kość premiowa do testów Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
+    "Kość premiowa do rzutu na Elektrykę, Mechanikę i Obsługę Ciężkiego Sprzętu.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     8,
     "Zwierzęcy Towarzysz",
-    "Zaczynasz z wiernym zwierzakiem; kostka premiowa do Tresury Zwierząt.",
+    "Zaczynasz z wiernym zwierzakiem; kość premiowa do rzutu na Tresurę Zwierząt.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     9,
     "Mistrz Kamuflażu",
-    "Za 10 Szczęścia kostka premiowa do Charakteryzacji i Aktorstwa (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+    "Za 10 Szczęścia kość premiowa do rzutu na Charakteryzację i Aktorstwo (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
     { skillDie: true },
   ),
   t(
