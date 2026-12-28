@@ -122,6 +122,9 @@ function raised(draft: Draft): Characteristics {
   return core ? { ...all, [core]: Math.max(all[core], PULP_CORE_VALUE) } : all;
 }
 
+/** Never bought: the Mythos is learnt in play, Majętność given at the table. */
+export const GIVEN_IN_PLAY = ["mity-cthulhu", "majetnosc"];
+
 /** The two pots of skill points: the occupation's, and the hobby ones. */
 export type Pot = "work" | "spent";
 
@@ -289,6 +292,7 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
     }
     case "spend": {
       const { pot, id } = action;
+      if (GIVEN_IN_PLAY.includes(id)) return draft;
       const current = draft[pot][id] ?? 0;
       // Never more than is left; taking back always works.
       const most = current + Math.max(0, skillPointsLeft(draft, pot));

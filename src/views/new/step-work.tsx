@@ -16,17 +16,14 @@ import {
   type SkillOption,
   slotPrompt,
 } from "@/lib/rules/occupations";
-import { cn } from "@/lib/utils";
 
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { PointsCounter } from "./points-counter";
-import { PickRow, SkillList } from "./skill-list";
+import { LockedRow, PickRow, SkillList } from "./skill-list";
 import { SkillRow } from "./skill-row";
 import type { DraftStepProps } from "./step-props";
 
-const CREDIT: SkillOption = { id: "majetnosc", label: "Majętność" };
-
-/** The occupation's points: on its own skills only, and on Majętność. */
+/** The occupation's points: on its own skills only. */
 export function StepWork({ draft, dispatch }: DraftStepProps) {
   const occupation = findOccupation(draft.occupation);
   const { credit } = occupation;
@@ -46,32 +43,20 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
     if (skill) dispatch({ type: "job", slot, skill });
   }
 
-  function row({ id, label }: SkillOption, stripe: string, job?: JobSkill) {
-    const spent = draft.work[id] ?? 0;
-    const base = draftBase(draft, id) + (draft.spent[id] ?? 0);
-    const value = base + spent;
-    const outside = credit && (value < credit[0] || value > credit[1]);
+  function row(job: JobSkill, { id, label }: SkillOption, stripe: string) {
     return (
       <SkillRow
-        key={job?.slot ?? id}
+        key={job.slot}
         name={label}
-        note={
-          !job &&
-          credit && (
-            <span className={cn(outside && "text-pulp-red")}>
-              w tej profesji {credit[0]}–{credit[1]}
-            </span>
-          )
-        }
-        base={base}
-        spent={spent}
+        base={draftBase(draft, id) + (draft.spent[id] ?? 0)}
+        spent={draft.work[id] ?? 0}
         left={left}
         className={stripe}
         onSpend={(points) =>
           dispatch({ type: "spend", pot: "work", id, points })
         }
         onRemove={
-          job && draft.picks[job.slot]
+          draft.picks[job.slot]
             ? () => dispatch({ type: "job", slot: job.slot, skill: null })
             : undefined
         }
@@ -104,8 +89,23 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
       </Button>
       <SkillList title="Umiejętności" rows={rows}>
         {(job, stripe) => {
-          if (!job) return row(CREDIT, stripe);
-          if (job.skill) return row(job.skill, stripe, job);
+          // Majętność is given at the table: here is just what to expect.
+          if (!job) {
+            return (
+              <LockedRow
+                key="majetnosc"
+                name="Majętność"
+                note={
+                  credit
+                    ? `Nadamy na sesji: ${credit[0]}–${credit[1]}`
+                    : "Nadamy na sesji"
+                }
+                value={draftBase(draft, "majetnosc")}
+                className={stripe}
+              />
+            );
+          }
+          if (job.skill) return row(job, job.skill, stripe);
           const slot = occupation.slots[job.slot];
           const prompt = slotPrompt(slot);
           return (

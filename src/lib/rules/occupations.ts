@@ -185,7 +185,7 @@ function specializations(of: string, own: SkillOption[]): SkillOption[] {
 export function slotOptions(slot: Slot, own: SkillOption[]): SkillOption[] {
   const named: Named[] =
     slot === "any"
-      ? // The Mythos is learnt in play; Majętność has a line of its own.
+      ? // Neither is bought: they are given in play.
         SKILLS.filter(
           (s) => !s.talent && !["mity-cthulhu", "majetnosc"].includes(s.id),
         ).map((s) => (s.specialization ? { of: s.id } : s.id))

@@ -1,14 +1,14 @@
 import { ArrowCounterClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ValueBox } from "@/components/value-box";
 import { cn } from "@/lib/utils";
 
+import { SkillName } from "./skill-list";
+
 /** A skill to put points in: fives and ones either side of its value. */
 export function SkillRow({
   name,
-  note,
   base,
   spent,
   left,
@@ -17,8 +17,6 @@ export function SkillRow({
   onRemove,
 }: {
   name: string;
-  /** A line under the name. */
-  note?: ReactNode;
   /** The value without this step's points. */
   base: number;
   /** This step's points in it. */
@@ -50,10 +48,7 @@ export function SkillRow({
       )}
     >
       <p className="flex items-center gap-2 lg:min-w-0 lg:flex-1">
-        <span className="pulp-label min-w-0 flex-1 text-lg leading-tight lg:text-base">
-          {name}
-          {note && <span className="block text-sm">{note}</span>}
-        </span>
+        <SkillName name={name} />
         <span
           className={cn(
             "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red lg:w-auto",

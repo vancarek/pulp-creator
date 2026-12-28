@@ -86,7 +86,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   same Pulp steps, ending with sending the sheet (`SendSheet`). The choices are plain data in `src/lib/new-character.ts`
   (one draft, kept on the device): characteristics from a fixed pool, then two
   pots of skill points: the occupation's (`work`, only on the skills its slots in
-  `src/lib/rules/occupations.ts` allow) and the hobby ones (`spent`, INT×2, on anything). Weapons, history and belongings share one optional step; the portrait is optional too. The
+  `src/lib/rules/occupations.ts` allow) and the hobby ones (`spent`, INT×2, on anything).
+  Majętność and Mity Cthulhu take neither (`GIVEN_IN_PLAY`). Weapons, history and belongings share one optional step; the portrait is optional too. The
   draft is kept after saving, so "Edytuj" reopens the creator on it.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the

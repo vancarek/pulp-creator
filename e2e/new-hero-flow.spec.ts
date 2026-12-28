@@ -120,6 +120,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
     "Broń Palna (Krótka)",
     "Język Obcy (niemiecki)",
     "Nasłuchiwanie",
+    "Prawo",
     "Unik",
   ]) {
     await page
@@ -131,8 +132,8 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   for (const [skill, by] of Object.entries({
     "Broń Palna (Krótka)": 50,
     "Język Obcy (niemiecki)": 49,
-    Majętność: 30,
     Nasłuchiwanie: 31,
+    Prawo: 30,
   })) {
     await raise(page, skill, by);
   }
@@ -225,7 +226,8 @@ test("a new hero with every field filled in reaches the Game Master", async ({
     "Broń Palna (Krótka)": 85,
     "Język Obcy (niemiecki)": 50,
     "Język Ojczysty": 50,
-    Majętność: 30,
+    Majętność: 0,
+    Prawo: 35,
     "Mity Cthulhu": 0,
     Nasłuchiwanie: 80,
     "Pilotowanie (samolot)": 46,

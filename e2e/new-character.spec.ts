@@ -57,7 +57,11 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     .getByRole("button", { name: "Wybierz" })
     .click();
   await page.getByRole("button", { name: "Język Obcy (grecki)" }).click();
-  await raise(page, "Majętność", 20);
+  // Majętność is given at the table.
+  await expect(
+    page.getByRole("button", { name: "Majętność: dodaj 5" }),
+  ).toHaveCount(0);
+  await raise(page, "Archeologia", 20);
   await raise(page, "Język Obcy (grecki)", 100);
   await raise(page, "Historia", 100);
   await raise(page, "Wycena", 100);

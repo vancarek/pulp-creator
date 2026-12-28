@@ -52,6 +52,15 @@ describe("the pool", () => {
 });
 
 describe("skill points", () => {
+  it("never go into what is given in play", () => {
+    const draft = rolled();
+    for (const id of ["majetnosc", "mity-cthulhu"]) {
+      const spend = { type: "spend", id, points: 5 } as const;
+      expect(run(draft, { ...spend, pot: "work" })).toBe(draft);
+      expect(run(draft, { ...spend, pot: "spent" })).toBe(draft);
+    }
+  });
+
   it("come in two pots, neither of which can be overspent", () => {
     const draft = rolled();
     expect(skillBudget(draft, "work").points).toBe(40 * 4);

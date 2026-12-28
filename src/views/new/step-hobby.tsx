@@ -2,16 +2,19 @@ import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 
 import { Lead } from "@/components/lead";
 import { Button } from "@/components/ui/button";
-import { ValueBox } from "@/components/value-box";
 import { specializationId } from "@/lib/conversion";
-import { draftBase, skillBudget, skillPointsLeft } from "@/lib/new-character";
+import {
+  draftBase,
+  GIVEN_IN_PLAY,
+  skillBudget,
+  skillPointsLeft,
+} from "@/lib/new-character";
 import { findSkill, SKILLS } from "@/lib/rules/skills";
 import { PLAIN_FOR_ALL, SPECIALIZATIONS } from "@/lib/rules/specializations";
-import { cn } from "@/lib/utils";
 
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { PointsCounter } from "./points-counter";
-import { PickRow, SkillList } from "./skill-list";
+import { LockedRow, PickRow, SkillList } from "./skill-list";
 import { SkillRow } from "./skill-row";
 import type { DraftStepProps } from "./step-props";
 
@@ -95,20 +98,15 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
           }
           const work = draft.work[id] ?? 0;
           const base = draftBase(draft, id) + work;
-          // The Mythos is learnt in play, never bought.
-          if (id === "mity-cthulhu") {
+          if (GIVEN_IN_PLAY.includes(id)) {
             return (
-              <li
+              <LockedRow
                 key={id}
-                className={cn("px-4 py-4 lg:px-2 lg:py-1 lg:pr-24", stripe)}
-              >
-                <p className="flex items-center justify-between gap-2">
-                  <span className="pulp-label text-lg lg:text-base">
-                    {name}
-                  </span>
-                  <ValueBox value={base} />
-                </p>
-              </li>
+                name={name}
+                note={id === "majetnosc" && "Nadamy na sesji"}
+                value={base + (draft.spent[id] ?? 0)}
+                className={stripe}
+              />
             );
           }
           // The occupation's own are taken back in the step before.
