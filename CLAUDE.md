@@ -89,7 +89,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   "Opcjonalne" is theirs to change, save on its own, and restore to the keeper's
   version (`characterStore.original`).
 - The pencils on the sheet (`EditLink`) name a part of it (`src/lib/edit-target.ts`);
-  each creator maps the parts to its own steps (`STEP_OF`).
+  each creator maps the parts to its own steps (`STEP_OF`). A veteran's copied
+  parts (Metryka, Cechy, Punkty, Walka, Umiejętności) have no pencil.
 - Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
   and dropped on save, or when the character they started from changes.
 - A new hero (`src/views/new`) fills the card first, then goes through the

@@ -121,6 +121,7 @@ function OwnSheet({ slug }: { slug: string }) {
       <CharacterSheet
         character={shown}
         onPortraitChange={changePortrait}
+        baseEditable={characterStore.original(slug) === null}
         below={
           <>
             {changed && !madeHere && (

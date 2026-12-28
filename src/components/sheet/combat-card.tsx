@@ -37,11 +37,14 @@ export function CombatCard({
   character,
   derived,
   editable = false,
+  baseEditable = false,
 }: {
   character: Character;
   derived: DerivedStats;
-  /** Whether it leads to the steps that change it. */
+  /** Whether the weapons lead to the step that changes them. */
   editable?: boolean;
+  /** Whether "Walka", worked out from the characteristics, does too. */
+  baseEditable?: boolean;
 }) {
   const { weapons } = character;
 
@@ -122,7 +125,7 @@ export function CombatCard({
       </Card>
       <FightCard
         narrow
-        editable={editable}
+        editable={baseEditable}
         derived={derived}
         last={{ label: "Unik", value: skillValue(character, "unik") }}
       />

@@ -1,3 +1,4 @@
+import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export function UpgradeLink({
       })}
     >
       {children}
+      {inline && <PencilSimpleIcon weight="bold" aria-hidden="true" />}
     </Link>
   );
 }

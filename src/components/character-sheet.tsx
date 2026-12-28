@@ -27,11 +27,17 @@ type Page = (typeof PAGES)[number];
 export function CharacterSheet({
   character,
   onPortraitChange,
+  baseEditable = false,
   actions,
   below,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
+  /**
+   * Whether the card's own values can be changed too: a veteran's are the Game
+   * Master's, copied from the Call of Cthulhu sheet.
+   */
+  baseEditable?: boolean;
   /** What can be done with the sheet, next to the way back in the bottom bar. */
   actions?: ReactNode;
   /** What closes the sheet, under either page. */
@@ -130,26 +136,28 @@ export function CharacterSheet({
                 character={character}
                 onPortraitChange={onPortraitChange}
                 editable={editable}
+                baseEditable={baseEditable}
               />
             </div>
             <div className="flex flex-col gap-4">
               <CharacteristicsCard
                 character={character}
                 derived={derived}
-                editable={editable}
+                editable={baseEditable}
               />
               <TrackersCard
                 character={character}
                 derived={derived}
-                editable={editable}
+                editable={baseEditable}
               />
             </div>
           </div>
-          <SkillsCard character={character} editable={editable} />
+          <SkillsCard character={character} editable={baseEditable} />
           <CombatCard
             character={character}
             derived={derived}
             editable={editable}
+            baseEditable={baseEditable}
           />
         </TabsContent>
         <TabsContent

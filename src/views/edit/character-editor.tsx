@@ -61,11 +61,8 @@ const STEPS = [
 ];
 /** Where the upgrade starts: the card before it is there to go back to. */
 const PULP = 4;
-/** The step that changes each part of the sheet, or of what the upgrade adds. */
-const STEP_OF: Record<SheetPart, number> = {
-  identity: PULP,
-  characteristics: PULP + 1,
-  skills: PULP + 3,
+/** The step that changes each part of the sheet; the copied ones have none. */
+const STEP_OF: Partial<Record<SheetPart, number>> = {
   optional: 3,
   archetype: PULP,
   talents: PULP + 2,
@@ -93,7 +90,7 @@ export function CharacterEditor({
   );
   const [chosenStep, setStep] = useState(() =>
     target
-      ? STEP_OF[target.part]
+      ? (STEP_OF[target.part] ?? PULP)
       : Math.min(Math.max(PULP + (draft?.step ?? 0), 0), STEPS.length - 1),
   );
   const [saving, setSaving] = useState(false);

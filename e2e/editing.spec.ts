@@ -327,13 +327,21 @@ test("a veteran changes only the optional things, and can take them back", async
   await expect(restore).toBeDisabled();
 });
 
-test("each section's pencil opens the step that changes it", async ({
+test("a veteran's pencils open the steps that change the sheet", async ({
   page,
 }) => {
   await openCharacter(page, "przyklad");
+  await expect(
+    page.getByRole("link", { name: "Edytuj: Uzbrojenie" }),
+  ).toBeVisible();
+  // What was copied from the Call of Cthulhu sheet is not the player's.
+  await expect(
+    page.getByRole("link", {
+      name: /^Edytuj: (Metryka|Cechy|Punkty|Walka|Umiejętności)$/,
+    }),
+  ).toHaveCount(0);
   for (const [title, step] of [
-    ["Metryka", "Archetyp"],
-    ["Cechy", "Cecha główna"],
+    ["Archetyp", "Archetyp"],
     ["Talenty", "Talenty"],
     ["Uzbrojenie", "Opcjonalne"],
     ["Historia Bohatera", "Opcjonalne"],

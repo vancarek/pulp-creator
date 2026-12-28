@@ -11,11 +11,14 @@ export function IdentityCard({
   character,
   onPortraitChange,
   editable = false,
+  baseEditable = false,
 }: {
   character: Character;
   onPortraitChange?: (portrait: string | null) => Promise<void>;
-  /** Whether it leads to the steps that change it. */
+  /** Whether the archetype leads to the step that changes it. */
   editable?: boolean;
+  /** Whether the rest, copied for a veteran, does too. */
+  baseEditable?: boolean;
 }) {
   const archetype = findArchetype(character.archetypeId);
   const calling = [character.occupation, archetype?.name]
@@ -25,7 +28,7 @@ export function IdentityCard({
     <Card className="gap-0 overflow-hidden py-0 lg:absolute lg:inset-0">
       <div className="relative bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
         1937
-        {editable && (
+        {baseEditable && (
           <EditLink
             of="Metryka"
             part="identity"
@@ -63,14 +66,22 @@ export function IdentityCard({
             {character.sex}
           </LabeledValue>
           <LabeledValue large label="Archetyp">
-            {archetype?.name ??
-              (editable ? (
-                <UpgradeLink part="archetype" inline>
-                  Wybierz archetyp
-                </UpgradeLink>
-              ) : (
-                "—"
-              ))}
+            {archetype && editable ? (
+              <span className="flex items-center gap-1">
+                {archetype.name}
+                <EditLink
+                  of="Archetyp"
+                  part="archetype"
+                  className="relative top-auto right-auto size-8 shrink-0 translate-y-0 text-navy hover:bg-navy"
+                />
+              </span>
+            ) : editable ? (
+              <UpgradeLink part="archetype" inline>
+                Wybierz archetyp
+              </UpgradeLink>
+            ) : (
+              archetype?.name
+            )}
           </LabeledValue>
           <LabeledValue large label="Miejsce zamieszkania">
             {character.residence}

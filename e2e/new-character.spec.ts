@@ -160,6 +160,9 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await page.getByRole("link", { name: "Edytuj: Umiejętności" }).click();
   await expect(page.getByText("Krok 3 z 10")).toBeVisible();
   await page.goBack();
+  await page.getByRole("link", { name: "Edytuj: Archetyp" }).click();
+  await expect(page.getByText("Krok 6 z 10")).toBeVisible();
+  await page.goBack();
 
   // Saved as a PDF from the sheet itself, then deleted for good.
   await page.evaluate(() => {
