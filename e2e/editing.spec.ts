@@ -344,8 +344,9 @@ test("each section's pencil opens the step that changes it", async ({
     await page
       .getByRole("link", { name: `Edytuj: ${title}`, exact: true })
       .click();
-    // The sheet has a "Talenty" of its own.
-    await expect(page).toHaveURL(/\/edytuj$/);
+    // The sheet has a "Talenty" of its own, and stays up while the creator
+    // loads, whatever the address says by then.
+    await expect(page.getByText(/Krok \d z 9/)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: step, exact: true, level: 2 }).first(),
     ).toBeVisible();
