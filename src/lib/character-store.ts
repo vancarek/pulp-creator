@@ -18,7 +18,10 @@ export type CharacterStore = {
   isCustomized(slug: string): Promise<boolean>;
   /** Whether the character was made on this device (no keeper's version). */
   isLocal(slug: string): Promise<boolean>;
-  /** Drops this device's changes, back to the keeper's version. */
+  /**
+   * Drops this device's changes, back to the keeper's version; a character made
+   * here has none, so this deletes it.
+   */
   reset(slug: string): Promise<void>;
 };
 

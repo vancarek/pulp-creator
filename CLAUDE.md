@@ -62,7 +62,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
-- The PDF is the browser's printing (the last step's button calls it): both tabs
+- The PDF is the browser's printing (`PdfButton`, on the last step and on the sheet): both tabs
   print (see the `[hidden]` override in `globals.css`), app chrome is
   `print:hidden`.
 

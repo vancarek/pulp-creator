@@ -150,4 +150,23 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await page.getByRole("button", { name: "10 Wyślij kartę" }).click();
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
+
+  // Saved as a PDF from the sheet itself, then deleted for good.
+  await page.evaluate(() => {
+    document.body.removeAttribute("data-printed");
+    window.print = () => document.body.setAttribute("data-printed", "");
+  });
+  await page.getByRole("button", { name: "Zapisz jako PDF" }).click();
+  await expect(page.locator("body[data-printed]")).toHaveCount(1);
+  const slug = page.url().split("/p/")[1];
+  await page.getByRole("button", { name: "Usuń" }).click();
+  await page.getByRole("button", { name: "Nie" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
+  await page.getByRole("button", { name: "Usuń" }).click();
+  await page.getByRole("button", { name: "Tak, usuń" }).click();
+  await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
+  await expect(page.getByText("Ada Vale")).toHaveCount(0);
+  await page.goto(`app/p/${slug}`);
+  await expect(page.getByText(`Nie ma postaci „${slug}”.`)).toBeVisible();
 });

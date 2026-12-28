@@ -4,15 +4,19 @@ import {
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 
+import { routes } from "@/app/routes";
 import { CharacterSheet } from "@/components/character-sheet";
+import { DeleteButton } from "@/components/sheet/delete-button";
+import { PdfButton } from "@/components/sheet/pdf-button";
 import { ShareButton } from "@/components/sheet/share-button";
 import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import type { Character } from "@/lib/character";
 import { characterStore } from "@/lib/character-store";
+import { newDrafts } from "@/lib/new-character";
 import { isPulp } from "@/lib/pulp";
 import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
 
@@ -55,6 +59,7 @@ function SharedSheet({ hash }: { hash: string }) {
 }
 
 function OwnSheet({ slug }: { slug: string }) {
+  const navigate = useNavigate();
   // Bumped after a reset so the sheet and the button reload.
   const [version, setVersion] = useState(0);
   // The last save from this page, shown without reloading the sheet.
@@ -86,6 +91,12 @@ function OwnSheet({ slug }: { slug: string }) {
     await characterStore.reset(slug);
     setSaved(null);
     setVersion((n) => n + 1);
+  }
+
+  async function remove() {
+    await characterStore.reset(slug);
+    await newDrafts.forget(slug);
+    await navigate(routes.investigators, { replace: true });
   }
 
   if (character.status === "loading") {
@@ -130,6 +141,8 @@ function OwnSheet({ slug }: { slug: string }) {
               character={shown}
               changed={changed}
             />
+            <PdfButton className="h-12 px-5 print:hidden" />
+            {madeHere && <DeleteButton name={shown.name} onDelete={remove} />}
           </>
         }
         actions={

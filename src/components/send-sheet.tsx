@@ -1,9 +1,7 @@
-import { FilePdfIcon } from "@phosphor-icons/react";
-
 import { CharacterSheet } from "@/components/character-sheet";
 import { Lead, LeadLine } from "@/components/lead";
+import { PdfButton } from "@/components/sheet/pdf-button";
 import { ShareButton } from "@/components/sheet/share-button";
-import { Button } from "@/components/ui/button";
 import type { Character } from "@/lib/character";
 
 /**
@@ -21,10 +19,7 @@ export function SendSheet({ character }: { character: Character }) {
           </LeadLine>
         </Lead>
         <div className="flex w-full max-w-xs flex-col gap-2">
-          <Button variant="accent" onClick={() => window.print()}>
-            <FilePdfIcon data-icon="inline-start" weight="bold" />
-            Zapisz jako PDF
-          </Button>
+          <PdfButton variant="accent" />
           <ShareButton character={character} changed />
         </div>
       </div>

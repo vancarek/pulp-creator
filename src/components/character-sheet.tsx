@@ -148,7 +148,9 @@ export function CharacterSheet({
         </TabsContent>
       </div>
       {/* On a phone these close the sheet instead. */}
-      <div className="flex flex-col pt-3 empty:hidden lg:hidden">{below}</div>
+      <div className="flex flex-wrap justify-center gap-2 pt-3 *:flex-auto empty:hidden sm:*:flex-none lg:hidden">
+        {below}
+      </div>
       <SheetFooter className="lg:hidden">{actions}</SheetFooter>
     </Tabs>
   );

@@ -309,6 +309,8 @@ describe("a saved hero", () => {
     expect((await drafts.hero("nowa-1"))?.name).toBe(hero.name);
     await drafts.keep(changed);
     expect(await drafts.correction("nowa-1")).toBeNull();
+    await drafts.forget("nowa-1");
+    expect(await drafts.hero("nowa-1")).toBeNull();
     expect(run(emptyDraft(), { type: "restart", to: hero })).toBe(hero);
   });
 });

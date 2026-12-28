@@ -389,6 +389,11 @@ export function createNewDrafts(storage: KeyValueStore) {
       await storage.set(heroKey(draft.slug), { ...draft, step: 0 });
       await storage.delete(correctionKey(draft.slug));
     },
+    /** The hero is deleted, and their choices with them. */
+    async forget(slug: string): Promise<void> {
+      await storage.delete(heroKey(slug));
+      await storage.delete(correctionKey(slug));
+    },
   };
 }
 

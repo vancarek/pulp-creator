@@ -64,6 +64,11 @@ test("the second page of the sheet is a tab", async ({ page }) => {
 
 test("printing includes both pages of the sheet", async ({ page }) => {
   await openCharacter(page, "przyklad");
+  await expect(
+    page.getByRole("button", { name: "Zapisz jako PDF" }),
+  ).toBeVisible();
+  // The keeper's own character is not the player's to delete.
+  await expect(page.getByRole("button", { name: "Usuń" })).toHaveCount(0);
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("heading", { name: "Cechy" })).toBeVisible();
   await expect(
