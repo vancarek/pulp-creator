@@ -34,17 +34,19 @@ export function StepBonus({ state, dispatch }: StepProps) {
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
       <PointsLeft left={left} />
-      <Card className="[--frame:var(--navy)]">
+      {/* The rows reach the frame, so the card adds no room of its own. */}
+      <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>
-        <CardContent>
-          <ul className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="px-0">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
             {skills.map((skill) => {
               const bonus = state.bonus[skill.id] ?? 0;
               const def = findSkill(skill.id);
               const base = def
                 ? skillBase(def, state.character.characteristics)
                 : 0;
-              const value = sheetValue(state, skill.id) + bonus;
+              const own = sheetValue(state, skill.id);
+              const value = own + bonus;
               const set = (points: number) =>
                 dispatch({ type: "bonus", id: skill.id, points });
               const step = (by: number) => (
@@ -62,7 +64,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
               return (
                 <li
                   key={skill.id}
-                  className="flex flex-col gap-1.5 px-2 py-2 even:bg-navy/10"
+                  className="flex flex-col gap-2.5 px-4 py-4 even:bg-navy/10"
                 >
                   <p className="flex items-baseline justify-between gap-2">
                     <span className="pulp-label min-w-0 text-lg leading-tight">
@@ -71,12 +73,22 @@ export function StepBonus({ state, dispatch }: StepProps) {
                         ({printedBase(def, base)})
                       </span>
                     </span>
-                    {bonus > 0 && (
-                      <span className="pulp-label text-lg text-pulp-red">
-                        +{bonus}
-                      </span>
-                    )}
+                    {/* Its room is kept, so nothing moves when it shows. */}
+                    <span className="pulp-label w-12 shrink-0 text-right text-lg text-pulp-red">
+                      {bonus > 0 && `+${bonus}`}
+                    </span>
                   </p>
+                  {/* What the sheet says and what is added, out of 100. */}
+                  <div
+                    aria-hidden="true"
+                    className="flex h-2 overflow-hidden rounded-full bg-navy/20"
+                  >
+                    <span className="bg-navy" style={{ width: `${own}%` }} />
+                    <span
+                      className="bg-pulp-red transition-[width]"
+                      style={{ width: `${bonus}%` }}
+                    />
+                  </div>
                   <div className="flex items-center justify-between gap-2">
                     {step(-5)}
                     {step(-1)}

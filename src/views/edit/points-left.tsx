@@ -7,7 +7,8 @@ export function PointsLeft({ left }: { left: number }) {
     <section
       aria-label="Pozostało"
       aria-live="polite"
-      className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex flex-col gap-2 rounded-xl bg-navy px-4 py-3 text-chrome-foreground"
+      // Edge to edge like the stepper above it, its content in the same column.
+      className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] full-bleed flex flex-col gap-2 bg-navy py-3 text-chrome-foreground"
     >
       <p className="flex items-center justify-between gap-3">
         <span className="pulp-halo font-display text-3xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
