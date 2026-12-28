@@ -1,17 +1,20 @@
 import { Lead } from "@/components/lead";
 import { PortraitUpload } from "@/components/sheet/portrait-upload";
+import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
 import { toEditorState } from "@/lib/new-character";
 import { ARCHETYPES } from "@/lib/rules/archetypes";
 
 import { SpecializationDialog } from "../edit/specialization-dialog";
-import { TextField } from "./fields";
+import { SelectField, TextField } from "./fields";
 import type { DraftStepProps } from "./step-props";
 
 // The archetype comes later, so every occupation any of them names is offered.
 const OCCUPATIONS = [...new Set(ARCHETYPES.flatMap((a) => a.occupations))].sort(
   (a, b) => a.localeCompare(b, "pl"),
 );
+
+const SEXES = ["Mężczyzna", "Kobieta"];
 
 export function StepIdentity({ draft, dispatch }: DraftStepProps) {
   const set = (patch: Partial<typeof draft>) =>
@@ -20,7 +23,9 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
-        Zacznij od góry karty: <b>kim jesteś</b> w 1937 roku.
+        Jest rok 1937. Świat pędzi ku katastrofie, a w mroku budzi się coś
+        znacznie starszego niż wojna. <b>Kim jesteś</b>, zanim wciągnie cię ta
+        historia?
       </Lead>
       <Card className="gap-0 overflow-hidden py-0">
         <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic">
@@ -28,12 +33,18 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
         </div>
         {/* On a computer the face stands beside the particulars. */}
         <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="flex flex-col items-center gap-2 bg-pulp-red p-4 lg:justify-center">
+          {/* The "Świeża krew" card's look, behind the face. */}
+          <div className="relative isolate flex flex-col items-center overflow-hidden bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))] p-4 lg:justify-center">
+            <Sunburst
+              x="50%"
+              y="50%"
+              className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)]"
+            />
             <PortraitUpload
+              optional
               character={toEditorState(draft).character}
               onChange={async (portrait) => set({ portrait })}
             />
-            <p className="pulp-label text-card">Portret (opcjonalnie)</p>
           </div>
           <div className="grid grid-cols-2 content-start gap-3 p-4">
             <div className="col-span-2">
@@ -62,8 +73,10 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
                 set({ age: Number(age.replace(/\D/g, "").slice(0, 3)) })
               }
             />
-            <TextField
+            <SelectField
               label="Płeć"
+              placeholder="Wybierz"
+              options={SEXES}
               value={draft.sex}
               onValue={(sex) => set({ sex })}
             />

@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 
 const Select = SelectPrimitive.Root;
 
+const SelectLabel = SelectPrimitive.Label;
+
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
@@ -86,4 +88,11 @@ function SelectItem({
   );
 }
 
-export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue };
+export {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+};

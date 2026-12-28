@@ -91,7 +91,8 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await page.getByLabel("Inna profesja").fill("Pilotka pocztowa");
   await page.getByRole("button", { name: "Dodaj", exact: true }).click();
   await page.getByLabel("Wiek").fill("42");
-  await page.getByLabel("Płeć").fill("Kobieta");
+  await page.getByLabel("Płeć").click();
+  await page.getByRole("option", { name: "Kobieta" }).click();
   await page.getByLabel("Miejsce zamieszkania").fill("Arkham");
   await page.getByLabel("Miejsce urodzenia").fill("Kraków");
   await next(page);
