@@ -6,6 +6,9 @@ const next = (page: Page) =>
   page.getByRole("button", { name: /^(Dalej|Pomiń)$/ }).click();
 
 test("a new hero, from the metric to the saved sheet", async ({ page }) => {
+  // Over a hundred taps through eleven steps: too long for the usual limit on
+  // the slowest browser.
+  test.slow();
   await page.goto("app/nowa");
 
   // 1. Who they are.
