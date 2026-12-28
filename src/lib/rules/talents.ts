@@ -39,7 +39,10 @@ const t = (
   name,
   category,
   roll,
-  summary,
+  // The group's reading of the rule, said wherever a bonus die is given.
+  summary: /premiow/i.test(summary)
+    ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności.`
+    : summary,
 });
 
 export const TALENTS: TalentDef[] = [

@@ -3,7 +3,6 @@ import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { TALENT_SLOTS } from "@/lib/character-editor";
 import { findArchetype } from "@/lib/rules/archetypes";
-import { cocHp, pulpHp } from "@/lib/rules/derived";
 import { TALENT_CATEGORIES, TALENTS } from "@/lib/rules/talents";
 
 import type { StepProps } from "./editor-props";
@@ -55,18 +54,6 @@ export function StepTalents({ state, dispatch }: StepProps) {
           </section>
         );
       })}
-      <div className="flex flex-col items-center gap-1 rounded-xl border-[5px] border-navy bg-card p-4 text-center">
-        <h2 className="pulp-heading text-2xl">Punkty Wytrzymałości</h2>
-        <p className="font-display text-4xl font-bold">
-          {pulpHp(character.characteristics)}{" "}
-          <span className="text-lg font-medium">
-            (w Zewie {cocHp(character.characteristics)})
-          </span>
-        </p>
-        <p className="text-lg leading-snug font-medium">
-          W Pulp liczone jako (KON+BC)/5, przeliczają się same.
-        </p>
-      </div>
     </div>
   );
 }
