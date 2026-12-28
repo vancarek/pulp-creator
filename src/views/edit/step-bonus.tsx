@@ -25,7 +25,8 @@ export function StepBonus({ state, dispatch }: StepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        Archetyp daje {ARCHETYPE_POINTS} punktów na swoje umiejętności.
+        Archetyp daje {ARCHETYPE_POINTS} punktów do rozdania na przypisane do
+        niego umiejętności.
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
       <div
