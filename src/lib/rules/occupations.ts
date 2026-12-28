@@ -21,7 +21,10 @@ export type OccupationDef = {
    * it is WYK×4.
    */
   points: CharacteristicKey[];
-  /** From and to, for Majętność; none for an occupation off the list. */
+  /**
+   * From and to, for Majętność, which the Game Master gives; none for an
+   * occupation off the list.
+   */
   credit?: [number, number];
   slots: Slot[];
 };

@@ -23,6 +23,7 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(can).toContainText("WYK×4");
   await expect(can.getByRole("listitem")).toHaveCount(8);
   await expect(can).toContainText("Wycena");
+  await expect(can).not.toContainText("Majętność");
   await accept.click();
   await page.getByLabel("Wiek").fill("29");
   await next(page);
@@ -57,10 +58,8 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     .getByRole("button", { name: "Wybierz" })
     .click();
   await page.getByRole("button", { name: "Język Obcy (grecki)" }).click();
-  // Majętność is given at the table.
-  await expect(
-    page.getByRole("button", { name: "Majętność: dodaj 5" }),
-  ).toHaveCount(0);
+  // Majętność is given at the table, so the creator doesn't show it.
+  await expect(page.getByText("Majętność")).toHaveCount(0);
   await raise(page, "Archeologia", 20);
   await raise(page, "Język Obcy (grecki)", 100);
   await raise(page, "Historia", 100);
@@ -70,6 +69,7 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
 
   // 4. The hobby's 70×2, on anything. The choices survive a reload.
   await expect(points).toContainText("Pozostało140");
+  await expect(page.getByText("Majętność")).toHaveCount(0);
   await raise(page, "Prawo", 80);
   await raise(page, "Okultyzm", 60);
   await expect(points).toContainText("Pozostało0");

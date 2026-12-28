@@ -3,12 +3,7 @@ import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 import { Lead, LeadLine } from "@/components/lead";
 import { Button } from "@/components/ui/button";
 import { specializationId } from "@/lib/conversion";
-import {
-  draftBase,
-  GIVEN_IN_PLAY,
-  skillBudget,
-  skillPointsLeft,
-} from "@/lib/new-character";
+import { draftBase, skillBudget, skillPointsLeft } from "@/lib/new-character";
 import { findSkill, SKILLS } from "@/lib/rules/skills";
 import { PLAIN_FOR_ALL, SPECIALIZATIONS } from "@/lib/rules/specializations";
 
@@ -34,8 +29,12 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
 
   const rows = [
     // A bare "Nauka" is not a skill to raise; plain survival is.
+    // Majętność is the Game Master's to give, so it isn't here at all.
     ...SKILLS.filter(
-      (s) => !s.talent && (!s.specialization || s.id === PLAIN_FOR_ALL),
+      (s) =>
+        !s.talent &&
+        s.id !== "majetnosc" &&
+        (!s.specialization || s.id === PLAIN_FOR_ALL),
     ).map((s) => ({ id: s.id, name: s.name, group: s.name, baseId: null })),
     ...draft.specials
       .filter((s) => !findSkill(s.id)?.talent)
@@ -96,12 +95,12 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
           }
           const work = draft.work[id] ?? 0;
           const base = draftBase(draft, id) + work;
-          if (GIVEN_IN_PLAY.includes(id)) {
+          // The Mythos is learnt in play, never bought.
+          if (id === "mity-cthulhu") {
             return (
               <LockedRow
                 key={id}
                 name={name}
-                note={id === "majetnosc" && "Nadamy na sesji"}
                 value={base + (draft.spent[id] ?? 0)}
                 className={stripe}
               />

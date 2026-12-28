@@ -45,14 +45,11 @@ export function SkillList<Row>({
   );
 }
 
-/** A skill's name, the same in every kind of line, and what is said under it. */
-export function SkillName({ name, note }: { name: string; note?: ReactNode }) {
+/** A skill's name, the same in every kind of line. */
+export function SkillName({ name }: { name: string }) {
   return (
     <span className="pulp-label min-w-0 flex-1 text-lg leading-tight lg:text-base">
       {name}
-      {note && (
-        <span className="block text-sm text-muted-foreground">{note}</span>
-      )}
     </span>
   );
 }
@@ -60,12 +57,10 @@ export function SkillName({ name, note }: { name: string; note?: ReactNode }) {
 /** A skill no points go into: its value alone, under the others' values. */
 export function LockedRow({
   name,
-  note,
   value,
   className,
 }: {
   name: string;
-  note?: ReactNode;
   value: number;
   className?: string;
 }) {
@@ -76,7 +71,7 @@ export function LockedRow({
         className,
       )}
     >
-      <SkillName name={name} note={note} />
+      <SkillName name={name} />
       <span className="flex justify-center lg:w-56">
         <ValueBox
           value={value}

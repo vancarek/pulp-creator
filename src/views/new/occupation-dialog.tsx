@@ -154,7 +154,7 @@ function Breakable({ name }: { name: string }) {
 
 function Details({ name }: { name: string }) {
   const occupation = findOccupation(name);
-  const { credit, slots } = occupation;
+  const { slots } = occupation;
   // "Dowolna umiejętność" two or three times over is one line.
   const lines = new Map<string, { hint?: string; count: number }>();
   for (const slot of slots) {
@@ -162,23 +162,15 @@ function Details({ name }: { name: string }) {
     const count = (lines.get(prompt)?.count ?? 0) + 1;
     lines.set(prompt, { hint: slotHint(slot), count });
   }
-  const facts = [
-    ["Punkty", pointsFormula(occupation)],
-    ["Majętność", credit ? `${credit[0]}–${credit[1]}` : "z Mistrzem Gry"],
-  ];
   return (
     <>
       <h3 className="pulp-label text-xl leading-tight break-words text-navy sm:text-2xl">
         <Breakable name={name} />
       </h3>
-      <dl className="mt-2 flex flex-col gap-1">
-        {facts.map(([term, fact]) => (
-          <div key={term} className="flex flex-wrap gap-x-2 leading-tight">
-            <dt className="pulp-label text-muted-foreground">{term}</dt>
-            <dd className="font-semibold">{fact}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="mt-2 flex flex-wrap gap-x-2 leading-tight">
+        <span className="pulp-label text-muted-foreground">Punkty</span>
+        <span className="font-semibold">{pointsFormula(occupation)}</span>
+      </p>
       <h4 className="pulp-label mt-4 border-b-2 border-navy pb-1 text-navy uppercase">
         Umiejętności
       </h4>

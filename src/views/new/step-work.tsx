@@ -19,7 +19,7 @@ import {
 
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { PointsCounter } from "./points-counter";
-import { LockedRow, PickRow, SkillList } from "./skill-list";
+import { PickRow, SkillList } from "./skill-list";
 import { SkillRow } from "./skill-row";
 import type { DraftStepProps } from "./step-props";
 
@@ -29,7 +29,6 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
   const { credit } = occupation;
   const left = skillPointsLeft(draft, "work");
   const { points, formula } = skillBudget(draft, "work");
-  const rows: (JobSkill | null)[] = [null, ...jobSkills(draft)];
 
   function pick({ slot, options }: JobSkill, name: string) {
     const known = options.find((o) => o.label === name);
@@ -87,24 +86,8 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
         <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
         Resetuj punkty
       </Button>
-      <SkillList title="Umiejętności" rows={rows}>
+      <SkillList title="Umiejętności" rows={jobSkills(draft)}>
         {(job, stripe) => {
-          // Majętność is given at the table: here is just what to expect.
-          if (!job) {
-            return (
-              <LockedRow
-                key="majetnosc"
-                name="Majętność"
-                note={
-                  credit
-                    ? `Nadamy na sesji: ${credit[0]}–${credit[1]}`
-                    : "Nadamy na sesji"
-                }
-                value={draftBase(draft, "majetnosc")}
-                className={stripe}
-              />
-            );
-          }
           if (job.skill) return row(job, job.skill, stripe);
           const slot = occupation.slots[job.slot];
           const prompt = slotPrompt(slot);
