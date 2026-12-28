@@ -36,8 +36,8 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
 
   // 2. Its core characteristic goes up to 90 by itself.
   await expect(
-    page.getByRole("button", { name: /Kondycja.*w Pulp: 90/ }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("region", { name: "Twoja cecha główna" }),
+  ).toContainText(/Kondycja.*90/);
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 3. The archetype's 100 points.

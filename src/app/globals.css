@@ -318,6 +318,19 @@
     }
   }
 
+  /* A bar's part filling from its left end. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pulp-grow {
+      transform-origin: left;
+      animation: pulp-grow 700ms ease-out both;
+    }
+  }
+  @keyframes pulp-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
   /* A solid cream edge around a title, shown by setting --halo. Stacked
      shadows rather than a text stroke, which leaves specks inside letters. */
   .pulp-halo {

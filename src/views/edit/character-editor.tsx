@@ -127,10 +127,10 @@ export function CharacterEditor({
       <div className="sticky top-0 z-10 full-bleed -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome pb-1 text-chrome-foreground">
         <h1 className="sr-only">Czas na Pulp!</h1>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="pulp-label text-xl leading-tight whitespace-nowrap">
+          <h2 className="pulp-label text-xl leading-tight font-semibold whitespace-nowrap">
             {todo}
           </h2>
-          <p className="text-base leading-tight font-medium whitespace-nowrap">
+          <p className="font-display text-xl leading-tight font-normal whitespace-nowrap">
             Krok {step + 1} z {STEPS.length}
           </p>
         </div>

@@ -1,77 +1,106 @@
-import { Lead } from "@/components/lead";
-import { CheckIcon } from "@phosphor-icons/react";
+import { useState } from "react";
 
-import { PosterHead } from "@/components/poster-head";
+import { Lead } from "@/components/lead";
 import { PULP_CORE_VALUE } from "@/lib/conversion";
-import { posterPanel } from "@/lib/poster-panel";
 import { findArchetype } from "@/lib/rules/archetypes";
-import { characteristicName } from "@/lib/rules/characteristics";
+import {
+  CHARACTERISTICS,
+  characteristicName,
+} from "@/lib/rules/characteristics";
+import { coreNames } from "@/lib/rules/core-names";
 import { cn } from "@/lib/utils";
 
+import { CoreResult } from "./core-result";
 import type { StepProps } from "./editor-props";
 
 export function StepCharacteristics({ state, dispatch }: StepProps) {
   const { character, original } = state;
+  const [tapped, setTapped] = useState(false);
   const archetype = findArchetype(character.archetypeId);
 
   if (!archetype) {
     return <Lead>Najpierw wybierz archetyp w kroku 1.</Lead>;
   }
 
-  const choice = archetype.coreOptions.length > 1;
+  const options = archetype.coreOptions;
+  const choice = options.length > 1;
+  const core = choice
+    ? options.find((key) => key === character.coreCharacteristic)
+    : options[0];
+
   return (
     <div className="flex flex-col gap-4">
-      <Lead>
-        {archetype.name}:{" "}
-        {choice ? "wybierz cechę główną" : "cecha główna jest jedna"}. W Pulp
-        rośnie do {PULP_CORE_VALUE}, wyższa zostaje bez zmian.
-      </Lead>
-      <div
-        className="grid gap-3 sm:grid-cols-2"
-        role="group"
-        aria-label="Cecha główna"
-      >
-        {archetype.coreOptions.map((key) => {
-          const picked = character.coreCharacteristic === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={picked}
-              onClick={() =>
-                dispatch({
-                  type: "field",
-                  patch: { coreCharacteristic: key },
-                })
-              }
-              className={cn(
-                posterPanel(picked),
-                "flex flex-col outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              )}
-            >
-              <PosterHead
-                picked={picked}
-                title={characteristicName(key)}
-                pill={`na karcie Zewu: ${original[key]}`}
-              />
-              <span className="flex w-full flex-col items-center gap-1 p-3">
-                <span className="font-display text-3xl font-bold">
-                  w Pulp: {Math.max(original[key], PULP_CORE_VALUE)}
-                </span>
-                <span
-                  className={cn(
-                    "pulp-label flex items-center gap-1 text-xl text-navy uppercase",
-                    !picked && "invisible",
-                  )}
-                >
-                  <CheckIcon weight="bold" />
-                  Wybrana
-                </span>
-              </span>
-            </button>
-          );
-        })}
+      <div className="flex flex-col items-start gap-3 px-1 pt-2">
+        <h3 className="pulp-halo font-display text-4xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
+          {archetype.name}
+        </h3>
+        <p className="pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase ring-4 ring-card">
+          {coreNames(archetype)}
+        </p>
       </div>
+      <Lead className="text-left">
+        {archetype.name}{" "}
+        {choice
+          ? `ma do wyboru dwie cechy główne. Wybrana rośnie w Pulp do ${PULP_CORE_VALUE}.`
+          : `ma jedną cechę główną. W Pulp rośnie do ${PULP_CORE_VALUE}.`}{" "}
+        Jeśli masz w niej więcej, zostaje bez zmian.
+      </Lead>
+      {choice && (
+        <>
+          <p className="pulp-label text-lg text-navy uppercase">
+            Dotknij cechy na karcie
+          </p>
+          {/* Laid out as on the sheet; only the archetype's two answer. */}
+          <div
+            className="grid grid-cols-2 gap-x-4 gap-y-3 border-2 border-pulp-red bg-card p-4 md:grid-cols-3"
+            role="group"
+            aria-label="Cecha główna"
+          >
+            {CHARACTERISTICS.map(({ key }) => {
+              const open = options.includes(key);
+              const picked = key === core;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={!open}
+                  aria-label={`${characteristicName(key)}: ${original[key]}`}
+                  aria-pressed={open ? picked : undefined}
+                  onClick={() => {
+                    setTapped(true);
+                    dispatch({
+                      type: "field",
+                      patch: { coreCharacteristic: key },
+                    });
+                  }}
+                  className="flex items-center gap-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-35"
+                >
+                  <span className="pulp-heading w-16 shrink-0 text-3xl font-bold">
+                    {key}
+                  </span>
+                  <span
+                    className={cn(
+                      "grid h-14 w-16 place-items-center rounded-tr-lg border-2 border-pulp-red bg-card font-display text-3xl font-bold tabular-nums",
+                      open && "border-4 border-navy",
+                      picked && "border-pulp-red bg-pulp-red text-card",
+                    )}
+                  >
+                    {original[key]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      {core && (
+        <CoreResult
+          key={core}
+          name={characteristicName(core)}
+          was={original[core]}
+          reveal={tapped}
+        />
+      )}
     </div>
   );
 }
