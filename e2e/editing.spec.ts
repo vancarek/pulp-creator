@@ -163,6 +163,14 @@ test("the points, or the whole upgrade, can be started over", async ({
   await next.click();
 
   await expect(clear).toBeDisabled();
+  const reset = page.getByRole("button", { name: "Resetuj punkty" });
+  await expect(reset).toBeDisabled();
+  await page
+    .getByRole("button", { name: /: dodaj 5$/ })
+    .first()
+    .click();
+  await reset.click();
+  await expect(reset).toBeDisabled();
   await page
     .getByRole("button", { name: /: dodaj 5$/ })
     .first()

@@ -122,6 +122,16 @@ export function StepBonus({ state, dispatch }: StepProps) {
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
       <PointsLeft left={left} />
+      {/* Every skill's points at once; in sight even with nothing to take back. */}
+      <Button
+        variant="outline"
+        className="h-11 self-center text-base"
+        disabled={left === ARCHETYPE_POINTS}
+        onClick={() => dispatch({ type: "clear", part: "bonus" })}
+      >
+        <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+        Resetuj punkty
+      </Button>
       {/* The rows reach the frame, so the card adds no room of its own. */}
       <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>
