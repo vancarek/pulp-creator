@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-import { expectCharacteristic, openCharacter, section, stored } from "./utils";
+import {
+  expectCharacteristic,
+  next,
+  openCharacter,
+  pickTalent,
+  raise,
+  section,
+  stored,
+} from "./utils";
 
 test("an uploaded portrait shows on the sheet until removed", async ({
   page,
@@ -325,6 +333,35 @@ test("a veteran changes only the optional things, and can take them back", async
   await expect(page.getByLabel("Broń", { exact: true })).toHaveCount(0);
   await expect(page.getByLabel("Gotówka")).toHaveValue("125$ + 155$");
   await expect(restore).toBeDisabled();
+});
+
+test("an upgrade begun waits while the optional things are saved", async ({
+  page,
+}) => {
+  await openCharacter(page, "harvey-smith");
+  await page.getByRole("link", { name: "Czas na Pulp!" }).click();
+  await page.getByRole("button", { name: "Wybierz: Uczony" }).click();
+  await next(page);
+  await next(page);
+  await pickTalent(page, "Fizyczne", "Twardziel");
+  await pickTalent(page, "Bojowe", "Celne Oko");
+  await next(page);
+  await raise(page, "Okultyzm", 25);
+
+  await page.getByRole("button", { name: "4 Opcjonalne" }).click();
+  await page.getByLabel("Gotówka").fill("7$");
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
+  await expect(page).toHaveURL(/\/p\/harvey-smith$/);
+  // The sheet is the old one still, with the new cash.
+  await expectCharacteristic(page, "WYK", 80);
+  await page.getByRole("tab", { name: "Historia" }).click();
+  await expect(section(page, "Gotówka i Dobytek")).toContainText("7$");
+
+  await page.getByRole("link", { name: "Czas na Pulp!" }).click();
+  await expect(page.getByText("Krok 8 z 9")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało75",
+  );
 });
 
 test("a veteran's pencils open the steps that change the sheet", async ({

@@ -104,6 +104,8 @@ const CharacterSchema = v.object({
   characteristics: CharacteristicsSchema,
   /** The core characteristic's value from before the Pulp upgrade. */
   coreOriginal: v.optional(valueSchema),
+  /** The skills that raise lifted to their new base, by id: their values before. */
+  skillOriginals: v.optional(v.record(v.string(), valueSchema)),
   luck: valueSchema,
   /** Current values; when missing, the starting values apply. */
   currentHp: v.optional(valueSchema),

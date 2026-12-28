@@ -154,7 +154,7 @@ export function PosterCard({
           >
             <h2
               className={cn(
-                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] lit:[--halo:var(--card)]",
+                "pulp-heading pulp-halo leading-none text-balance wrap-anywhere text-[var(--frame)] lit:[--halo:var(--card)]",
                 row ? "text-3xl tracking-normal lg:text-5xl" : "text-4xl",
               )}
             >

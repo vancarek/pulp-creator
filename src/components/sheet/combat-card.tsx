@@ -67,7 +67,7 @@ export function CombatCard({
             <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
               {weapons.map((weapon) => (
                 <div key={weapon.name + weapon.damage}>
-                  <h3 className="pulp-label border-b border-navy/70 text-lg">
+                  <h3 className="pulp-label border-b border-navy/70 text-lg wrap-anywhere">
                     {weapon.name}
                   </h3>
                   <dl className="grid grid-cols-3 gap-x-2 gap-y-1 pt-1 tabular-nums">
@@ -76,7 +76,7 @@ export function CombatCard({
                         <dt className="pulp-label text-sm text-navy italic">
                           {HEADERS[i + 1]}
                         </dt>
-                        <dd>{value}</dd>
+                        <dd className="wrap-anywhere">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -104,7 +104,10 @@ export function CombatCard({
                       key={weapon.name}
                       className="*:border-b *:border-navy/70 *:px-1 *:pt-1.5"
                     >
-                      <th scope="row" className="pulp-label">
+                      <th
+                        scope="row"
+                        className="pulp-label min-w-32 wrap-anywhere"
+                      >
                         {weapon.name}
                       </th>
                       {weaponValues(weapon).map((value, i) => (

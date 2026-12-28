@@ -6,6 +6,11 @@ import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import { findArchetype } from "@/lib/rules/archetypes";
+import { cn } from "@/lib/utils";
+
+/** Whether a part of the name would break mid-word at the usual size. */
+const hasLongWord = (name: string) =>
+  name.split(/[\s-]+/).some((word) => word.length > 15);
 
 export function IdentityCard({
   character,
@@ -43,19 +48,27 @@ export function IdentityCard({
         <Sunburst x="50%" y="40%" className="hidden fill-navy lg:block" />
         <PortraitUpload character={character} onChange={onPortraitChange} />
         <div className="flex min-w-0 flex-col items-start gap-2 lg:items-center">
-          <h1 className="pulp-heading pulp-halo text-4xl leading-tight tracking-normal [--halo:var(--card)] sm:text-5xl">
+          <h1
+            className={cn(
+              "pulp-heading pulp-halo leading-tight tracking-normal wrap-anywhere [--halo:var(--card)]",
+              hasLongWord(character.name)
+                ? "text-[1.65rem] sm:text-4xl"
+                : "text-4xl sm:text-5xl",
+            )}
+          >
             {character.name}
           </h1>
           {calling && (
             // Said again below, among the fields: here it's the name's caption.
-            <p className="pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase ring-4 ring-card">
+            <p className="pulp-label rounded-xl bg-navy px-3 py-1 wrap-anywhere text-chrome-foreground uppercase ring-4 ring-card">
               {calling}
             </p>
           )}
         </div>
       </div>
-      <div className="p-4">
-        <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="@container p-4">
+        {/* Three in a row only where the longest archetype fits with its pencil. */}
+        <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:@min-[29.5rem]:grid-cols-3">
           <LabeledValue large label="Profesja">
             {character.occupation}
           </LabeledValue>

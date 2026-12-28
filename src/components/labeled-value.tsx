@@ -14,14 +14,14 @@ export function LabeledValue({
   large?: boolean;
 }) {
   return (
-    <div className="flex min-w-0 flex-col border-b border-navy/60 pb-1">
+    <div className="flex min-w-0 flex-col border-b border-navy/60 pb-1 print:break-inside-avoid">
       <dt className={cn("pulp-label text-navy", large ? "text-lg" : "text-sm")}>
         {label}
       </dt>
       <dd // The large ones are read in full: a story runs to several lines.
         className={cn(
           "font-bold",
-          large ? "text-2xl whitespace-pre-line" : "truncate",
+          large ? "text-2xl wrap-anywhere whitespace-pre-line" : "truncate",
         )}
       >
         {children || "—"}

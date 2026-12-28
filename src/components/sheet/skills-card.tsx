@@ -22,7 +22,7 @@ export function SkillsCard({
   const shaded = (index: number, columns: number) =>
     shadedRow(index, skills.length, columns);
   return (
-    <Card className="[--frame:var(--navy)]">
+    <Card className="[--frame:var(--navy)] print:break-before-page">
       <SectionHeading
         band
         edit={editable && <EditLink of="Umiejętności" part="skills" />}
@@ -44,14 +44,14 @@ export function SkillsCard({
             <li
               key={skill.key}
               className={cn(
-                "flex items-center gap-2 px-2 py-1",
+                "flex items-center gap-2 px-2 py-1 print:break-inside-avoid",
                 shaded(index, 1) && "bg-navy/10",
                 shaded(index, 2) ? "sm:bg-navy/10" : "sm:bg-transparent",
                 shaded(index, 3) ? "lg:bg-navy/10" : "lg:bg-transparent",
                 shaded(index, 4) ? "xl:bg-navy/10" : "xl:bg-transparent",
               )}
             >
-              <span className="pulp-label min-w-0 flex-1 text-[0.95rem] leading-tight text-ink">
+              <span className="pulp-label min-w-0 flex-1 text-[0.95rem] leading-tight wrap-anywhere text-ink">
                 {skill.name}{" "}
                 <span className="text-muted-foreground">
                   ({skill.baseLabel})

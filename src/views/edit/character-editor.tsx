@@ -155,9 +155,12 @@ export function CharacterEditor({
       );
       const saved = await characterStore.save(card);
       await editorDrafts.clear(character.slug);
-      // The upgrade begun waits, on the sheet as it is now.
+      // The upgrade begun waits where it was left, on the sheet as it is now.
       if (!same(edited, card)) {
-        await editorDrafts.save(saved, { character: edited, step: 0 });
+        await editorDrafts.save(saved, {
+          character: edited,
+          step: furthest - PULP,
+        });
       }
     } else {
       await characterStore.save(edited);

@@ -37,7 +37,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "pulp-band flex items-center gap-3",
+        "pulp-band flex items-center gap-3 print:break-after-avoid",
         band &&
           "pulp-marble -mt-4 bg-[color-mix(in_oklab,var(--frame)_22%,var(--card))] px-4 py-3",
         // As much room on the left, so the title stays in the middle; a phone

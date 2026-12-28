@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Lead, LeadLine } from "@/components/lead";
 import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Sunburst } from "@/components/sunburst";
@@ -9,6 +11,33 @@ import { OccupationDialog } from "./occupation-dialog";
 import type { DraftStepProps } from "./step-props";
 
 const SEXES = ["Mężczyzna", "Kobieta"];
+
+/**
+ * The age in whole years. What is typed stays as it is until the field is left:
+ * dropping the dot of "12.5" on the way would make it 125.
+ */
+function AgeField({
+  age,
+  onAge,
+}: {
+  age: number;
+  onAge: (age: number) => void;
+}) {
+  const [typed, setTyped] = useState<string | null>(null);
+  return (
+    <TextField
+      label="Wiek"
+      inputMode="numeric"
+      value={typed ?? (age || "")}
+      onValue={(text) => {
+        const kept = text.replace(/[^\d.,-]/g, "").replace(/^(\d{3})\d+/, "$1");
+        setTyped(kept);
+        onAge(Number(/^\d*/.exec(kept)![0]));
+      }}
+      onBlur={() => setTyped(null)}
+    />
+  );
+}
 
 export function StepIdentity({ draft, dispatch }: DraftStepProps) {
   const set = (patch: Partial<typeof draft>) =>
@@ -58,14 +87,7 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
                 onPick={(occupation) => set({ occupation })}
               />
             </div>
-            <TextField
-              label="Wiek"
-              inputMode="numeric"
-              value={draft.age || ""}
-              onValue={(age) =>
-                set({ age: Number(age.replace(/\D/g, "").slice(0, 3)) })
-              }
-            />
+            <AgeField age={draft.age} onAge={(age) => set({ age })} />
             <SelectField
               label="Płeć"
               placeholder="Wybierz"

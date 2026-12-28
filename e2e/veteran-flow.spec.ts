@@ -141,6 +141,8 @@ const VETERANS: Veteran[] = [
       "Nauka (chemia)": 26,
       // The talent's ten, which also lower the most Sanity there can be.
       "Mity Cthulhu": 23,
+      // Its base is Wykształcenie, now 90.
+      "Język Ojczysty": 90,
     },
     sheet: {
       name: "Harvey Smith",

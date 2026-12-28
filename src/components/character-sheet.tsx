@@ -164,7 +164,7 @@ export function CharacterSheet({
           value="story"
           keepMounted
           className={cn(
-            "flex flex-col gap-4 data-ending-style:hidden print:mt-4",
+            "flex flex-col gap-4 data-ending-style:hidden",
             page === "story" && slide,
           )}
         >
@@ -173,7 +173,7 @@ export function CharacterSheet({
         </TabsContent>
       </div>
       {/* On a phone these close the sheet instead. */}
-      <div className="flex flex-wrap justify-center gap-2 pt-3 *:flex-auto empty:hidden sm:*:flex-none lg:hidden">
+      <div className="flex flex-wrap justify-center gap-2 pt-3 *:flex-auto empty:hidden sm:*:flex-none lg:hidden print:hidden">
         {below}
       </div>
       <SheetFooter className="lg:hidden">{actions}</SheetFooter>

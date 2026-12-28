@@ -25,7 +25,9 @@ export function LeadLine({
   bold?: boolean;
 }) {
   return (
-    <span className={cn("block text-balance", bold && "font-bold")}>
+    <span
+      className={cn("block text-balance wrap-anywhere", bold && "font-bold")}
+    >
       {children}
     </span>
   );
