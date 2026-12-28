@@ -18,9 +18,11 @@ const PATH = Array.from(
 ).join("");
 
 /**
- * A sunburst behind its parent's content, centred at `x`, `y` (pixels or a percentage).
- * Drawn as SVG because a CSS conic gradient leaves jagged edges. The parent
- * needs `relative isolate overflow-hidden`; colour it with `fill-*`.
+ * A sunburst behind its parent's content, centred at `x`, `y` (pixels or a
+ * percentage). Drawn as SVG because a CSS conic gradient leaves jagged edges.
+ * What turns is the drawing's own box: a path animated inside an SVG loses
+ * pieces of itself on wide cards in some browsers. The parent needs
+ * `relative isolate overflow-hidden`; colour it with `fill-*`.
  */
 export function Sunburst({
   x,
@@ -32,16 +34,25 @@ export function Sunburst({
   className?: string;
 }) {
   return (
-    <svg
+    <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 -z-10 size-full",
+        "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
         className,
       )}
     >
-      <svg x={x} y={y} overflow="visible">
-        <path d={PATH} className="pulp-spin" />
-      </svg>
-    </svg>
+      {/* A size of no size, on the centre: the drawing hangs around it. */}
+      <span className="absolute size-0" style={{ left: x, top: y }}>
+        <svg
+          width={RADIUS * 2}
+          height={RADIUS * 2}
+          viewBox={`${-RADIUS} ${-RADIUS} ${RADIUS * 2} ${RADIUS * 2}`}
+          className="pulp-spin absolute max-w-none"
+          style={{ left: -RADIUS, top: -RADIUS }}
+        >
+          <path d={PATH} />
+        </svg>
+      </span>
+    </span>
   );
 }

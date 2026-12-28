@@ -26,11 +26,12 @@ export function IdentityCard({
         1937
       </div>
       {/* The poster cards' hover look, always on behind the face and name. */}
-      <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center">
+      <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center lg:flex-1 lg:flex-col lg:justify-center lg:gap-5 lg:text-center">
         {/* Centred on the portrait. */}
-        <Sunburst x={88} y={104} className="fill-navy" />
+        <Sunburst x={88} y={104} className="fill-navy lg:hidden" />
+        <Sunburst x="50%" y="40%" className="hidden fill-navy lg:block" />
         <PortraitUpload character={character} onChange={onPortraitChange} />
-        <div className="flex min-w-0 flex-col items-start gap-2">
+        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-center">
           <h1 className="pulp-heading pulp-halo text-4xl leading-tight tracking-normal [--halo:var(--card)] sm:text-5xl">
             {character.name}
           </h1>

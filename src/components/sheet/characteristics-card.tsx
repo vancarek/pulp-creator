@@ -34,7 +34,10 @@ export function CharacteristicsCard({
                 <ValueBox
                   value={character.characteristics[key]}
                   size="lg"
-                  className={cn(core && "border-navy ring-2 ring-navy/40")}
+                  // As the editor shows the picked one.
+                  className={cn(
+                    core && "border-4 border-navy bg-navy text-card",
+                  )}
                 />
                 {core && (
                   <span className="pulp-label text-xs leading-none text-navy uppercase">
@@ -45,8 +48,9 @@ export function CharacteristicsCard({
             </div>
           );
         })}
-        <div className="flex items-center gap-2">
-          <span className={statLabel}>Ruch</span>
+        {/* Level with its neighbours, however tall the row is with a tag. */}
+        <div className="flex items-start gap-2">
+          <span className={cn(statLabel, "leading-[3.5rem]")}>Ruch</span>
           <span className="grid h-14 w-16 place-items-center rounded-2xl border-2 border-[var(--frame)] bg-card font-display text-3xl font-bold">
             {derived.move}
           </span>
