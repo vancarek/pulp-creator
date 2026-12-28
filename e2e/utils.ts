@@ -71,8 +71,9 @@ export async function expectSheet(page: Page, sheet: ExpectedSheet) {
   await expect(page.getByText(sheet.calling, { exact: true })).toBeVisible();
   for (const [key, value] of Object.entries(sheet.characteristics)) {
     await expect(
-      section(page, "Cechy").getByText(key, { exact: true }).locator(".."),
-    ).toHaveText(`${key}${value}`);
+      section(page, "Cechy").getByText(key, { exact: true }).locator("../.."),
+      // The full name in between shows on a computer only.
+    ).toHaveText(new RegExp(`^${key}\\D*${value}$`));
   }
   await expect(section(page, "Cechy")).toContainText(`Ruch${sheet.move}`);
   const points = section(page, "Punkty");

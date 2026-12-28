@@ -25,7 +25,8 @@ export function UpgradeAlert() {
         <span className="text-[length:min(1.125rem,7.6cqw)] leading-snug font-medium whitespace-nowrap lg:text-lg">
           Ta karta ma jeszcze stare statystyki.
         </span>
-        <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap">
+        {/* The logo's navy letters would sink into the navy: light ones here. */}
+        <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap text-card">
           <b>C</b>zas <b>n</b>a <b>P</b>ulp?
         </span>
       </span>
