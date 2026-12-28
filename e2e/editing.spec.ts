@@ -45,6 +45,11 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await expect(points).toContainText("Pozostało90");
+  // One skill's points can be taken back on their own.
+  await page.getByRole("button", { name: "Historia: reset" }).click();
+  await expect(points).toContainText("Pozostało100");
+  await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
+  await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   // No saving until every point is spent.
   await expect(page.getByRole("button", { name: "Zapisz" })).toHaveCount(0);
   for (let i = 0; i < 18; i++) {
@@ -139,6 +144,10 @@ test("a step, or the whole upgrade, can be started over", async ({ page }) => {
   const next = page.getByRole("button", { name: "Dalej" });
   const pick = page.getByRole("button", { name: "Wybierz: Awanturnik" });
 
+  // The first step is the start already.
+  await expect(
+    page.getByRole("button", { name: "Zacznij od nowa" }),
+  ).toHaveCount(0);
   // The sample already has an archetype: clearing the step takes it away.
   await clear.click();
   await expect(clear).toBeDisabled();
@@ -151,8 +160,8 @@ test("a step, or the whole upgrade, can be started over", async ({ page }) => {
   await expect(next).toBeDisabled();
 
   // All over again: back to what the card says.
-  page.once("dialog", (dialog) => void dialog.accept());
   await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  await page.getByRole("button", { name: "Tak, od nowa" }).click();
   await expect(
     page.getByRole("button", { name: "1 Archetyp" }),
   ).toHaveAttribute("aria-current", "step");

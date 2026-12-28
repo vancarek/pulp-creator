@@ -1,3 +1,5 @@
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
+
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
@@ -103,6 +105,23 @@ export function StepBonus({ state, dispatch }: StepProps) {
                     />
                     {step(1)}
                     {step(5)}
+                  </div>
+                  {/* Its room is kept, so the list doesn't jump when it shows. */}
+                  <div className="flex h-7 justify-center">
+                    {bonus > 0 && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`${skill.name}: reset`}
+                        onClick={() => set(0)}
+                      >
+                        <ArrowCounterClockwiseIcon
+                          data-icon="inline-start"
+                          weight="bold"
+                        />
+                        Reset
+                      </Button>
+                    )}
                   </div>
                 </li>
               );

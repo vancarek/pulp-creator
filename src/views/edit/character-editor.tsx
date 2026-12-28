@@ -83,6 +83,9 @@ export function CharacterEditor({
     ),
   );
   const [saving, setSaving] = useState(false);
+  // Asked on the page itself: a browser's dialog can be blocked, and then the
+  // button would seem dead.
+  const [confirming, setConfirming] = useState(false);
   const left = pointsLeft(state);
   const { archetypeId, coreCharacteristic: core } = state.character;
   const archetype = findArchetype(archetypeId);
@@ -120,7 +123,6 @@ export function CharacterEditor({
     JSON.stringify(finishEditing(startEditing(character)));
 
   function restart() {
-    if (!window.confirm("Cofnąć wszystkie zmiany i zacząć od nowa?")) return;
     dispatch({ type: "restart", character });
     go(0);
   }
@@ -141,6 +143,7 @@ export function CharacterEditor({
     !saving && done.every(Boolean) && !!state.character.name.trim();
 
   function go(next: number) {
+    setConfirming(false);
     setStep(next);
     window.scrollTo({ top: 0 });
   }
@@ -202,15 +205,45 @@ export function CharacterEditor({
           <EraserIcon data-icon="inline-start" weight="bold" />
           Wyczyść ten krok
         </Button>
-        <Button
-          variant="ghost"
-          className="h-11 text-base"
-          disabled={!changed}
-          onClick={restart}
-        >
-          <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-          Zacznij od nowa
-        </Button>
+        {/* Not on the first step: that is the start already. */}
+        {step > 0 && !confirming && (
+          <Button
+            variant="outline"
+            className="h-11 border-2 border-pulp-red text-base text-pulp-red"
+            disabled={!changed}
+            onClick={() => setConfirming(true)}
+          >
+            <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+            Zacznij od nowa
+          </Button>
+        )}
+        {step > 0 && confirming && (
+          <div
+            role="group"
+            aria-label="Zacząć od nowa?"
+            className="flex flex-col items-center gap-2"
+          >
+            <p className="pulp-label text-lg text-pulp-red">
+              Cofnąć wszystkie zmiany?
+            </p>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="h-11 text-base"
+                onClick={() => setConfirming(false)}
+              >
+                Nie
+              </Button>
+              <Button
+                variant="accent"
+                className="h-11 text-base"
+                onClick={restart}
+              >
+                Tak, od nowa
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
         {/* One width for all, however many there are. */}

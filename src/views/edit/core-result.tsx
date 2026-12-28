@@ -54,11 +54,7 @@ export function CoreResult({
       </div>
       <p className="pulp-label flex justify-between gap-3 font-semibold">
         <span>na karcie {was}</span>
-        <span
-          className={cn(
-            added && "pulp-halo font-bold text-pulp-red [--halo:var(--card)]",
-          )}
-        >
+        <span className={cn(added && "font-bold text-pulp-red")}>
           {added ? `+${added} dla Bohatera` : "bez zmian"}
         </span>
       </p>
