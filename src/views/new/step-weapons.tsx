@@ -42,7 +42,7 @@ export function StepWeapons({ draft, dispatch }: DraftStepProps) {
     dispatch({ type: "patch", patch: { weapons } });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
         Uzbrojenie jest <b>opcjonalne</b>: możesz je uzupełnić na sesji.
       </Lead>
@@ -61,16 +61,16 @@ export function StepWeapons({ draft, dispatch }: DraftStepProps) {
                 // Rows have no identity of their own, and every input is held.
                 key={index}
                 aria-label={`Broń ${index + 1}`}
-                className="grid grid-cols-2 gap-3 border-b-2 border-navy pb-4"
+                className="grid grid-cols-2 gap-3 border-b-2 border-navy pb-4 lg:grid-cols-6"
               >
-                <div className="col-span-2">
+                <div className="col-span-2 lg:col-span-3">
                   <TextField
                     label="Broń"
                     value={weapon.name}
                     onValue={(name) => change({ name })}
                   />
                 </div>
-                <label className="col-span-2 flex flex-col gap-1">
+                <label className="col-span-2 flex flex-col gap-1 lg:col-span-3">
                   <span className="pulp-label text-lg leading-tight">
                     Umiejętność
                   </span>
@@ -96,7 +96,7 @@ export function StepWeapons({ draft, dispatch }: DraftStepProps) {
                 ))}
                 <Button
                   variant="ghost"
-                  className="self-end"
+                  className="self-end lg:h-11"
                   onClick={() =>
                     set(draft.weapons.filter((_, i) => i !== index))
                   }

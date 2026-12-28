@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
   type EditorAction,
   pointsLeft,
@@ -114,7 +115,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
   const navigate = useNavigate();
   const [draft, dispatch] = useReducer(draftReducer, saved);
   const [saving, setSaving] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState<"page" | "window" | null>(null);
 
   const done = doneSteps(draft);
   // No skipping ahead: the first step still to do is as far as one can go.
@@ -137,7 +138,7 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
   }, [draft, saving]);
 
   function go(next: number) {
-    setConfirming(false);
+    setConfirming(null);
     dispatch({ type: "patch", patch: { step: next } });
     window.scrollTo({ top: 0 });
   }
@@ -147,6 +148,12 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
     await characterStore.save(toCharacter(draft));
     await newDrafts.clear();
     await navigate(routes.character(draft.slug), { replace: true });
+  }
+
+  function restart() {
+    setConfirming(null);
+    dispatch({ type: "restart" });
+    window.scrollTo({ top: 0 });
   }
 
   const toEditor: Dispatch<EditorAction> = (action) =>
@@ -264,17 +271,23 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
             Wyczyść ten krok
           </Button>
         )}
-        {step > 0 && !confirming && (
+        {step > 0 && confirming !== "page" && (
           <Button
             variant="outline"
             className="h-11 border-2 border-pulp-red text-base text-pulp-red"
-            onClick={() => setConfirming(true)}
+            onClick={() =>
+              setConfirming(
+                window.matchMedia("(min-width: 1024px)").matches
+                  ? "window"
+                  : "page",
+              )
+            }
           >
             <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
             Zacznij od nowa
           </Button>
         )}
-        {step > 0 && confirming && (
+        {step > 0 && confirming === "page" && (
           <div
             role="group"
             aria-label="Zacząć od nowa?"
@@ -287,18 +300,14 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
               <Button
                 variant="outline"
                 className="h-11 text-base"
-                onClick={() => setConfirming(false)}
+                onClick={() => setConfirming(null)}
               >
                 Nie
               </Button>
               <Button
                 variant="accent"
                 className="h-11 text-base"
-                onClick={() => {
-                  setConfirming(false);
-                  dispatch({ type: "restart" });
-                  window.scrollTo({ top: 0 });
-                }}
+                onClick={restart}
               >
                 Tak, od nowa
               </Button>
@@ -306,6 +315,32 @@ export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
           </div>
         )}
       </div>
+      <Dialog
+        open={confirming === "window"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+      >
+        <DialogContent className="max-w-md gap-4 p-6 text-center">
+          <DialogTitle className="pulp-label text-2xl text-pulp-red">
+            Skasować tę postać i zacząć od nowa?
+          </DialogTitle>
+          <div className="flex justify-center gap-2">
+            <Button
+              variant="outline"
+              className="h-11 text-base"
+              onClick={() => setConfirming(null)}
+            >
+              Nie
+            </Button>
+            <Button
+              variant="accent"
+              className="h-11 text-base"
+              onClick={restart}
+            >
+              Tak, od nowa
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)] print:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">
           {step > 0 ? (

@@ -118,24 +118,22 @@ test("a choice of two characteristics is made on its own step", async ({
   await expect(looks).toHaveAttribute("aria-pressed", "true");
 });
 
-test("archetype details: beside the list, or in a dialog on a phone", async ({
+test("archetype details open from the poster on any screen", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
   await openCharacter(page, "harvey-smith");
   await page.getByRole("link", { name: "Czas na Pulp!" }).click();
-  const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
-  await expect(panel).toContainText("Wybierz archetyp");
-  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
-  await expect(panel).toContainText("Sugerowane zawody");
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(panel).toBeHidden();
-  await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
-  const dialog = page.getByRole("dialog", { name: "Uczony" });
-  await expect(dialog).toContainText("Sugerowane przymioty");
-  await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
-  await expect(dialog).toBeHidden();
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
+    const dialog = page.getByRole("dialog", { name: "Uczony" });
+    await expect(dialog).toContainText("Sugerowane przymioty");
+    await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
 });
 
 test("unsaved choices survive a reload", async ({ page }) => {
@@ -253,4 +251,19 @@ test("a gadget is picked along with its talent", async ({ page }) => {
   await page.getByRole("button", { name: /^Plecak odrzutowy/ }).click();
   await expect(page.getByText("Gadżet: Plecak odrzutowy")).toBeVisible();
   await expect(next).toBeEnabled();
+});
+
+test("a computer asks in a window before starting over", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("tab", { name: "Użytkowe" }).click();
+  await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
+  await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  const dialog = page.getByRole("dialog", { name: "Cofnąć wszystkie zmiany?" });
+  await dialog.getByRole("button", { name: "Tak, od nowa" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("Krok 1 z 5")).toBeVisible();
 });

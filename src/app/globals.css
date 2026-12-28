@@ -372,7 +372,7 @@
       3.2px -1.3px 0 var(--halo, transparent);
   }
 
-  /* A sunburst turning slowly about its centre (an SVG path's own origin). */
+  /* A sunburst turning slowly about its centre. */
   @media (prefers-reduced-motion: no-preference) {
     .pulp-spin {
       animation: pulp-spin 90s linear infinite;

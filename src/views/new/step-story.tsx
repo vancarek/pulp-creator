@@ -22,13 +22,14 @@ const FIELDS: [keyof Draft["backstory"], string][] = [
 
 export function StepStory({ draft, dispatch }: DraftStepProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
         Historia jest <b>opcjonalna</b>: wypełnij, ile chcesz.
       </Lead>
       <Card>
         <SectionHeading band>Historia Bohatera</SectionHeading>
-        <CardContent className="flex flex-col gap-3">
+        {/* Two columns, as on the sheet; the new hero's own question first. */}
+        <CardContent className="grid gap-3 md:grid-cols-2 md:[&>:first-child]:col-span-2">
           {FIELDS.map(([field, label]) => (
             <AreaField
               key={field}

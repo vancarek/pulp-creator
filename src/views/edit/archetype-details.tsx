@@ -13,7 +13,7 @@ import type { ArchetypeDef } from "@/lib/rules/archetypes";
 import { coreNames } from "@/lib/rules/core-names";
 import { cn } from "@/lib/utils";
 
-/** The phone's way to the details the desktop shows beside the list. */
+/** Everything about an archetype, asked for from its poster. */
 export function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
   return (
     <Dialog>
@@ -21,15 +21,15 @@ export function DetailsDialog({ archetype }: { archetype: ArchetypeDef }) {
         render={
           <Button
             variant="link"
-            className="pulp-label text-base text-navy uppercase underline lg:hidden"
+            className="pulp-label text-base text-navy uppercase underline"
             aria-label={`Szczegóły: ${archetype.name}`}
           />
         }
       >
         Szczegóły
       </DialogTrigger>
-      {/* The whole screen, sliding up from the foot of it. */}
-      <DialogContent className="top-0 left-0 h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 transition-transform duration-300 data-ending-style:translate-y-full data-starting-style:translate-y-full motion-reduce:transition-none">
+      {/* A phone gives it the whole screen, a computer a window. */}
+      <DialogContent className="top-0 left-0 h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 transition-transform duration-300 data-ending-style:translate-y-full data-starting-style:translate-y-full motion-reduce:transition-none lg:top-1/2 lg:left-1/2 lg:h-auto lg:max-h-[85dvh] lg:max-w-2xl lg:-translate-x-1/2 lg:-translate-y-1/2 lg:overflow-hidden lg:rounded-xl lg:data-ending-style:-translate-y-1/2 lg:data-ending-style:opacity-0 lg:data-starting-style:-translate-y-1/2 lg:data-starting-style:opacity-0">
         <div className="relative flex flex-col items-start gap-3 bg-navy pt-[calc(1.25rem+env(safe-area-inset-top))] pr-16 pb-5 pl-4">
           <DialogTitle className="pulp-halo font-display text-4xl leading-none font-black text-balance text-navy uppercase italic [--halo:var(--card)]">
             {archetype.name}

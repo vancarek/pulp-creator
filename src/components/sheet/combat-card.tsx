@@ -114,7 +114,7 @@ export function CombatCard({
         )}
         {weapons.length === 0 && (
           <p className="pulp-label px-4 text-center text-xl text-navy">
-            Uzbrojenie uzupełnimy na sesji.
+            Uzbrojenie uzupełnimy na sesji
           </p>
         )}
       </Card>

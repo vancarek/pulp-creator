@@ -45,7 +45,7 @@ export function TrackersCard({
   return (
     <Card>
       <SectionHeading band>Punkty</SectionHeading>
-      <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4">
+      <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-2">
         <Tracker
           label="Punkty Wytrzymałości"
           current={character.currentHp ?? derived.hp}

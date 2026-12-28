@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { derive } from "@/lib/rules/derived";
 import { SKILLS } from "@/lib/rules/skills";
 import { sheetSkills, skillValue } from "@/lib/sheet-skills";
 
@@ -64,5 +65,23 @@ describe("skillValue", () => {
     expect(skillValue(investigator, "unik")).toBe(50);
     expect(skillValue(investigator, "walka-wrecz")).toBe(25);
     expect(skillValue(investigator, "nieznana")).toBe(0);
+  });
+});
+
+describe("the Mythos talent", () => {
+  const knows = character({
+    skills: [{ id: "mity-cthulhu", value: 9 }],
+    talentIds: ["znajomosc-mitow"],
+  });
+
+  it("adds its ten points without changing what is stored", () => {
+    expect(skillValue(knows, "mity-cthulhu")).toBe(19);
+    expect(
+      sheetSkills(knows).find((s) => s.key === "mity-cthulhu")?.value,
+    ).toBe(19);
+    expect(knows.skills[0].value).toBe(9);
+  });
+  it("takes them out of the most Sanity one can have", () => {
+    expect(derive(knows)).toMatchObject({ maxSanity: 80, sanity: 60 });
   });
 });

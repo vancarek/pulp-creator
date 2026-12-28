@@ -10,6 +10,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Character } from "@/lib/character";
 import {
   editorReducer,
@@ -91,9 +92,9 @@ export function CharacterEditor({
     ),
   );
   const [saving, setSaving] = useState(false);
-  // Asked on the page itself: a browser's dialog can be blocked, and then the
-  // button would seem dead.
-  const [confirming, setConfirming] = useState(false);
+  // Asked on the page on a phone, in a window of its own on a computer. Never
+  // the browser's dialog: it can be blocked, and then the button seems dead.
+  const [confirming, setConfirming] = useState<"page" | "window" | null>(null);
   const left = pointsLeft(state);
   const { archetypeId, coreCharacteristic: core } = state.character;
   const archetype = findArchetype(archetypeId);
@@ -158,7 +159,7 @@ export function CharacterEditor({
     !saving && done.every(Boolean) && !!state.character.name.trim();
 
   function go(next: number) {
-    setConfirming(false);
+    setConfirming(null);
     setStep(next);
     window.scrollTo({ top: 0 });
   }
@@ -229,18 +230,24 @@ export function CharacterEditor({
           </Button>
         )}
         {/* Not on the first step: that is the start already. */}
-        {step > 0 && !confirming && (
+        {step > 0 && confirming !== "page" && (
           <Button
             variant="outline"
             className="h-11 border-2 border-pulp-red text-base text-pulp-red"
             disabled={!changed}
-            onClick={() => setConfirming(true)}
+            onClick={() =>
+              setConfirming(
+                window.matchMedia("(min-width: 1024px)").matches
+                  ? "window"
+                  : "page",
+              )
+            }
           >
             <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
             Zacznij od nowa
           </Button>
         )}
-        {step > 0 && confirming && (
+        {step > 0 && confirming === "page" && (
           <div
             role="group"
             aria-label="Zacząć od nowa?"
@@ -253,7 +260,7 @@ export function CharacterEditor({
               <Button
                 variant="outline"
                 className="h-11 text-base"
-                onClick={() => setConfirming(false)}
+                onClick={() => setConfirming(null)}
               >
                 Nie
               </Button>
@@ -268,6 +275,35 @@ export function CharacterEditor({
           </div>
         )}
       </div>
+      <Dialog
+        open={confirming === "window"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+      >
+        <DialogContent className="max-w-md gap-4 p-6 text-center">
+          <DialogTitle className="pulp-label text-2xl text-pulp-red">
+            Cofnąć wszystkie zmiany?
+          </DialogTitle>
+          <p className="text-lg font-medium">
+            Postać wróci do tego, co jest na karcie.
+          </p>
+          <div className="flex justify-center gap-2">
+            <Button
+              variant="outline"
+              className="h-11 text-base"
+              onClick={() => setConfirming(null)}
+            >
+              Nie
+            </Button>
+            <Button
+              variant="accent"
+              className="h-11 text-base"
+              onClick={restart}
+            >
+              Tak, od nowa
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)] print:hidden">
         {/* One width for all, however many there are. */}
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">

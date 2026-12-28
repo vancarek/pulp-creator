@@ -17,6 +17,14 @@ function printedBase(def: SkillDef | undefined, base: number): string {
   return def?.baseLabel ?? `${String(base).padStart(2, "0")}%`;
 }
 
+/** What the character's talents add on top of the stored value. */
+function talentPoints(character: Character, id: string): number {
+  return id === "mity-cthulhu" &&
+    character.talentIds.includes("znajomosc-mitow")
+    ? 10
+    : 0;
+}
+
 /**
  * Every skill as the sheet lists it: the printed ones with this character's
  * values (or their base), plus the character's specializations, in Polish
@@ -32,7 +40,7 @@ export function sheetSkills(character: Character): SheetSkill[] {
     return {
       key: def.id,
       name: def.name,
-      value: skill?.value ?? base,
+      value: (skill?.value ?? base) + talentPoints(character, def.id),
       base,
       baseLabel: printedBase(def, base),
       ticked: skill?.ticked ?? false,
@@ -59,7 +67,8 @@ export function sheetSkills(character: Character): SheetSkill[] {
 /** The value of one skill for this character (its base when not raised). */
 export function skillValue(character: Character, id: string): number {
   const own = character.skills.find((skill) => skill.id === id);
-  if (own) return own.value;
   const def = findSkill(id);
-  return def ? skillBase(def, character.characteristics) : 0;
+  const value =
+    own?.value ?? (def ? skillBase(def, character.characteristics) : 0);
+  return value + talentPoints(character, id);
 }

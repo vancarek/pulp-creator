@@ -5,7 +5,7 @@ import { CharacteristicsCard } from "@/components/sheet/characteristics-card";
 import { CombatCard } from "@/components/sheet/combat-card";
 import { IdentityCard } from "@/components/sheet/identity-card";
 import { Possessions } from "@/components/sheet/possessions";
-import { SheetFooter } from "@/components/sheet/sheet-footer";
+import { SheetFooter, SheetToolbar } from "@/components/sheet/sheet-footer";
 import { SkillsCard } from "@/components/sheet/skills-card";
 import { TrackersCard } from "@/components/sheet/trackers-card";
 import { UpgradeAlert } from "@/components/sheet/upgrade-alert";
@@ -85,7 +85,7 @@ export function CharacterSheet({
             value="investigator"
             className="h-10 rounded-t-xl rounded-b-none bg-chrome-foreground/20 text-lg text-chrome-foreground hover:text-chrome-foreground data-active:bg-paper data-active:text-navy"
           >
-            Badacz
+            Bohater
           </TabsTrigger>
           <TabsTrigger
             value="story"
@@ -98,6 +98,10 @@ export function CharacterSheet({
         <div aria-hidden="true" className="full-bleed h-3 bg-paper" />
       </div>
       {/* Above both pages. */}
+      <SheetToolbar>
+        {below}
+        {actions}
+      </SheetToolbar>
       {upgradable && untouched && <UpgradeAlert />}
       <div
         onTouchStart={onTouchStart}
@@ -112,15 +116,22 @@ export function CharacterSheet({
             page === "investigator" && slide,
           )}
         >
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-            <IdentityCard
-              character={character}
-              onPortraitChange={onPortraitChange}
-              upgradable={upgradable}
-            />
-            <CharacteristicsCard character={character} derived={derived} />
+          {/* Side by side on a computer: who, as tall as their numbers. */}
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            {/* On a computer the identity column adds no height of its own:
+                it is exactly as tall as the two cards beside it. */}
+            <div className="relative">
+              <IdentityCard
+                character={character}
+                onPortraitChange={onPortraitChange}
+                upgradable={upgradable}
+              />
+            </div>
+            <div className="flex flex-col gap-4">
+              <CharacteristicsCard character={character} derived={derived} />
+              <TrackersCard character={character} derived={derived} />
+            </div>
           </div>
-          <TrackersCard character={character} derived={derived} />
           <SkillsCard character={character} />
           <CombatCard character={character} derived={derived} />
         </TabsContent>
@@ -136,8 +147,9 @@ export function CharacterSheet({
           <Possessions character={character} upgradable={upgradable} />
         </TabsContent>
       </div>
-      {below}
-      <SheetFooter>{actions}</SheetFooter>
+      {/* On a phone these close the sheet instead. */}
+      <div className="flex flex-col pt-3 empty:hidden lg:hidden">{below}</div>
+      <SheetFooter className="lg:hidden">{actions}</SheetFooter>
     </Tabs>
   );
 }

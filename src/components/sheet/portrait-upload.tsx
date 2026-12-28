@@ -38,8 +38,9 @@ export function PortraitUpload({
   if (!own && !onChange) return null;
 
   return (
-    <div className="w-36 shrink-0">
-      <div className="group relative h-44 overflow-hidden rounded-lg border-2 border-navy bg-card shadow-[4px_4px_0_var(--navy)]">
+    // On a computer it takes the height the banner has to give.
+    <div className="w-36 shrink-0 lg:flex lg:max-h-60 lg:min-h-0 lg:w-full lg:flex-1 lg:justify-center">
+      <div className="group relative h-44 overflow-hidden rounded-lg border-2 border-navy bg-card shadow-[4px_4px_0_var(--navy)] lg:aspect-[4/5] lg:h-full">
         {own && (
           <img
             src={own}

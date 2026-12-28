@@ -28,7 +28,7 @@ export const TALENT_CHOICES: Record<string, TalentChoice> = {
       { name: "Myślowzmacniacz", hint: "Czytanie zajmuje połowę czasu." },
       { name: "Plecak odrzutowy", hint: "Cztery skoki po 60 m w górę." },
       {
-        name: "Pociski ze Znakiem Starszych Bogów",
+        name: "Pocisk ze Znakiem Starszych Bogów",
         hint: "+1K10+1 obrażeń niektórym istotom z mitów.",
       },
     ],

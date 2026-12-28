@@ -3,12 +3,14 @@ import {
   CheckIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
+import type { CSSProperties } from "react";
 
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
+import { rowsFor, shadedRow } from "@/lib/column-stripes";
 import { specializationId } from "@/lib/conversion";
 import { draftBase, skillBudget, skillPointsLeft } from "@/lib/new-character";
 import { findSkill, SKILLS } from "@/lib/rules/skills";
@@ -36,7 +38,7 @@ function Counter({ left, of }: { left: number; of: number }) {
       </p>
       <div
         aria-hidden="true"
-        className="h-2 overflow-hidden rounded-full bg-chrome-foreground/25"
+        className="h-2 overflow-hidden rounded-full bg-chrome-foreground/25 lg:h-4"
       >
         <div
           className="h-full bg-pulp-red transition-[width]"
@@ -114,27 +116,44 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
       <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>
         <CardContent className="px-0">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
-            {rows.map((skill) => {
+          {/* Listed as the sheet lists them: down the columns, and on a
+              computer a line to a skill. */}
+          <ul
+            className="grid sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--two),auto)] sm:gap-x-1 lg:px-2 lg:py-2"
+            style={{ "--two": rowsFor(rows.length, 2) } as CSSProperties}
+          >
+            {rows.map((skill, index) => {
+              // Every other row shaded, right across the columns.
+              const stripe = cn(
+                index % 2 === 1 && "bg-navy/10",
+                shadedRow(index, rows.length, 2)
+                  ? "sm:bg-navy/10"
+                  : "sm:bg-transparent",
+              );
               const { baseId } = skill;
               if (baseId) {
                 return (
                   <li
                     key={skill.id}
-                    className="flex flex-col gap-2 px-4 py-4 even:bg-navy/10"
+                    className={cn(
+                      "flex flex-col gap-2 px-4 py-4 lg:flex-row lg:items-center lg:py-1 lg:pr-24 lg:pl-2",
+                      stripe,
+                    )}
                   >
-                    <p className="pulp-label text-lg leading-tight">
+                    <p className="pulp-label text-lg leading-tight lg:min-w-0 lg:flex-1 lg:text-base">
                       {skill.name}
                     </p>
-                    <SpecializationDialog
-                      label={SPECIALIZATIONS[baseId].add}
-                      title={skill.name}
-                      options={SPECIALIZATIONS[baseId].names.map((name) => ({
-                        name,
-                        value: null,
-                      }))}
-                      onPick={(name) => pick(baseId, name)}
-                    />
+                    <div className="flex flex-col lg:w-56">
+                      <SpecializationDialog
+                        label={SPECIALIZATIONS[baseId].add}
+                        title={skill.name}
+                        options={SPECIALIZATIONS[baseId].names.map((name) => ({
+                          name,
+                          value: null,
+                        }))}
+                        onPick={(name) => pick(baseId, name)}
+                      />
+                    </div>
                   </li>
                 );
               }
@@ -150,7 +169,7 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
                 <Button
                   variant={by > 0 ? "accent" : "outline"}
                   size="icon"
-                  className="size-12 text-xl"
+                  className="size-12 text-xl lg:size-10 lg:text-base"
                   aria-label={`${skill.name}: ${by > 0 ? "dodaj" : "odejmij"} ${Math.abs(by)}`}
                   disabled={by > 0 ? left <= 0 : spent === 0}
                   onClick={() => set(spent + by)}
@@ -161,16 +180,19 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
               return (
                 <li
                   key={skill.id}
-                  className="flex flex-col gap-2.5 px-4 py-4 even:bg-navy/10"
+                  className={cn(
+                    "flex flex-col gap-2.5 px-4 py-4 lg:flex-row lg:items-center lg:gap-2 lg:px-2 lg:py-1",
+                    stripe,
+                  )}
                 >
                   {closed ? (
-                    <p className="flex items-center justify-between gap-2">
+                    <p className="flex items-center justify-between gap-2 lg:flex-1 lg:px-9">
                       <span className="pulp-label text-lg">{skill.name}</span>
                       <ValueBox value={base} />
                     </p>
                   ) : (
                     <>
-                      <p className="flex items-center gap-2">
+                      <p className="flex items-center gap-2 lg:min-w-0 lg:flex-1">
                         <button
                           type="button"
                           role="checkbox"
@@ -190,12 +212,12 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
                             {job && <CheckIcon weight="bold" />}
                           </span>
                         </button>
-                        <span className="pulp-label min-w-0 flex-1 text-lg leading-tight">
+                        <span className="pulp-label min-w-0 flex-1 text-lg leading-tight lg:text-base">
                           {skill.name}
                         </span>
                         <span
                           className={cn(
-                            "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red",
+                            "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red lg:w-auto",
                             !spent && "invisible",
                           )}
                         >
@@ -204,7 +226,7 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
                       </p>
                       <div
                         aria-hidden="true"
-                        className="flex h-2 overflow-hidden rounded-full bg-navy/20"
+                        className="flex h-2 overflow-hidden rounded-full bg-navy/20 lg:hidden"
                       >
                         <span
                           className="bg-navy"
@@ -215,15 +237,19 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
                           style={{ width: `${spent}%` }}
                         />
                       </div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2 lg:gap-1">
                         {step(-5)}
                         {step(-1)}
-                        <ValueBox value={base + spent} size="lg" />
+                        <ValueBox
+                          value={base + spent}
+                          size="lg"
+                          className="lg:h-10 lg:w-12 lg:text-xl"
+                        />
                         {step(1)}
                         {step(5)}
                       </div>
                       {/* Its room is kept, so the list doesn't jump. */}
-                      <div className="flex h-7 justify-center">
+                      <div className="flex h-7 justify-center lg:h-10 lg:w-20 lg:shrink-0 lg:items-center">
                         {spent > 0 && (
                           <Button
                             variant="ghost"

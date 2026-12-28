@@ -37,7 +37,7 @@ const PATHS: Path[] = [
 
 export function StartView() {
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4 lg:max-w-none">
       <SectionHeading
         as="h1"
         titleClassName="text-4xl whitespace-nowrap sm:text-5xl"
