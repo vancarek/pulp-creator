@@ -28,14 +28,15 @@ export function CoreResult({
       ref={section}
       aria-label="Twoja cecha główna"
       aria-live="polite"
-      className="flex scroll-mb-28 flex-col gap-2 rounded-xl bg-navy px-4 py-3 text-chrome-foreground"
+      className="@container flex scroll-mb-28 flex-col gap-2 rounded-xl bg-navy px-4 py-3 text-chrome-foreground"
     >
-      {/* A name too long to share its line sends the value under it. */}
-      <p className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <span className="pulp-halo font-display text-5xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
+      {/* The name shrinks with the card, so that even the longest keeps twice
+          the card's padding clear of the value. */}
+      <p className="flex items-start justify-between gap-8">
+        <span className="pulp-halo font-display text-[length:min(3rem,calc((100cqw_-_5.25rem)/6.1))] leading-none font-black whitespace-nowrap text-navy uppercase italic [--halo:var(--card)]">
           {name}
         </span>
-        <span className="ml-auto font-display text-5xl leading-none font-bold tabular-nums">
+        <span className="font-display text-5xl leading-none font-bold tabular-nums">
           {value}
         </span>
       </p>
