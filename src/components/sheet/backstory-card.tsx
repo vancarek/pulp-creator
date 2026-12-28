@@ -1,8 +1,7 @@
+import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
-import { LEAD_TEXT } from "@/lib/lead-text";
-import { cn } from "@/lib/utils";
 
 type Backstory = Character["backstory"];
 
@@ -29,16 +28,11 @@ export function BackstoryCard({ character }: { character: Character }) {
           {FIELDS.map(([field, label]) => (
             <div
               key={field}
-              className="border-b border-navy/60 p-2 max-md:even:bg-navy/10 md:[&:nth-child(4n+3)]:bg-navy/10 md:[&:nth-child(4n+4)]:bg-navy/10"
+              className="flex flex-col p-2 max-md:even:bg-navy/10 md:[&:nth-child(4n+3)]:bg-navy/10 md:[&:nth-child(4n+4)]:bg-navy/10"
             >
-              <dt className="pulp-label text-center text-sm text-navy">
-                {label}
-              </dt>
-              <dd className={cn(LEAD_TEXT, "min-h-6 whitespace-pre-line")}>
-                {character.backstory[field] || (
-                  <span className="text-muted-foreground">—</span>
-                )}
-              </dd>
+              <LabeledValue large label={label}>
+                {character.backstory[field]}
+              </LabeledValue>
             </div>
           ))}
         </dl>

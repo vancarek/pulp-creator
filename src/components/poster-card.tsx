@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 export const NAVY_FRAME = "[--frame:var(--navy)] [--other:var(--pulp-red)]";
 export const RED_FRAME = "[--frame:var(--pulp-red)] [--other:var(--navy)]";
 
+const RAYS =
+  "fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]";
+
 /** How long the follow-up question stays before the card opens. */
 const ASKING_MS = 900;
 
@@ -84,15 +87,22 @@ export function PosterCard({
           className={cn(
             "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
             // A row is tight so a long name stays on one line on a 360px phone.
-            row ? "gap-2 px-2 lg:py-12" : "flex-col gap-1.5 px-3",
+            row
+              ? "gap-2 px-2 lg:gap-4 lg:px-4 lg:py-12"
+              : "flex-col gap-1.5 px-3",
           )}
         >
           {/* Centred on the medallion, wherever it sits. */}
           <Sunburst
             x={row ? 48 : "50%"}
             y={row ? "50%" : 48}
-            className="fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]"
+            className={cn(RAYS, row && "lg:hidden")}
           />
+          {/* A computer's row has a larger medallion, so its middle is
+              further in. */}
+          {row && (
+            <Sunburst x={88} y="50%" className={cn(RAYS, "max-lg:hidden")} />
+          )}
           <span
             className={cn(
               "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)]",
@@ -110,7 +120,7 @@ export function PosterCard({
             <h2
               className={cn(
                 "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
-                row ? "text-3xl tracking-normal lg:text-6xl" : "text-4xl",
+                row ? "text-3xl tracking-normal lg:text-5xl" : "text-4xl",
               )}
             >
               {title}
@@ -122,7 +132,7 @@ export function PosterCard({
               className={cn(
                 "px-4 py-1 text-sm",
                 row &&
-                  "w-45 max-w-full rounded-xl px-3 lg:w-auto lg:px-6 lg:py-2 lg:text-2xl",
+                  "w-45 max-w-full rounded-xl px-3 lg:w-auto lg:px-6 lg:py-2 lg:text-xl",
               )}
             />
           </span>

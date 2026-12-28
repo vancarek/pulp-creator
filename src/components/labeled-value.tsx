@@ -10,7 +10,7 @@ export function LabeledValue({
 }: {
   label: string;
   children: ReactNode;
-  /** The investigator's own particulars, read at arm's length. */
+  /** The investigator's own words and particulars, read at arm's length. */
   large?: boolean;
 }) {
   return (
@@ -18,7 +18,12 @@ export function LabeledValue({
       <dt className={cn("pulp-label text-navy", large ? "text-lg" : "text-sm")}>
         {label}
       </dt>
-      <dd className={cn("truncate font-bold", large && "text-2xl")}>
+      <dd // The large ones are read in full: a story runs to several lines.
+        className={cn(
+          "font-bold",
+          large ? "text-2xl whitespace-pre-line" : "truncate",
+        )}
+      >
         {children || "—"}
       </dd>
     </div>

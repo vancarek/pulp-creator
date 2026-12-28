@@ -30,7 +30,7 @@ export function HomeView() {
       >
         Badacze
       </ViewHeader>
-      <div className="flex flex-col items-center gap-1 text-center">
+      <div className="flex flex-col items-center gap-1 py-4 text-center lg:py-10">
         <p className="pulp-label text-2xl">Wybierz swoją postać</p>
         <Lead className="max-w-md text-balance">
           Twoje zmiany zapisują się tylko tutaj: w przeglądarce na tym
@@ -62,7 +62,7 @@ export function HomeView() {
                     character.occupation &&
                     `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`
                   }
-                  medallionClassName="size-20 overflow-hidden"
+                  medallionClassName="size-20 overflow-hidden lg:size-36 lg:[&_svg]:size-20"
                   medallion={<InvestigatorBadge character={character} />}
                 />
               </li>

@@ -4,12 +4,10 @@ import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import { TALENT_SLOTS } from "@/lib/character-editor";
-import { LEAD_TEXT } from "@/lib/lead-text";
 import { findTalent } from "@/lib/rules/talents";
-import { cn } from "@/lib/utils";
 
 function Empty() {
-  return <p className={cn(LEAD_TEXT, "text-muted-foreground")}>—</p>;
+  return <p className="text-2xl font-bold">—</p>;
 }
 
 export function Possessions({
@@ -27,21 +25,22 @@ export function Possessions({
         <SectionHeading band>Talenty</SectionHeading>
         <CardContent className="flex flex-col gap-3">
           {character.talentIds.length > 0 && (
-            <ul className={cn(LEAD_TEXT, "flex flex-col gap-3")}>
+            <dl className="flex flex-col gap-2">
               {character.talentIds.map((id) => {
                 const talent = findTalent(id);
+                const choice = character.talentChoices[id];
+                const name = talent?.name ?? id;
                 return (
-                  <li key={id}>
-                    <strong className="pulp-label">
-                      {talent?.name ?? id}
-                      {character.talentChoices[id] &&
-                        ` (${character.talentChoices[id]})`}
-                    </strong>
-                    {talent && ` — ${talent.summary}`}
-                  </li>
+                  <LabeledValue
+                    key={id}
+                    large
+                    label={choice ? `${name} (${choice})` : name}
+                  >
+                    {talent?.summary}
+                  </LabeledValue>
                 );
               })}
-            </ul>
+            </dl>
           )}
           {missing && (
             <UpgradeLink step={3}>
@@ -57,17 +56,21 @@ export function Possessions({
         <SectionHeading band>Gotówka i Dobytek</SectionHeading>
         <CardContent>
           <dl className="flex flex-col gap-2">
-            <LabeledValue label="Poziom wydatków">
+            <LabeledValue large label="Poziom wydatków">
               {character.spendingLevel}
             </LabeledValue>
-            <LabeledValue label="Gotówka">{character.cash}</LabeledValue>
-            <LabeledValue label="Dobytek">{character.assets}</LabeledValue>
+            <LabeledValue large label="Gotówka">
+              {character.cash}
+            </LabeledValue>
+            <LabeledValue large label="Dobytek">
+              {character.assets}
+            </LabeledValue>
           </dl>
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
         <SectionHeading band>Ekwipunek</SectionHeading>
-        <CardContent className={cn(LEAD_TEXT, "whitespace-pre-line")}>
+        <CardContent className="text-2xl font-bold whitespace-pre-line">
           {character.equipment || <Empty />}
         </CardContent>
       </Card>
@@ -77,7 +80,7 @@ export function Possessions({
           {character.fellows.length === 0 ? (
             <Empty />
           ) : (
-            <ul className={cn(LEAD_TEXT, "flex flex-col gap-1")}>
+            <ul className="flex flex-col gap-1 text-2xl font-bold">
               {character.fellows.map((fellow) => (
                 <li
                   key={`${fellow.character}-${fellow.player}`}
