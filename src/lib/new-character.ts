@@ -1,4 +1,5 @@
 import type { KeyValueStore } from "@maat-apps/core/storage";
+import { isRecord } from "@maat-apps/core/validation";
 import * as v from "valibot";
 
 import {
@@ -371,7 +372,13 @@ const correctionKey = (slug: string) => `hero-correction:${slug}`;
 /** The choices behind a hero, kept on the device across reloads. */
 export function createNewDrafts(storage: KeyValueStore) {
   async function read(key: string): Promise<Draft | null> {
-    const result = v.safeParse(DraftSchema, await storage.get<unknown>(key));
+    let stored = await storage.get<unknown>(key);
+    // From when there was one pot: nobody can tell whose its points were, so
+    // both pots start full.
+    if (isRecord(stored) && !("work" in stored)) {
+      stored = { ...stored, spent: {} };
+    }
+    const result = v.safeParse(DraftSchema, stored);
     return result.success ? result.output : null;
   }
   return {

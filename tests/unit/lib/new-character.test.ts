@@ -296,6 +296,18 @@ describe("the kept draft", () => {
   });
 });
 
+describe("a draft from when there was one pot of points", () => {
+  it("keeps its choices, with both pots full again", async () => {
+    const storage = memoryStorage();
+    const old: Partial<Draft> = { ...rolled(), spent: { perswazja: 110 } };
+    delete old.work;
+    await storage.set("new-character-draft", old);
+    const draft = await createNewDrafts(storage).load();
+    expect(draft).toEqual({ ...rolled(), work: {}, spent: {} });
+    expect(skillPointsLeft(draft, "spent")).toBe(100);
+  });
+});
+
 describe("a saved hero", () => {
   it("is corrected from their own choices, kept apart until saved", async () => {
     const drafts = createNewDrafts(memoryStorage());

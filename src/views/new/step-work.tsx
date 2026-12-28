@@ -48,7 +48,8 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
       <SkillRow
         key={job.slot}
         name={label}
-        base={draftBase(draft, id) + (draft.spent[id] ?? 0)}
+        // The hobby points come on top in their own step.
+        base={draftBase(draft, id)}
         spent={draft.work[id] ?? 0}
         left={left}
         className={stripe}

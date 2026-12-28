@@ -149,6 +149,12 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await raise(page, "Prowadzenie Samochodu", 60);
   await raise(page, "Ukrywanie", 51);
   await expect(points).toContainText("Pozostało0");
+  // Back at the occupation's, its value is without them: 20 + 31.
+  await page.getByRole("button", { name: "Wstecz" }).click();
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "Nasłuchiwanie" }),
+  ).toContainText("51");
+  await next(page);
   await next(page);
 
   // 5. The optional things: a weapon, and one given up again.
