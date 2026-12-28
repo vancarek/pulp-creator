@@ -148,7 +148,7 @@ export const TALENTS: TalentDef[] = [
     "Szybko kojarzysz fakty; kostka premiowa do Inteligencji (nie Pomysłowości).",
   ),
 
-  t("bojowe", 1, "Czujność", "Nie da się cię zaskoczyć w walce."),
+  t("bojowe", 1, "Czujność", "Nie da się Ciebie zaskoczyć w walce."),
   t(
     "bojowe",
     2,
