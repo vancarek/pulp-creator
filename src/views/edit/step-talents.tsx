@@ -29,7 +29,15 @@ export function StepTalents({ state, dispatch }: StepProps) {
         )}
       </Lead>
       <TalentSlots chosen={chosen} onRemove={toggle} />
-      <TalentTabs chosen={chosen} full={full} onToggle={toggle} />
+      <TalentTabs
+        chosen={chosen}
+        full={full}
+        onToggle={toggle}
+        choices={character.talentChoices}
+        onChoose={(id, choice) =>
+          dispatch({ type: "talentChoice", id, choice })
+        }
+      />
     </div>
   );
 }

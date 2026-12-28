@@ -217,14 +217,14 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     1,
     "Zakapior",
-    "Łatwiejsze albo premiowane testy Zastraszania (decyduje Strażnik).",
+    "Dodatkowa kość premiowa do testów Zastraszania (decyduje Strażnik).",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     2,
     "Gadżet",
-    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91).",
+    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91). Wymaga zgody Strażnika.",
   ),
   t(
     "użytkowe",
@@ -243,14 +243,14 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     6,
     "Cień",
-    "Łatwiejsze albo premiowane Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    "Dodatkowa kość premiowa do testów Ukrywania; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
     { skillDie: true },
   ),
   t(
     "użytkowe",
     7,
     "Majsterkowicz",
-    "Łatwiejsze albo premiowane testy Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
+    "Dodatkowa kość premiowa do testów Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
     { skillDie: true },
   ),
   t(

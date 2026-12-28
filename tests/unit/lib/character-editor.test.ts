@@ -153,6 +153,18 @@ describe("editorReducer", () => {
     expect(without.bonus["moc-parapsychiczna-medium"]).toBeUndefined();
   });
 
+  it("keeps what goes with a talent only as long as the talent", () => {
+    const chosen = edit(
+      { type: "talent", id: "gadzet" },
+      { type: "talentChoice", id: "gadzet", choice: "Plecak odrzutowy" },
+    );
+    expect(chosen.character.talentChoices).toEqual({
+      gadzet: "Plecak odrzutowy",
+    });
+    const without = editorReducer(chosen, { type: "talent", id: "gadzet" });
+    expect(without.character.talentChoices).toEqual({});
+  });
+
   it("recognises a talent typed by name earlier", () => {
     const state = startEditing(
       character({ talentIds: ["żelazna kondycja", "Coś innego"] }),

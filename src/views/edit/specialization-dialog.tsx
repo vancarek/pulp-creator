@@ -18,12 +18,15 @@ export function SpecializationDialog({
   title,
   options,
   onPick,
+  typed = true,
 }: {
   label: string;
   title: string;
   /** With the investigator's value for the ones they have already. */
-  options: { name: string; value: number | null }[];
+  options: { name: string; value?: number | null; hint?: string }[];
   onPick: (name: string) => void;
+  /** Whether something off the list can be typed in. */
+  typed?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [own, setOwn] = useState("");
@@ -67,14 +70,21 @@ export function SpecializationDialog({
           </DialogClose>
         </div>
         <ul className="min-h-0 flex-1 overflow-y-auto">
-          {options.map(({ name, value }) => (
+          {options.map(({ name, value = null, hint }) => (
             <li key={name} className="even:bg-navy/10">
               <button
                 type="button"
                 className="pulp-label flex min-h-12 w-full items-center justify-between px-4 text-left text-lg outline-none hover:bg-navy/15 focus-visible:bg-navy/15"
                 onClick={() => pick(name)}
               >
-                {name}
+                <span className="flex flex-col py-1 leading-tight">
+                  {name}
+                  {hint && (
+                    <span className="font-sans text-base font-medium">
+                      {hint}
+                    </span>
+                  )}
+                </span>
                 {value === null ? (
                   <PlusIcon
                     aria-hidden
@@ -88,23 +98,25 @@ export function SpecializationDialog({
             </li>
           ))}
         </ul>
-        <form
-          className="flex gap-2 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (own.trim()) pick(own.trim());
-          }}
-        >
-          <Input
-            aria-label="Inna specjalizacja"
-            placeholder="Inna…"
-            value={own}
-            onChange={(event) => setOwn(event.target.value)}
-          />
-          <Button type="submit" variant="accent" disabled={!own.trim()}>
-            Dodaj
-          </Button>
-        </form>
+        {typed && (
+          <form
+            className="flex gap-2 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (own.trim()) pick(own.trim());
+            }}
+          >
+            <Input
+              aria-label="Inna specjalizacja"
+              placeholder="Inna…"
+              value={own}
+              onChange={(event) => setOwn(event.target.value)}
+            />
+            <Button type="submit" variant="accent" disabled={!own.trim()}>
+              Dodaj
+            </Button>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -215,3 +215,20 @@ test("a specialization is picked from a list", async ({ page }) => {
     page.getByRole("button", { name: "Dodaj: astronomia" }),
   ).toBeVisible();
 });
+
+test("a gadget is picked along with its talent", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  const next = page.getByRole("button", { name: "Dalej" });
+  await next.click();
+  await next.click();
+  await page.getByRole("tab", { name: "Użytkowe" }).click();
+  await page.getByRole("button", { name: "Talent Gadżet" }).click();
+  await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
+  // The talent comes with a gadget, so one is asked for.
+  await expect(next).toBeDisabled();
+  await page.getByRole("button", { name: "Wybierz gadżet" }).click();
+  await page.getByRole("button", { name: /^Plecak odrzutowy/ }).click();
+  await expect(page.getByText("Gadżet: Plecak odrzutowy")).toBeVisible();
+  await expect(next).toBeEnabled();
+});

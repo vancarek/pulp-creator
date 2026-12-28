@@ -3,19 +3,27 @@ import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
 import { SectionHeading } from "@/components/section-heading";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TALENT_CHOICES } from "@/lib/rules/talent-choices";
 import { TALENT_CATEGORIES, TALENTS } from "@/lib/rules/talents";
 import { cn } from "@/lib/utils";
+
+import { SpecializationDialog } from "./specialization-dialog";
 
 /** The four tables on tabs; a talent is picked by touching its row. */
 export function TalentTabs({
   chosen,
   full,
   onToggle,
+  choices,
+  onChoose,
 }: {
   chosen: string[];
   /** Both places are taken. */
   full: boolean;
   onToggle: (id: string) => void;
+  /** What was picked along with a talent, by its id. */
+  choices: Record<string, string>;
+  onChoose: (id: string, choice: string) => void;
 }) {
   return (
     <Tabs defaultValue={TALENT_CATEGORIES[0].id} className="gap-3">
@@ -40,6 +48,7 @@ export function TalentTabs({
             <ul>
               {TALENTS.filter((t) => t.category === category.id).map((t) => {
                 const picked = chosen.includes(t.id);
+                const extra = picked ? TALENT_CHOICES[t.id] : undefined;
                 return (
                   <li key={t.id} className="even:bg-navy/10">
                     <button
@@ -87,6 +96,22 @@ export function TalentTabs({
                         />
                       )}
                     </button>
+                    {extra && (
+                      <div className="flex flex-col gap-2 px-4 py-3">
+                        {choices[t.id] && (
+                          <p className="pulp-label text-lg leading-tight">
+                            {extra.title}: {choices[t.id]}
+                          </p>
+                        )}
+                        <SpecializationDialog
+                          label={choices[t.id] ? "Zmień" : extra.add}
+                          title={extra.title}
+                          options={extra.options}
+                          typed={false}
+                          onPick={(choice) => onChoose(t.id, choice)}
+                        />
+                      </div>
+                    )}
                   </li>
                 );
               })}

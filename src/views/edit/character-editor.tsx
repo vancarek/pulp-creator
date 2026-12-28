@@ -22,6 +22,7 @@ import { characterStore } from "@/lib/character-store";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { type EditorDraft, editorDrafts } from "@/lib/editor-draft";
 import { findArchetype } from "@/lib/rules/archetypes";
+import { TALENT_CHOICES } from "@/lib/rules/talent-choices";
 import { cn } from "@/lib/utils";
 
 import { StepArchetype } from "./step-archetype";
@@ -96,7 +97,10 @@ export function CharacterEditor({
   const done = [
     !!archetype,
     !!archetype && !coreMissing,
-    state.character.talentIds.length === TALENT_SLOTS,
+    state.character.talentIds.length === TALENT_SLOTS &&
+      state.character.talentIds.every(
+        (id) => !TALENT_CHOICES[id] || !!state.character.talentChoices[id],
+      ),
     left === 0,
   ];
   // No skipping ahead: the first step still to do is as far as one can go.

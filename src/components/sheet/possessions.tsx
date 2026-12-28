@@ -32,7 +32,11 @@ export function Possessions({
                 const talent = findTalent(id);
                 return (
                   <li key={id}>
-                    <strong className="pulp-label">{talent?.name ?? id}</strong>
+                    <strong className="pulp-label">
+                      {talent?.name ?? id}
+                      {character.talentChoices[id] &&
+                        ` (${character.talentChoices[id]})`}
+                    </strong>
                     {talent && ` — ${talent.summary}`}
                   </li>
                 );
