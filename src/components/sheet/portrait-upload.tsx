@@ -38,8 +38,8 @@ export function PortraitUpload({
   if (!own && !onChange) return null;
 
   return (
-    <div className="w-36 shrink-0 lg:w-60">
-      <div className="group relative h-44 overflow-hidden rounded-lg border-2 border-navy bg-card shadow-[4px_4px_0_var(--navy)] lg:h-80">
+    <div className="w-36 shrink-0 lg:w-48">
+      <div className="group relative h-44 overflow-hidden rounded-lg border-2 border-navy bg-card shadow-[4px_4px_0_var(--navy)] lg:h-60">
         {own && (
           <img
             src={own}

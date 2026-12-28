@@ -3,6 +3,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
+import type { CSSProperties } from "react";
 
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
@@ -10,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
+import { rowsFor, shadedRow } from "@/lib/column-stripes";
 import { ARCHETYPE_POINTS, specializationId } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { findSkill, skillBase, SKILLS } from "@/lib/rules/skills";
@@ -105,6 +107,17 @@ export function StepBonus({ state, dispatch }: StepProps) {
       a.name.localeCompare(b.name, "pl"),
   );
 
+  // A row that has nothing left to add takes no place in the list.
+  const shown = skills.filter(
+    ({ add }) =>
+      !add ||
+      add.any ||
+      add.fixed.some(
+        (name) =>
+          !state.extra.some((s) => s.id === specializationId(add.baseId, name)),
+      ),
+  );
+
   function addSpecialization(baseId: string, name: string) {
     const def = findSkill(baseId);
     if (!def) return;
@@ -138,8 +151,18 @@ export function StepBonus({ state, dispatch }: StepProps) {
         <CardContent className="px-0">
           {/* On a computer, listed as the sheet lists them: down the columns,
               a line to a skill. */}
-          <ul className="grid sm:grid-cols-2 lg:block lg:columns-2 lg:gap-x-6 lg:px-4 lg:py-2">
-            {skills.map((skill) => {
+          <ul
+            className="grid sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--two),auto)] sm:gap-x-1 lg:px-2 lg:py-2"
+            style={{ "--two": rowsFor(shown.length, 2) } as CSSProperties}
+          >
+            {shown.map((skill, index) => {
+              // Every other row shaded, right across the columns.
+              const stripe = cn(
+                index % 2 === 1 && "bg-navy/10",
+                shadedRow(index, shown.length, 2)
+                  ? "sm:bg-navy/10"
+                  : "sm:bg-transparent",
+              );
               if (skill.add) {
                 const { baseId, any, fixed } = skill.add;
                 const taken = (name: string) =>
@@ -148,11 +171,13 @@ export function StepBonus({ state, dispatch }: StepProps) {
                   );
                 const offered = any ? SPECIALIZATIONS[baseId] : null;
                 const missing = fixed.filter((name) => !taken(name));
-                if (!any && !missing.length) return null;
                 return (
                   <li
                     key={skill.id}
-                    className="flex break-inside-avoid flex-col gap-2 px-4 py-4 even:bg-navy/10 lg:flex-row lg:items-center lg:px-2 lg:py-1 lg:even:bg-transparent"
+                    className={cn(
+                      "flex flex-col gap-2 px-4 py-4 lg:flex-row lg:items-center lg:px-2 lg:py-1",
+                      stripe,
+                    )}
                   >
                     <p className="pulp-label text-lg leading-tight lg:min-w-0 lg:flex-1 lg:text-base">
                       {skill.name}
@@ -207,7 +232,10 @@ export function StepBonus({ state, dispatch }: StepProps) {
                 <li
                   key={skill.id}
                   id={`skill-${skill.id}`}
-                  className="flex break-inside-avoid flex-col gap-2.5 px-4 py-4 even:bg-navy/10 lg:flex-row lg:items-center lg:gap-2 lg:px-2 lg:py-1 lg:even:bg-transparent"
+                  className={cn(
+                    "flex flex-col gap-2.5 px-4 py-4 lg:flex-row lg:items-center lg:gap-2 lg:px-2 lg:py-1",
+                    stripe,
+                  )}
                 >
                   <p className="flex items-baseline justify-between gap-2 lg:min-w-0 lg:flex-1">
                     <span className="pulp-label min-w-0 text-lg leading-tight lg:text-base">

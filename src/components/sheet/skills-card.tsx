@@ -1,19 +1,42 @@
+import type { CSSProperties } from "react";
+
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
 import type { Character } from "@/lib/character";
+import { rowsFor, shadedRow } from "@/lib/column-stripes";
 import { sheetSkills } from "@/lib/sheet-skills";
+import { cn } from "@/lib/utils";
 
 export function SkillsCard({ character }: { character: Character }) {
+  const skills = sheetSkills(character);
+  const rows = (columns: number) => rowsFor(skills.length, columns);
+  const shaded = (index: number, columns: number) =>
+    shadedRow(index, skills.length, columns);
   return (
     <Card className="[--frame:var(--navy)]">
       <SectionHeading band>Umiejętności</SectionHeading>
       <CardContent>
-        <ul className="gap-x-5 sm:columns-2 lg:columns-3 xl:columns-4">
-          {sheetSkills(character).map((skill) => (
+        <ul
+          className="grid gap-x-1 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--two),auto)] lg:grid-cols-3 lg:grid-rows-[repeat(var(--three),auto)] xl:grid-cols-4 xl:grid-rows-[repeat(var(--four),auto)] print:grid-cols-2 print:grid-rows-[repeat(var(--two),auto)]"
+          style={
+            {
+              "--two": rows(2),
+              "--three": rows(3),
+              "--four": rows(4),
+            } as CSSProperties
+          }
+        >
+          {skills.map((skill, index) => (
             <li
               key={skill.key}
-              className="flex break-inside-avoid items-center gap-2 px-2 py-1"
+              className={cn(
+                "flex items-center gap-2 px-2 py-1",
+                shaded(index, 1) && "bg-navy/10",
+                shaded(index, 2) ? "sm:bg-navy/10" : "sm:bg-transparent",
+                shaded(index, 3) ? "lg:bg-navy/10" : "lg:bg-transparent",
+                shaded(index, 4) ? "xl:bg-navy/10" : "xl:bg-transparent",
+              )}
             >
               <span className="pulp-label min-w-0 flex-1 text-[0.95rem] leading-tight text-ink">
                 {skill.name}{" "}

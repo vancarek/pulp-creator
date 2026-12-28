@@ -29,26 +29,15 @@ export function CharacteristicsCard({
               >
                 {key}
               </abbr>
-              {/* The tag sits under the box: beside it there's no room on a phone. */}
-              <div className="flex flex-col items-center gap-1">
-                <ValueBox
-                  value={character.characteristics[key]}
-                  size="lg"
-                  // As the editor shows the picked one.
-                  className={cn(
-                    core && "border-4 border-navy bg-navy text-card",
-                  )}
-                />
-                {core && (
-                  <span className="pulp-label text-xs leading-none text-navy uppercase">
-                    główna
-                  </span>
-                )}
-              </div>
+              <ValueBox
+                value={character.characteristics[key]}
+                size="lg"
+                // As the editor shows the picked one.
+                className={cn(core && "border-4 border-navy bg-navy text-card")}
+              />
             </div>
           );
         })}
-        {/* Level with its neighbours, however tall the row is with a tag. */}
         <div className="flex items-start gap-2">
           <span className={cn(statLabel, "leading-[3.5rem]")}>Ruch</span>
           <span className="grid h-14 w-16 place-items-center rounded-2xl border-2 border-[var(--frame)] bg-card font-display text-3xl font-bold">

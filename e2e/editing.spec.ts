@@ -252,3 +252,18 @@ test("a gadget is picked along with its talent", async ({ page }) => {
   await expect(page.getByText("Gadżet: Plecak odrzutowy")).toBeVisible();
   await expect(next).toBeEnabled();
 });
+
+test("a computer asks in a window before starting over", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("tab", { name: "Użytkowe" }).click();
+  await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
+  await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  const dialog = page.getByRole("dialog", { name: "Cofnąć wszystkie zmiany?" });
+  await dialog.getByRole("button", { name: "Tak, od nowa" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("Krok 1 z 5")).toBeVisible();
+});

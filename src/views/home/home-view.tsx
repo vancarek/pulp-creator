@@ -42,7 +42,7 @@ export function HomeView() {
         <p className="text-destructive">{characters.error}</p>
       )}
       {characters.status === "ok" && (
-        <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2">
+        <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2 lg:max-w-6xl">
           {characters.data.map((character, index) => {
             const nowadays = NOWADAYS[index % NOWADAYS.length];
             const archetype = findArchetype(character.archetypeId);
