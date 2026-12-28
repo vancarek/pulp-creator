@@ -14,7 +14,7 @@ export function SendSheet({ character }: { character: Character }) {
   return (
     <>
       <div className="flex flex-col items-center gap-4 print:hidden">
-        <Lead className="max-w-md text-center text-balance">
+        <Lead className="max-w-md text-center text-balance lg:max-w-2xl lg:text-3xl">
           <span className="block">Twój Bohater jest gotowy.</span>
           <span className="block">
             Zapisz kartę jako <b>PDF</b> i wyślij ją <b>Mistrzowi Gry</b>.

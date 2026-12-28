@@ -85,7 +85,7 @@ export function CharacterSheet({
             value="investigator"
             className="h-10 rounded-t-xl rounded-b-none bg-chrome-foreground/20 text-lg text-chrome-foreground hover:text-chrome-foreground data-active:bg-paper data-active:text-navy"
           >
-            Badacz
+            Bohater
           </TabsTrigger>
           <TabsTrigger
             value="story"

@@ -175,7 +175,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                   <li
                     key={skill.id}
                     className={cn(
-                      "flex flex-col gap-2 px-4 py-4 lg:flex-row lg:items-center lg:px-2 lg:py-1",
+                      "flex flex-col gap-2 px-4 py-4 lg:flex-row lg:items-center lg:py-1 lg:pr-24 lg:pl-2",
                       stripe,
                     )}
                   >
@@ -183,7 +183,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                       {skill.name}
                     </p>
                     {offered && (
-                      <div className="flex flex-col lg:w-80">
+                      <div className="flex flex-col lg:w-56">
                         <SpecializationDialog
                           label={offered.add}
                           title={skill.name}
@@ -197,7 +197,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                       <Button
                         key={name}
                         variant="outline"
-                        className="w-full border-2 border-dashed border-navy text-navy lg:w-80"
+                        className="w-full border-2 border-dashed border-navy text-navy lg:w-56"
                         onClick={() => addSpecialization(baseId, name)}
                       >
                         <PlusIcon data-icon="inline-start" weight="bold" />
@@ -237,7 +237,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                     stripe,
                   )}
                 >
-                  <p className="flex items-baseline justify-between gap-2 lg:min-w-0 lg:flex-1">
+                  <p className="flex items-baseline justify-between gap-2 lg:min-w-0 lg:flex-1 lg:justify-start">
                     <span className="pulp-label min-w-0 text-lg leading-tight lg:text-base">
                       {skill.name}
                     </span>
@@ -245,7 +245,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                         row when it filled. */}
                     <span
                       className={cn(
-                        "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red",
+                        "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red lg:w-auto",
                         !bonus && "invisible",
                       )}
                     >
