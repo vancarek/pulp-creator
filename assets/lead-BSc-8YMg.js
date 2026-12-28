@@ -1,0 +1,1 @@
+import{r as e,t}from"./index-XClLrv0L.js";var n=`text-center text-lg leading-snug font-medium`,r=t();function i({children:t,className:i}){return r.jsx(`p`,{className:e(n,`py-3`,i),children:t})}export{i as t};
