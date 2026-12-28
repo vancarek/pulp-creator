@@ -99,6 +99,13 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - "Skopiuj link do karty" carries a changed sheet, minus the portrait, in the link's hash
   (`src/lib/share-link.ts`).
 
+## Tests
+
+- `e2e/veteran-flow.spec.ts` and `e2e/new-hero-flow.spec.ts` go the whole way,
+  from the first question to the sheet the Game Master opens from the link.
+  Their expected values are worked out by hand from the rules, not read from
+  `src/`: a new keeper's character gets an entry in `VETERANS`.
+
 ## Workflow Rules
 
 - Don't re-run the full validate gate locally before pushing once CI exists
