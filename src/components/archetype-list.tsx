@@ -8,29 +8,24 @@ import {
   archetypesWith,
   type ArchetypeDef,
 } from "@/lib/rules/archetypes";
-import {
-  characteristicName,
-  CHARACTERISTICS,
-} from "@/lib/rules/characteristics";
+import { CHARACTERISTICS } from "@/lib/rules/characteristics";
+import { coreNames } from "@/lib/rules/core-names";
 
 function Facts({ label, children }: { label: string; children: string }) {
   return (
     <div>
       <dt className="pulp-label text-navy uppercase">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+      <dd className="text-lg leading-snug font-medium">{children}</dd>
     </div>
   );
 }
-
-const coreNames = (archetype: ArchetypeDef) =>
-  archetype.coreOptions.map(characteristicName).join(" lub ");
 
 /** What the book says about playing the archetype, past its description. */
 export function ArchetypeFacts({ archetype }: { archetype: ArchetypeDef }) {
   const core = coreNames(archetype);
   return (
     <dl className="flex flex-col gap-2">
-      <Facts label="Cecha podstawowa">
+      <Facts label="Cecha główna">
         {archetype.coreOptions.length > 1 ? `do wyboru: ${core}` : core}
       </Facts>
       <Facts label="Umiejętności (100 punktów)">
@@ -55,11 +50,13 @@ export function CoreFilter({
 }) {
   return (
     <div
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap justify-center gap-2"
       role="group"
-      aria-label="Cecha podstawowa"
+      aria-label="Cecha główna"
     >
-      <span className="pulp-label text-navy uppercase">Cecha:</span>
+      <span className="pulp-label w-full text-center text-xl text-navy uppercase">
+        Cecha główna
+      </span>
       <Button
         size="sm"
         variant={value === null ? "default" : "outline"}

@@ -1,5 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
 
+import { cn } from "@/lib/utils";
+
 import { APP_ROOT, routes } from "./routes";
 
 export function AppShell() {
@@ -9,20 +11,28 @@ export function AppShell() {
     pathname === APP_ROOT || pathname.startsWith(`${APP_ROOT}/`)
       ? routes.appHome
       : routes.reference;
+  // The upgrade needs the height: there the header scrolls away with the page.
+  const scrollsAway = pathname.endsWith("/edytuj");
   return (
     <>
-      <header className="pulp-marble sticky top-0 z-10 pt-[env(safe-area-inset-top)] print:hidden">
+      <header
+        className={cn(
+          "pulp-marble z-10 border-b-[5px] border-navy pt-[env(safe-area-inset-top)] print:hidden",
+          !scrollsAway && "sticky top-0",
+        )}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:h-20">
           <Link
             to={home}
-            className="pulp-heading rounded-sm text-3xl leading-none outline-none focus-visible:ring-3 focus-visible:ring-ring sm:text-5xl"
+            aria-label="Pulp Cthulhu"
+            className="pulp-logo rounded-sm text-4xl leading-none outline-none focus-visible:ring-3 focus-visible:ring-ring sm:text-5xl"
           >
-            Pulp Cthulhu
+            <b>P</b>ulp <b>C</b>thulhu
           </Link>
         </div>
       </header>
-      {/* The frame fills the screen; only its content keeps a readable width. */}
-      <main className="pulp-frame flex-1 px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] print:border-0 print:p-0">
+      {/* The page fills the screen; only its content keeps a readable width. */}
+      <main className="flex-1 px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] print:p-0">
         <div className="mx-auto max-w-6xl print:max-w-none">
           <Outlet />
         </div>

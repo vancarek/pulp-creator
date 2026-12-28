@@ -1,0 +1,143 @@
+import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+
+import { PosterPill } from "@/components/poster-pill";
+import { Sunburst } from "@/components/sunburst";
+import { cn } from "@/lib/utils";
+
+/** A card in the navy frame, turning to the red one when pointed at. */
+export const NAVY_FRAME = "[--frame:var(--navy)] [--other:var(--pulp-red)]";
+export const RED_FRAME = "[--frame:var(--pulp-red)] [--other:var(--navy)]";
+
+const RAYS =
+  "fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]";
+
+/** How long the follow-up question stays before the card opens. */
+const ASKING_MS = 900;
+
+/**
+ * A choice to tap, drawn like a poster: a sunburst behind a round medallion,
+ * the title and a pill — stacked under a year band, or in a row without one,
+ * the medallion to the left.
+ */
+export function PosterCard({
+  to,
+  frame,
+  year,
+  row = false,
+  medallion,
+  medallionClassName,
+  title,
+  action,
+  followUp,
+}: {
+  to: string;
+  /** `NAVY_FRAME` or `RED_FRAME`. */
+  frame: string;
+  year?: string;
+  row?: boolean;
+  medallion: ReactNode;
+  medallionClassName: string;
+  title: string;
+  action: string;
+  /** A question the pill asks on the way, after the card is picked. */
+  followUp?: string;
+}) {
+  const navigate = useNavigate();
+  const [asked, setAsked] = useState(false);
+
+  useEffect(() => {
+    if (!asked) return;
+    const timer = setTimeout(() => void navigate(to), ASKING_MS);
+    return () => clearTimeout(timer);
+  }, [asked, navigate, to]);
+
+  function ask(event: MouseEvent) {
+    // A new tab or window opens straight away.
+    const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+    if (!followUp || elsewhere) return;
+    event.preventDefault();
+    setAsked(true);
+  }
+
+  return (
+    <Link
+      to={to}
+      onClick={ask}
+      className={cn(
+        "group flex w-full flex-col rounded-xl text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        frame,
+      )}
+    >
+      {year && (
+        <span className="rounded-t-xl bg-[var(--frame)] py-0.5 font-display text-lg font-bold tracking-[0.3em] text-chrome-foreground italic">
+          {year}
+        </span>
+      )}
+      {/* Framed on its own: under a year band the frame starts where the band
+          ends, so no corner is rounded twice. */}
+      <span
+        className={cn(
+          "flex flex-1 flex-col overflow-hidden border-[5px] border-[var(--frame)] bg-[color-mix(in_oklab,var(--frame)_10%,var(--card))]",
+          year ? "rounded-b-xl border-t-0" : "rounded-xl",
+        )}
+      >
+        {/* The sheet's sunburst, right up to the frame, behind the badge. */}
+        <span
+          className={cn(
+            "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
+            // A row is tight so a long name stays on one line on a 360px phone.
+            row
+              ? "gap-2 px-2 lg:gap-4 lg:px-4 lg:py-12"
+              : "flex-col gap-1.5 px-3",
+          )}
+        >
+          {/* Centred on the medallion, wherever it sits. */}
+          <Sunburst
+            x={row ? 48 : "50%"}
+            y={row ? "50%" : 48}
+            className={cn(RAYS, row && "lg:hidden")}
+          />
+          {/* A computer's row has a larger medallion, so its middle is
+              further in. */}
+          {row && (
+            <Sunburst x={88} y="50%" className={cn(RAYS, "max-lg:hidden")} />
+          )}
+          <span
+            className={cn(
+              "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)]",
+              medallionClassName,
+            )}
+          >
+            {medallion}
+          </span>
+          <span
+            className={cn(
+              "flex flex-col items-center gap-1.5",
+              row && "min-w-0 flex-1 self-center lg:gap-4",
+            )}
+          >
+            <h2
+              className={cn(
+                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+                row ? "text-3xl tracking-normal lg:text-5xl" : "text-4xl",
+              )}
+            >
+              {title}
+            </h2>
+            <PosterPill
+              action={action}
+              followUp={followUp}
+              asked={asked}
+              className={cn(
+                "px-4 py-1 text-sm",
+                row &&
+                  "w-45 max-w-full rounded-xl px-3 lg:w-auto lg:px-6 lg:py-2 lg:text-xl",
+              )}
+            />
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}

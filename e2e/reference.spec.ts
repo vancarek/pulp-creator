@@ -27,7 +27,9 @@ test("the front page stays the reference and the app lives under /app", async ({
   page,
 }) => {
   await page.goto("app");
-  await expect(page.getByRole("heading", { name: "Badacze" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Kim jesteś?" }),
+  ).toBeVisible();
   // The title leads back to the area you are in.
   await page.getByRole("link", { name: "Pulp Cthulhu" }).click();
   await expect(page).toHaveURL(/\/app$/);

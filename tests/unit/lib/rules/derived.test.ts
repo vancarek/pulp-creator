@@ -69,7 +69,11 @@ describe("derive", () => {
   it("computes the sheet's derived values", () => {
     expect(
       derive(
-        character({ skills: [{ id: "mity-cthulhu", value: 6 }], age: 25 }),
+        character({
+          archetypeId: "seeker",
+          skills: [{ id: "mity-cthulhu", value: 6 }],
+          age: 25,
+        }),
       ),
     ).toEqual({
       hp: 25,
@@ -80,6 +84,9 @@ describe("derive", () => {
       build: 0,
       damageBonus: "0",
     });
+  });
+  it("gives Pulp hit points before an archetype is picked", () => {
+    expect(derive(character({ archetypeId: null })).hp).toBe(25);
   });
   it("allows 99 Sanity without Cthulhu Mythos", () => {
     expect(derive(character()).maxSanity).toBe(99);

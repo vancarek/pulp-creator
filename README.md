@@ -25,3 +25,8 @@ Workflowy w `.github/workflows/` wywołują wspólne pipeline'y z maat-core:
 - `cd.yml` po pushu na `main`: build i publikacja na GitHub Pages (przez gałąź `pages-content`).
 
 Jeśli Pages się nie włączy samo przy pierwszym wdrożeniu: **Settings → Pages → Source: GitHub Actions**.
+
+## Ikony
+
+Poza [Phosphor](https://phosphoricons.com) (MIT): wisiorek i trąbka z [game-icons.net](https://game-icons.net)
+([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), piramida z [Lucide](https://lucide.dev) (ISC).

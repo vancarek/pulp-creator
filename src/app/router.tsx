@@ -6,9 +6,12 @@ import { AppShell } from "./app-shell";
 const HomeView = lazy(() =>
   import("../views/home/home-view").then((m) => ({ default: m.HomeView })),
 );
-const PortraitView = lazy(() =>
-  import("../views/portrait/portrait-view").then((m) => ({
-    default: m.PortraitView,
+const StartView = lazy(() =>
+  import("../views/start/start-view").then((m) => ({ default: m.StartView })),
+);
+const NewCharacterView = lazy(() =>
+  import("../views/new/new-character-view").then((m) => ({
+    default: m.NewCharacterView,
   })),
 );
 const EditView = lazy(() =>
@@ -44,7 +47,23 @@ export function AppRouter() {
               index
               element={
                 <Suspense>
+                  <StartView />
+                </Suspense>
+              }
+            />
+            <Route
+              path="badacze"
+              element={
+                <Suspense>
                   <HomeView />
+                </Suspense>
+              }
+            />
+            <Route
+              path="nowa"
+              element={
+                <Suspense>
+                  <NewCharacterView />
                 </Suspense>
               }
             />
@@ -53,14 +72,6 @@ export function AppRouter() {
               element={
                 <Suspense>
                   <CharacterView />
-                </Suspense>
-              }
-            />
-            <Route
-              path="p/:slug/portret"
-              element={
-                <Suspense>
-                  <PortraitView />
                 </Suspense>
               }
             />

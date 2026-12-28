@@ -1,5 +1,6 @@
 import "@fontsource/alfa-slab-one/latin-400.css";
 import "@fontsource/alfa-slab-one/latin-ext-400.css";
+import "@fontsource/amarante/latin-400.css";
 import "@fontsource/barlow-condensed/latin-400.css";
 import "@fontsource/barlow-condensed/latin-500.css";
 import "@fontsource/barlow-condensed/latin-600.css";
@@ -12,8 +13,6 @@ import "@fontsource/barlow-condensed/latin-ext-600.css";
 import "@fontsource/barlow-condensed/latin-ext-700-italic.css";
 import "@fontsource/barlow-condensed/latin-ext-700.css";
 import "@fontsource/barlow-condensed/latin-ext-900-italic.css";
-import "@fontsource/rye/latin-400.css";
-import "@fontsource/rye/latin-ext-400.css";
 import "./app/globals.css";
 
 import { StrictMode } from "react";

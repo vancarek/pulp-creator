@@ -96,22 +96,26 @@
   "talentIds": [],
   "portrait": null,
   "backstory": {
-    "description": "",
-    "ideology": "",
-    "significantPeople": "",
+    "description": "Odkrywca z Salem",
+    "ideology": "Od wypłaty do wypłaty, byle wytrzymać w pracy. Przynajmniej mogę wędrować, szukać okultystycznych rzeczy w Salem, a potem tylko 8h pracy i od nowa.",
+    "significantPeople": "Harvey Smith",
     "meaningfulLocations": "",
-    "treasuredPossessions": "",
+    "treasuredPossessions": "paranormalny amulet, łopata, lupa, spirytus",
     "traits": "",
-    "injuries": "",
-    "phobias": "",
+    "injuries": "brak palca, blizna na twarzy po wypaleniu kwasem",
+    "phobias": "szok pourazowy po utracie palca.",
     "arcaneTomes": "",
     "encounters": ""
   },
   "equipment": "",
   "spendingLevel": "",
-  "cash": "",
+  "cash": "125$ + 155$",
   "assets": "",
-  "fellows": [],
+  "fellows": [
+    { "character": "Dave Fitch", "player": "" },
+    { "character": "Harvey Smith", "player": "" },
+    { "character": "Lawrence O'Neal", "player": "" }
+  ],
   "notes": "",
   "updatedAt": "2026-12-22T00:00:00Z"
 }

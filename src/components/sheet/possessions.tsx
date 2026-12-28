@@ -1,70 +1,96 @@
 import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
+import { UpgradeLink } from "@/components/sheet/upgrade-link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
+import { TALENT_SLOTS } from "@/lib/character-editor";
 import { findTalent } from "@/lib/rules/talents";
 
 function Empty() {
-  return <p className="text-muted-foreground">Jeszcze nic tu nie ma.</p>;
+  return <p className="text-2xl font-bold">—</p>;
 }
 
-export function Possessions({ character }: { character: Character }) {
+export function Possessions({
+  character,
+  upgradable = false,
+}: {
+  character: Character;
+  /** Whether missing talents can be picked from here. */
+  upgradable?: boolean;
+}) {
+  const missing = upgradable && character.talentIds.length < TALENT_SLOTS;
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Card>
-        <SectionHeading className="px-4">Talenty</SectionHeading>
-        <CardContent>
-          {character.talentIds.length === 0 ? (
-            <Empty />
-          ) : (
-            <ul className="flex flex-col gap-2">
+        <SectionHeading band>Talenty</SectionHeading>
+        <CardContent className="flex flex-col gap-3">
+          {character.talentIds.length > 0 && (
+            <dl className="flex flex-col gap-2">
               {character.talentIds.map((id) => {
                 const talent = findTalent(id);
+                const choice = character.talentChoices[id];
+                const name = talent?.name ?? id;
                 return (
-                  <li key={id}>
-                    <strong className="pulp-label">{talent?.name ?? id}</strong>
-                    {talent && ` — ${talent.summary}`}
-                  </li>
+                  <LabeledValue
+                    key={id}
+                    large
+                    label={choice ? `${name} (${choice})` : name}
+                  >
+                    {talent?.summary}
+                  </LabeledValue>
                 );
               })}
-            </ul>
+            </dl>
           )}
+          {missing && (
+            <UpgradeLink step={3}>
+              {character.talentIds.length
+                ? "Dobierz talent"
+                : "Wybierz talenty"}
+            </UpgradeLink>
+          )}
+          {!missing && character.talentIds.length === 0 && <Empty />}
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading className="px-4">Gotówka i Dobytek</SectionHeading>
+        <SectionHeading band>Gotówka i Dobytek</SectionHeading>
         <CardContent>
           <dl className="flex flex-col gap-2">
-            <LabeledValue label="Poziom wydatków">
+            <LabeledValue large label="Poziom wydatków">
               {character.spendingLevel}
             </LabeledValue>
-            <LabeledValue label="Gotówka">{character.cash}</LabeledValue>
-            <LabeledValue label="Dobytek">{character.assets}</LabeledValue>
+            <LabeledValue large label="Gotówka">
+              {character.cash}
+            </LabeledValue>
+            <LabeledValue large label="Dobytek">
+              {character.assets}
+            </LabeledValue>
           </dl>
         </CardContent>
       </Card>
       <Card className="[--frame:var(--navy)]">
-        <SectionHeading className="px-4">Ekwipunek</SectionHeading>
-        <CardContent className="whitespace-pre-line">
+        <SectionHeading band>Ekwipunek</SectionHeading>
+        <CardContent className="text-2xl font-bold whitespace-pre-line">
           {character.equipment || <Empty />}
         </CardContent>
       </Card>
       <Card>
-        <SectionHeading className="px-4">Znajomi Bohaterowie</SectionHeading>
+        <SectionHeading band>Znajomi Bohaterowie</SectionHeading>
         <CardContent>
           {character.fellows.length === 0 ? (
             <Empty />
           ) : (
-            <dl className="grid grid-cols-2 gap-2">
+            <ul className="flex flex-col gap-1 text-2xl font-bold">
               {character.fellows.map((fellow) => (
-                <LabeledValue
+                <li
                   key={`${fellow.character}-${fellow.player}`}
-                  label={fellow.player || "Gracz"}
+                  className="border-b border-navy/60 pb-1"
                 >
                   {fellow.character}
-                </LabeledValue>
+                  {fellow.player && ` (${fellow.player})`}
+                </li>
               ))}
-            </dl>
+            </ul>
           )}
         </CardContent>
       </Card>

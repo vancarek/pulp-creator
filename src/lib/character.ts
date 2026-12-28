@@ -114,7 +114,9 @@ const CharacterSchema = v.object({
   archetypeBonus: v.optional(v.record(v.string(), valueSchema)),
   weapons: v.optional(v.array(v.unknown()), []),
   talentIds: v.optional(v.array(v.string()), []),
-  /** A file name in the data repository's portraits/. */
+  /** What was picked along with a talent (a gadget, a weapon), by talent id. */
+  talentChoices: v.optional(v.record(v.string(), v.string()), {}),
+  /** The player's own picture as a data URL; null shows the placeholder. */
   portrait: v.nullable(v.string()),
   backstory: BackstorySchema,
   equipment: text,

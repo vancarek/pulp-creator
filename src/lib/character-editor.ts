@@ -35,9 +35,42 @@ export type EditorAction =
   | { type: "removeSpecialization"; id: string }
   | { type: "bonus"; id: string; points: number }
   /** Chooses the talent, or gives it back when already chosen. */
-  | { type: "talent"; id: string };
+  | { type: "talent"; id: string }
+  /** What goes with a chosen talent. */
+  | { type: "talentChoice"; id: string; choice: string }
+  /** Takes back every point, or both talents. */
+  | { type: "clear"; part: "bonus" | "talents" }
+  /** Everything back to what the card says. */
+  | { type: "restart"; character: Character };
 
 export const TALENT_SLOTS = 2;
+
+/** Without what a talent no longer chosen had brought. */
+function withoutTalentSkills(
+  state: EditorState,
+  talentIds: string[],
+): EditorState {
+  const lost = (id: string) => {
+    const talent = findSkill(id)?.talent;
+    return !!talent && !talentIds.includes(talent);
+  };
+  return {
+    ...state,
+    character: {
+      ...state.character,
+      talentIds,
+      talentChoices: Object.fromEntries(
+        Object.entries(state.character.talentChoices).filter(([id]) =>
+          talentIds.includes(id),
+        ),
+      ),
+    },
+    extra: state.extra.filter((s) => !lost(s.id)),
+    bonus: Object.fromEntries(
+      Object.entries(state.bonus).filter(([id]) => !lost(id)),
+    ),
+  };
+}
 
 /** The characteristics with the core one raised (never lowered). */
 function raised(
@@ -118,6 +151,12 @@ export function editorReducer(
 ): EditorState {
   const { character } = state;
   switch (action.type) {
+    case "clear":
+      return action.part === "bonus"
+        ? { ...state, bonus: {} }
+        : withoutTalentSkills(state, []);
+    case "restart":
+      return startEditing(action.character);
     case "field": {
       const { archetypeId } = action.patch;
       // Another archetype has other skills: the points are spent anew.
@@ -189,11 +228,18 @@ export function editorReducer(
       const points = clamp(action.points, 0, current + pointsLeft(state));
       return { ...state, bonus: { ...state.bonus, [action.id]: points } };
     }
+    case "talentChoice": {
+      const talentChoices = {
+        ...character.talentChoices,
+        [action.id]: action.choice,
+      };
+      return { ...state, character: { ...character, talentChoices } };
+    }
     case "talent": {
       const { talentIds } = character;
       if (talentIds.includes(action.id)) {
         const rest = talentIds.filter((id) => id !== action.id);
-        return { ...state, character: { ...character, talentIds: rest } };
+        return withoutTalentSkills(state, rest);
       }
       if (talentIds.length >= TALENT_SLOTS) return state;
       return {

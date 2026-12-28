@@ -1,6 +1,8 @@
+import { CloverIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
+
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import type { Character } from "@/lib/character";
 import type { DerivedStats } from "@/lib/rules/derived";
 
@@ -8,30 +10,28 @@ function Tracker({
   label,
   current,
   max,
+  note,
 }: {
   label: string;
-  current: number | string;
+  current: ReactNode;
   max?: number;
+  /** How the value comes about. */
+  note: string;
 }) {
   return (
     <div className="flex flex-col rounded-sm border-2 border-ink/30 bg-card px-3 py-2">
       <span className="pulp-label text-xs text-navy uppercase">{label}</span>
-      <span className="font-display text-3xl font-bold tabular-nums">
+      {/* As tall as a line of digits, so an icon sits where a number would. */}
+      <span className="flex h-9 items-baseline font-display text-3xl font-bold tabular-nums">
         {current}
         {max !== undefined && (
           <span className="text-lg text-muted-foreground">/{max}</span>
         )}
       </span>
+      <span className="pulp-label mt-auto pt-1 text-sm leading-tight text-muted-foreground">
+        {note}
+      </span>
     </div>
-  );
-}
-
-function Flag({ label, checked }: { label: string; checked: boolean }) {
-  return (
-    <label className="pulp-label flex items-center gap-2 text-sm">
-      <Checkbox checked={checked} readOnly />
-      {label}
-    </label>
   );
 }
 
@@ -43,44 +43,43 @@ export function TrackersCard({
   derived: DerivedStats;
 }) {
   return (
-    <Card className="pulp-marble bg-salmon">
-      <SectionHeading className="px-4" as="h2">
-        Punkty
-      </SectionHeading>
-      <CardContent className="flex flex-col gap-3">
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-          <Tracker
-            label="Punkty Wytrzymałości"
-            current={character.currentHp ?? derived.hp}
-            max={derived.hp}
-          />
-          <Tracker
-            label="Punkty Poczytalności"
-            current={character.currentSanity ?? derived.sanity}
-            max={derived.maxSanity}
-          />
-          <Tracker
-            label="Punkty Magii"
-            current={character.currentMp ?? derived.mp}
-            max={derived.mp}
-          />
-          <Tracker
-            label="Szczęście"
-            // Rolled at the table: an empty box until then.
-            current={character.currentLuck ?? (character.luck || "—")}
-          />
-        </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <Flag label="Agonia" checked={character.majorWound} />
-          <Flag
-            label="Chwilowa Niepoczytalność"
-            checked={character.temporaryInsanity}
-          />
-          <Flag
-            label="Czasowa Niepoczytalność"
-            checked={character.indefiniteInsanity}
-          />
-        </div>
+    <Card>
+      <SectionHeading band>Punkty</SectionHeading>
+      <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-2">
+        <Tracker
+          label="Punkty Wytrzymałości"
+          current={character.currentHp ?? derived.hp}
+          max={derived.hp}
+          note="(KON + BC) / 5"
+        />
+        <Tracker
+          label="Punkty Poczytalności"
+          current={character.currentSanity ?? derived.sanity}
+          max={derived.maxSanity}
+          note="= MOC"
+        />
+        <Tracker
+          label="Punkty Magii"
+          current={character.currentMp ?? derived.mp}
+          max={derived.mp}
+          note="MOC / 5"
+        />
+        <Tracker
+          label="Szczęście"
+          // Rolled at the table: an empty box until then.
+          current={
+            character.currentLuck ??
+            (character.luck || (
+              <CloverIcon
+                weight="duotone"
+                role="img"
+                aria-label="jeszcze nie wylosowane"
+                className="size-7 self-center text-clover"
+              />
+            ))
+          }
+          note="Losujemy na sesji"
+        />
       </CardContent>
     </Card>
   );

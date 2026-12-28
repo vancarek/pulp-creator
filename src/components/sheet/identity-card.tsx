@@ -1,37 +1,76 @@
 import { LabeledValue } from "@/components/labeled-value";
-import { Portrait } from "@/components/portrait";
+import { PortraitUpload } from "@/components/sheet/portrait-upload";
+import { UpgradeLink } from "@/components/sheet/upgrade-link";
+import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
 import { findArchetype } from "@/lib/rules/archetypes";
 
-export function IdentityCard({ character }: { character: Character }) {
+export function IdentityCard({
+  character,
+  onPortraitChange,
+  upgradable = false,
+}: {
+  character: Character;
+  onPortraitChange?: (portrait: string | null) => Promise<void>;
+  /** Whether what's missing can be picked from here. */
+  upgradable?: boolean;
+}) {
   const archetype = findArchetype(character.archetypeId);
+  const calling = [character.occupation, archetype?.name]
+    .filter(Boolean)
+    .join(" / ");
   return (
-    <Card className="gap-0 overflow-hidden py-0">
+    <Card className="gap-0 overflow-hidden py-0 lg:absolute lg:inset-0">
       <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
         1937
       </div>
-      <div className="flex flex-col gap-4 p-4 sm:flex-row">
-        <Portrait character={character} size="lg" />
-        <div className="min-w-0 flex-1">
-          <p className="pulp-label text-sm text-navy">Imię Bohatera</p>
-          <h1 className="pulp-heading mb-3 text-4xl leading-tight sm:text-5xl">
+      {/* The poster cards' hover look, always on behind the face and name. */}
+      <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center lg:gap-4 lg:text-center">
+        {/* Centred on the portrait. */}
+        <Sunburst x={88} y={104} className="fill-navy lg:hidden" />
+        <Sunburst x="50%" y="40%" className="hidden fill-navy lg:block" />
+        <PortraitUpload character={character} onChange={onPortraitChange} />
+        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-center">
+          <h1 className="pulp-heading pulp-halo text-4xl leading-tight tracking-normal [--halo:var(--card)] sm:text-5xl">
             {character.name}
           </h1>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-3">
-            <LabeledValue label="Gracz">{character.player}</LabeledValue>
-            <LabeledValue label="Profesja">{character.occupation}</LabeledValue>
-            <LabeledValue label="Archetyp">{archetype?.name}</LabeledValue>
-            <LabeledValue label="Wiek">{character.age}</LabeledValue>
-            <LabeledValue label="Płeć">{character.sex}</LabeledValue>
-            <LabeledValue label="Miejsce zamieszkania">
-              {character.residence}
-            </LabeledValue>
-            <LabeledValue label="Miejsce urodzenia">
-              {character.birthplace}
-            </LabeledValue>
-          </dl>
+          {calling && (
+            // Said again below, among the fields: here it's the name's caption.
+            <p className="pulp-label rounded-xl bg-navy px-3 py-1 text-chrome-foreground uppercase ring-4 ring-card">
+              {calling}
+            </p>
+          )}
         </div>
+      </div>
+      <div className="p-4">
+        <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+          <LabeledValue large label="Profesja">
+            {character.occupation}
+          </LabeledValue>
+          <LabeledValue large label="Wiek">
+            {character.age}
+          </LabeledValue>
+          <LabeledValue large label="Płeć">
+            {character.sex}
+          </LabeledValue>
+          <LabeledValue large label="Archetyp">
+            {archetype?.name ??
+              (upgradable ? (
+                <UpgradeLink step={1} inline>
+                  Wybierz archetyp
+                </UpgradeLink>
+              ) : (
+                "—"
+              ))}
+          </LabeledValue>
+          <LabeledValue large label="Miejsce zamieszkania">
+            {character.residence}
+          </LabeledValue>
+          <LabeledValue large label="Miejsce urodzenia">
+            {character.birthplace}
+          </LabeledValue>
+        </dl>
       </div>
     </Card>
   );

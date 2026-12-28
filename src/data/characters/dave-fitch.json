@@ -89,7 +89,7 @@
     "ideology": "",
     "significantPeople": "",
     "meaningfulLocations": "",
-    "treasuredPossessions": "",
+    "treasuredPossessions": "trąbka, laleczka voodoo wypchana używkami",
     "traits": "",
     "injuries": "",
     "phobias": "",
@@ -100,7 +100,11 @@
   "spendingLevel": "",
   "cash": "",
   "assets": "",
-  "fellows": [],
+  "fellows": [
+    { "character": "Allan Cooper", "player": "" },
+    { "character": "Harvey Smith", "player": "" },
+    { "character": "Lawrence O'Neal", "player": "" }
+  ],
   "notes": "",
   "updatedAt": "2026-12-22T00:00:00Z"
 }

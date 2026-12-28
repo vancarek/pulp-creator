@@ -1,3 +1,4 @@
+import { LabeledValue } from "@/components/labeled-value";
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Character } from "@/lib/character";
@@ -21,20 +22,17 @@ const FIELDS: [keyof Backstory, string][] = [
 export function BackstoryCard({ character }: { character: Character }) {
   return (
     <Card>
-      <SectionHeading className="px-4">Historia Bohatera</SectionHeading>
+      <SectionHeading band>Historia Bohatera</SectionHeading>
       <CardContent>
-        <dl className="grid gap-x-4 gap-y-1 md:grid-cols-2">
+        <dl className="grid gap-x-4 md:grid-cols-2">
           {FIELDS.map(([field, label]) => (
             <div
               key={field}
-              className="border-b border-navy/60 p-2 max-md:even:bg-navy/10 md:[&:nth-child(4n+3)]:bg-navy/10 md:[&:nth-child(4n+4)]:bg-navy/10"
+              className="flex flex-col p-2 max-md:even:bg-navy/10 md:[&:nth-child(4n+3)]:bg-navy/10 md:[&:nth-child(4n+4)]:bg-navy/10"
             >
-              <dt className="pulp-label text-sm text-navy">{label}</dt>
-              <dd className="min-h-6 whitespace-pre-line">
-                {character.backstory[field] || (
-                  <span className="text-muted-foreground">—</span>
-                )}
-              </dd>
+              <LabeledValue large label={label}>
+                {character.backstory[field]}
+              </LabeledValue>
             </div>
           ))}
         </dl>

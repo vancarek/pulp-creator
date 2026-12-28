@@ -1,59 +1,73 @@
-import { Link } from "react-router";
-
 import { routes } from "@/app/routes";
-import { Portrait } from "@/components/portrait";
-import { SectionHeading } from "@/components/section-heading";
-import { Card } from "@/components/ui/card";
+import { InvestigatorBadge } from "@/components/investigator-badge";
+import { Lead } from "@/components/lead";
+import { NAVY_FRAME, PosterCard } from "@/components/poster-card";
+import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
 import { findArchetype } from "@/lib/rules/archetypes";
+
+// What each veteran did back then, in turn: the cards shouldn't all say it alike.
+const BACK_THEN = ["Dawniej", "Niegdyś", "Ongiś", "Kiedyś"];
+
+// The card asks about today, or answers once there is an archetype.
+const NOWADAYS = [
+  { word: "Dzisiaj", question: "A dzisiaj?" },
+  { word: "Teraz", question: "A teraz?" },
+  { word: "Obecnie", question: "A obecnie?" },
+  { word: "Dziś", question: "Co dziś?" },
+];
 
 export function HomeView() {
   const characters = useAsync(() => characterStore.list(), []);
 
   return (
     <section className="flex flex-col gap-4">
-      <SectionHeading as="h1">Badacze</SectionHeading>
-      <p className="text-center text-muted-foreground">
-        Wybierz swoją postać. Zmiany zapisują się tylko w tej przeglądarce;
-        oryginał od Strażnika Tajemnic zostaje nietknięty.
-      </p>
+      <ViewHeader
+        backTo={routes.appHome}
+        backLabel="Wróć"
+        titleClassName="text-4xl sm:text-5xl"
+      >
+        Badacze
+      </ViewHeader>
+      <div className="flex flex-col items-center gap-1 text-center lg:py-10">
+        <p className="pulp-label text-2xl">Wybierz swoją postać</p>
+        <Lead className="max-w-md text-balance">
+          Twoje zmiany zapisują się tylko tutaj: w przeglądarce na tym
+          urządzeniu. Na innym telefonie czy komputerze ich nie zobaczysz.
+        </Lead>
+      </div>
       {characters.status === "loading" && <p>Wczytywanie…</p>}
       {characters.status === "error" && (
         <p className="text-destructive">{characters.error}</p>
       )}
       {characters.status === "ok" && (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {characters.data.map((character) => (
-            <li key={character.slug}>
-              <Link
-                to={routes.character(character.slug)}
-                className="block rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                <Card className="flex-row items-center gap-4 border-l-8 border-l-pulp-red px-4 transition-transform hover:-translate-y-0.5">
-                  <Portrait character={character} size="sm" />
-                  <div className="min-w-0">
-                    <p className="pulp-heading truncate text-2xl">
-                      {character.name}
-                    </p>
-                    <p className="pulp-label text-navy">
-                      {[
-                        character.occupation,
-                        findArchetype(character.archetypeId)?.name,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                    {character.player && (
-                      <p className="text-sm text-muted-foreground">
-                        Gracz: {character.player}
-                      </p>
-                    )}
-                  </div>
-                </Card>
-              </Link>
-            </li>
-          ))}
+        <ul className="grid gap-4 sm:mx-auto sm:w-full sm:max-w-3xl sm:grid-cols-2 lg:max-w-6xl">
+          {characters.data.map((character, index) => {
+            const nowadays = NOWADAYS[index % NOWADAYS.length];
+            const archetype = findArchetype(character.archetypeId);
+            return (
+              <li key={character.slug} className="flex">
+                <PosterCard
+                  to={routes.character(character.slug)}
+                  frame={NAVY_FRAME}
+                  row
+                  followUp={
+                    archetype
+                      ? `${nowadays.word} ${archetype.name.toLowerCase()}`
+                      : nowadays.question
+                  }
+                  title={character.name}
+                  action={
+                    character.occupation &&
+                    `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`
+                  }
+                  medallionClassName="size-20 overflow-hidden lg:size-36 lg:[&_svg]:size-20"
+                  medallion={<InvestigatorBadge character={character} />}
+                />
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>

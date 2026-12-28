@@ -49,7 +49,7 @@ z karty Badacza. Jeśli umiejętność była zaznaczona do rozwoju (kwadracik na
 
 ### Uzbrojenie
 
-Wiersze z tabeli „Uzbrojenie”, jeden obiekt na broń (`Nieuzbrojony` aplikacja dodaje sama):
+Wiersze z tabeli „Uzbrojenie”, jeden obiekt na broń (bez wiersza `Nieuzbrojony`):
 
 ```json
 {

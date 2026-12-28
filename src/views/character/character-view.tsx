@@ -1,26 +1,78 @@
+import { Lead } from "@/components/lead";
 import {
   ArrowCounterClockwiseIcon,
-  ImageIcon,
   PencilSimpleIcon,
-  PrinterIcon,
 } from "@phosphor-icons/react";
-import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { type ReactNode, useState } from "react";
+import { Link, useLocation, useParams } from "react-router";
 
 import { CharacterSheet } from "@/components/character-sheet";
+import { ShareButton } from "@/components/sheet/share-button";
+import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
+import type { Character } from "@/lib/character";
 import { characterStore } from "@/lib/character-store";
+import { isPulp } from "@/lib/pulp";
+import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
 
 export function CharacterView() {
   const { slug = "" } = useParams();
+  const { hash } = useLocation();
+  return hash.startsWith(SHARE_PREFIX) ? (
+    <SharedSheet hash={hash} />
+  ) : (
+    <OwnSheet key={slug} slug={slug} />
+  );
+}
+
+/** A view with nothing to show but why, and the way back. */
+function Notice({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {children}
+      <SheetFooter />
+    </div>
+  );
+}
+
+/** A sheet someone sent as a link: to look at, not to change. */
+function SharedSheet({ hash }: { hash: string }) {
+  const character = useAsync(() => fromShareHash(hash), [hash]);
+
+  if (character.status === "loading") {
+    return <Notice>Wczytywanie…</Notice>;
+  }
+  if (character.status !== "ok" || !character.data) {
+    return <Notice>Ten link do karty jest uszkodzony.</Notice>;
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      <Lead>Podgląd karty z linku, bez portretu i bez możliwości zmian.</Lead>
+      <CharacterSheet character={character.data} />
+    </div>
+  );
+}
+
+function OwnSheet({ slug }: { slug: string }) {
   // Bumped after a reset so the sheet and the button reload.
   const [version, setVersion] = useState(0);
+  // The last save from this page, shown without reloading the sheet.
+  const [saved, setSaved] = useState<Character | null>(null);
   const character = useAsync(() => characterStore.get(slug), [slug, version]);
   const customized = useAsync(
     () => characterStore.isCustomized(slug),
     [slug, version],
   );
+
+  const loaded = character.status === "ok" ? character.data : null;
+  const edited = saved?.slug === slug ? saved : null;
+  const shown = edited ?? loaded;
+
+  async function changePortrait(portrait: string | null) {
+    if (!shown) return;
+    setSaved(await characterStore.save({ ...shown, portrait }));
+  }
 
   async function reset() {
     const ok = window.confirm(
@@ -28,38 +80,84 @@ export function CharacterView() {
     );
     if (!ok) return;
     await characterStore.reset(slug);
+    setSaved(null);
     setVersion((n) => n + 1);
   }
 
-  if (character.status === "loading") return <p>Wczytywanie…</p>;
-  if (character.status === "error") {
-    return <p className="text-destructive">{character.error}</p>;
+  if (character.status === "loading") {
+    return <Notice>Wczytywanie…</Notice>;
   }
-  if (!character.data) return <p>Nie ma postaci „{slug}”.</p>;
+  if (character.status === "error") {
+    return (
+      <Notice>
+        <p className="text-destructive">{character.error}</p>
+      </Notice>
+    );
+  }
+  if (!shown) return <Notice>Nie ma postaci „{slug}”.</Notice>;
+
+  const changed =
+    edited !== null || (customized.status === "ok" && customized.data);
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-end gap-2 print:hidden">
-        <Link to="edytuj" className={buttonVariants({ variant: "outline" })}>
-          <PencilSimpleIcon data-icon="inline-start" weight="bold" />
-          Edytuj
-        </Link>
-        <Link to="portret" className={buttonVariants({ variant: "outline" })}>
-          <ImageIcon data-icon="inline-start" weight="bold" />
-          Portret
-        </Link>
-        {customized.status === "ok" && customized.data && (
-          <Button variant="outline" onClick={reset}>
-            <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-            Wróć do wersji od MG
-          </Button>
-        )}
-        <Button variant="accent" onClick={() => window.print()}>
-          <PrinterIcon data-icon="inline-start" weight="bold" />
-          Drukuj / PDF
-        </Button>
-      </div>
-      <CharacterSheet character={character.data} />
+      <CharacterSheet
+        character={shown}
+        onPortraitChange={changePortrait}
+        below={
+          <>
+            {changed && (
+              <Button
+                variant="outline"
+                className="self-center print:hidden"
+                onClick={reset}
+              >
+                <ArrowCounterClockwiseIcon
+                  data-icon="inline-start"
+                  weight="bold"
+                />
+                Wróć do wersji od MG
+              </Button>
+            )}
+            <ShareButton
+              key={shown.updatedAt}
+              character={shown}
+              changed={changed}
+            />
+          </>
+        }
+        actions={
+          <>
+            {isPulp(shown) ? (
+              <Link
+                to="edytuj"
+                className={buttonVariants({
+                  variant: "outline",
+                  // Dressed like the editor's "Wstecz": quiet on the bar.
+                  className:
+                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none",
+                })}
+              >
+                <PencilSimpleIcon weight="bold" />
+                Edytuj
+              </Link>
+            ) : (
+              // The page's one big step, dressed like its header.
+              <Link
+                to="edytuj"
+                className={buttonVariants({
+                  className:
+                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
+                })}
+              >
+                <span className="pulp-logo text-xl leading-none">
+                  <b>C</b>zas <b>n</b>a <b>P</b>ulp!
+                </span>
+              </Link>
+            )}
+          </>
+        }
+      />
     </div>
   );
 }

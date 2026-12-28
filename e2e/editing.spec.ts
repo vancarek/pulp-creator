@@ -2,25 +2,25 @@ import { expect, test } from "@playwright/test";
 
 import { openCharacter } from "./utils";
 
-test("picking a portrait shows it on the sheet", async ({ page }) => {
+test("an uploaded portrait shows on the sheet until removed", async ({
+  page,
+}) => {
   await openCharacter(page, "przyklad");
-  await page.getByRole("link", { name: "Portret" }).click();
-  await expect(page.getByRole("heading", { name: "Portret" })).toBeVisible();
-  await page.getByRole("button", { name: /Portret 3/ }).click();
-  await expect(page.getByRole("button", { name: /Portret 3/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await page.getByRole("button", { name: "Zapisz portret" }).click();
-  await expect(page).toHaveURL(/\/p\/przyklad$/);
-  await expect(page.getByRole("img", { name: "Portret 3" })).toBeVisible();
+  const portrait = page.getByRole("img", { name: /^Portret:/ });
+  await expect(portrait).toHaveCount(0);
+  await page.getByLabel("Dodaj portret").setInputFiles("public/icon-192.png");
+  await expect(portrait).toBeVisible();
+  await page.reload();
+  await expect(portrait).toBeVisible();
+  await page.getByRole("button", { name: "Usuń portret" }).click();
+  await expect(portrait).toHaveCount(0);
 });
 
 test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
   await expect(
-    page.getByRole("heading", { name: "Z Zewu do Pulp" }),
+    page.getByRole("heading", { name: "Czas na Pulp!" }),
   ).toBeVisible();
 
   // The CoC sheet's values are the keeper's: no step to retype them.
@@ -31,29 +31,52 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
     .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
     .click();
   await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Wstecz" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
 
   // 2. Its core characteristic goes up to 90 by itself.
   await expect(
-    page.getByRole("button", { name: /Kondycja.*w Pulp: 90/ }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("region", { name: "Twoja cecha główna" }),
+  ).toContainText(/Kondycja.*90/);
   await page.getByRole("button", { name: "Dalej" }).click();
 
-  // 3. The archetype's 100 points.
+  // 3. Two talents, before the points: one may bring a skill to put them in.
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
+  await page.getByRole("button", { name: "Talent Hart Ducha" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  // 4. The archetype's 100 points, the last step.
+  const points = page.getByRole("region", { name: "Pozostało" });
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
-  await expect(page.getByText("90/100")).toBeVisible();
-  // No saving until every point is spent.
-  await expect(page.getByRole("button", { name: "Zapisz" })).toBeDisabled();
+  await expect(points).toContainText("Pozostało90");
+  // One skill's points can be taken back on their own.
+  await page.getByRole("button", { name: "Historia: reset" }).click();
+  await expect(points).toContainText("Pozostało100");
+  await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
+  await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
+  // No going on until every point is spent.
+  await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
-  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało0",
+  );
+  // Last, the sheet goes to the Game Master.
   await page.getByRole("button", { name: "Dalej" }).click();
-
-  // 4. Talents, the last step: no luck roll, no story.
-  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
-  await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Zapisz" }).click();
+  await expect(page.getByText("Krok 5 z 5")).toBeVisible();
+  await page.evaluate(() => {
+    window.print = () => document.body.setAttribute("data-printed", "");
+  });
+  await page.getByRole("button", { name: "Zapisz jako PDF" }).click();
+  await expect(page.locator("body[data-printed]")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Skopiuj link do karty" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
 
   await expect(page).toHaveURL(/\/p\/przyklad$/);
   await expect(page.getByText("Historia (05%)")).toBeVisible();
@@ -67,8 +90,10 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   // Editing again doesn't grant the points a second time.
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: /Punkty archetypu/ }).click();
-  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Wróć do karty" }).click();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało0",
+  );
+  await page.goBack();
 
   // The player's copy can go back to the keeper's version.
   page.once("dialog", (dialog) => void dialog.accept());
@@ -87,30 +112,179 @@ test("a choice of two characteristics is made on its own step", async ({
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await page.getByRole("button", { name: "Dalej" }).click();
-  await expect(page.getByText("wybierz cechę główną i")).toBeVisible();
   const looks = page.getByRole("button", { name: /^Wygląd/ });
   await expect(looks).toHaveAttribute("aria-pressed", "false");
   await looks.click();
   await expect(looks).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("wybierz cechę główną i")).toHaveCount(0);
 });
 
-test("archetype details: beside the list, or in a dialog on a phone", async ({
+test("archetype details open from the poster on any screen", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
   await openCharacter(page, "harvey-smith");
-  await page.getByRole("link", { name: "Edytuj" }).click();
-  const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
-  await expect(panel).toContainText("Wybierz archetyp");
-  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
-  await expect(panel).toContainText("Sugerowane zawody");
+  await page.getByRole("link", { name: "Czas na Pulp!" }).click();
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
+    const dialog = page.getByRole("dialog", { name: "Uczony" });
+    await expect(dialog).toContainText("Sugerowane przymioty");
+    await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
+});
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(panel).toBeHidden();
-  await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
-  const dialog = page.getByRole("dialog", { name: "Uczony" });
-  await expect(dialog).toContainText("Sugerowane przymioty");
-  await dialog.getByRole("button", { name: "Zamknij" }).click();
+/** The unfinished upgrade as the device holds it. */
+function savedDraft(slug: string) {
+  return new Promise<string>((resolve) => {
+    const open = indexedDB.open("pulp-creator");
+    open.onsuccess = () => {
+      const get = open.result
+        .transaction("kv")
+        .objectStore("kv")
+        .get(`editor-draft:${slug}`);
+      get.onsuccess = () => {
+        open.result.close();
+        resolve(JSON.stringify(get.result ?? null));
+      };
+    };
+  });
+}
+
+test("unsaved choices survive a reload", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  const looks = page.getByRole("button", { name: /^Wygląd/ });
+  await looks.click();
+  await expect(looks).toHaveAttribute("aria-pressed", "true");
+  // Writing to the device takes a moment longer than showing the choice.
+  await expect
+    .poll(() => page.evaluate(savedDraft, "przyklad"))
+    .toContain('"coreCharacteristic":"WYG"');
+  await page.reload();
+  await expect(looks).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the points, or the whole upgrade, can be started over", async ({
+  page,
+}) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  const clear = page.getByRole("button", { name: "Wyczyść ten krok" });
+  const restart = page.getByRole("button", { name: "Zacznij od nowa" });
+  const next = page.getByRole("button", { name: "Dalej" });
+
+  // The first two choices take a tap to change: nothing to clear there.
+  await expect(clear).toHaveCount(0);
+  await expect(restart).toHaveCount(0);
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
+  await next.click();
+  await page.getByRole("button", { name: /^Wygląd/ }).click();
+  await expect(clear).toHaveCount(0);
+  await next.click();
+  await expect(clear).toBeDisabled();
+  await page.getByRole("button", { name: "Talent Bystry Wzrok" }).click();
+  await page.getByRole("button", { name: "Talent Czuły Słuch" }).click();
+  await next.click();
+
+  await expect(clear).toBeDisabled();
+  const reset = page.getByRole("button", { name: "Resetuj punkty" });
+  await expect(reset).toBeDisabled();
+  await page
+    .getByRole("button", { name: /: dodaj 5$/ })
+    .first()
+    .click();
+  await reset.click();
+  await expect(reset).toBeDisabled();
+  await page
+    .getByRole("button", { name: /: dodaj 5$/ })
+    .first()
+    .click();
+  await clear.click();
+  await expect(clear).toBeDisabled();
+
+  // All over again: back to what the card says.
+  await restart.click();
+  await page.getByRole("button", { name: "Tak, od nowa" }).click();
+  await expect(
+    page.getByRole("button", { name: "1 Archetyp" }),
+  ).toHaveAttribute("aria-current", "step");
+  await expect(next).toBeEnabled();
+});
+
+test("a specialization is picked from a list", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Wybierz: Mistyk" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
+  await page.getByRole("button", { name: "Talent Moc Parapsychiczna" }).click();
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  // The talent's own skill, one power of it.
+  await page.getByRole("button", { name: "Dodaj moc" }).click();
+  await page.getByRole("button", { name: "medium" }).click();
+  await expect(page.getByRole("button", { name: "Dodaj moc" })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Dodaj język" }).click();
+  await page.getByRole("button", { name: "niemiecki" }).click();
+  // What the investigator has already shows its value in the list.
+  await page.getByRole("button", { name: "Dodaj język" }).click();
+  await expect(page.getByRole("button", { name: "niemiecki 1" })).toBeVisible();
+  await page.getByRole("button", { name: "Zamknij" }).click();
+  await page
+    .getByRole("button", { name: "Język Obcy (niemiecki): dodaj 5" })
+    .click();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało95",
+  );
+
+  // The book names the Mystic's science: one tap, and it can go again.
+  await page.getByRole("button", { name: "Dodaj: astronomia" }).click();
+  await page.getByRole("button", { name: "Nauka (astronomia): usuń" }).click();
+  await expect(
+    page.getByRole("button", { name: "Dodaj: astronomia" }),
+  ).toBeVisible();
+});
+
+test("a gadget is picked along with its talent", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  const next = page.getByRole("button", { name: "Dalej" });
+  await next.click();
+  await next.click();
+  await page.getByRole("tab", { name: "Użytkowe" }).click();
+  // What mad science is can be read before choosing.
+  await page.getByRole("button", { name: "Szalona nauka" }).first().click();
+  await expect(page.getByRole("dialog")).toContainText("Plecak odrzutowy");
+  await page.getByRole("button", { name: "Zamknij" }).click();
+  await page.getByRole("button", { name: "Talent Gadżet" }).click();
+  await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
+  // The talent comes with a gadget, so one is asked for.
+  await expect(next).toBeDisabled();
+  await page.getByRole("button", { name: "Wybierz gadżet" }).click();
+  await page.getByRole("button", { name: /^Plecak odrzutowy/ }).click();
+  await expect(page.getByText("Gadżet: Plecak odrzutowy")).toBeVisible();
+  await expect(next).toBeEnabled();
+});
+
+test("a computer asks in a window before starting over", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("tab", { name: "Użytkowe" }).click();
+  await page.getByRole("button", { name: "Talent Szczęściarz" }).click();
+  await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  const dialog = page.getByRole("dialog", { name: "Cofnąć wszystkie zmiany?" });
+  await dialog.getByRole("button", { name: "Tak, od nowa" }).click();
   await expect(dialog).toBeHidden();
+  await expect(page.getByText("Krok 1 z 5")).toBeVisible();
 });

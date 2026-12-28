@@ -51,8 +51,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Fonts (self-hosted via Fontsource, so they work offline): Barlow Condensed
   for names, labels and text (stands in for Verlag Condensed / Myriad Pro
   Bold Cond), Alfa Slab One for section titles (stands in for Archive Steeler),
-  Rye for the initials on portrait placeholders. The header title is styled
-  like a hero's name (`.pulp-heading`).
+  The header title follows
+  the cover's logo: Amarante (`.pulp-logo`).
 - `.pulp-heading` / `SectionHeading` for section titles, `ValueBox` for
   every value box (full value only, no half/fifth). Section names and skill names match the printed
   sheet exactly.
@@ -62,8 +62,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
-- Printing is the PDF export: both tabs print (see the `[hidden]` override
-  in `globals.css`), app chrome is `print:hidden`.
+- The PDF is the browser's printing (the last step's button calls it): both tabs
+  print (see the `[hidden]` override in `globals.css`), app chrome is
+  `print:hidden`.
 
 ## Data
 
@@ -78,11 +79,19 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/lib/character-editor.ts` is the editor's reducer (pure, unit-tested):
   skills split into the CoC sheet's values and the archetype's bonus on top,
   capped at `ARCHETYPE_POINTS`. `finishEditing` rebuilds the stored skills.
+- Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
+  and dropped on save, or when the character they started from changes.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.
-- Portraits are placeholders in `src/lib/portraits.ts` (SVG silhouettes);
-  real images will come from `pulp-data/portraits/`.
+- A portrait is the player's own upload, from the portrait box on the sheet
+  (`src/lib/portrait-image.ts` shrinks it to a data URL); there are no
+  ready-made ones and no placeholder picture.
+- Every sheet is the 1937 Pulp one. A missing archetype or talent shows as a
+  button to the upgrade's step (`src/components/sheet/upgrade-link.tsx`);
+  `src/lib/pulp.ts` says whether the upgrade has started.
+- "Skopiuj link do karty" carries a changed sheet, minus the portrait, in the link's hash
+  (`src/lib/share-link.ts`).
 
 ## Workflow Rules
 

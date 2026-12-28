@@ -1,15 +1,23 @@
 import { useParams } from "react-router";
 
-import { routes } from "@/app/routes";
-import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
 import { characterStore } from "@/lib/character-store";
+import { editorDrafts } from "@/lib/editor-draft";
 
 import { CharacterEditor } from "./character-editor";
 
 export function EditView() {
   const { slug = "" } = useParams();
-  const character = useAsync(() => characterStore.get(slug), [slug]);
+  // Read together: the editor starts from an unfinished draft when there is one.
+  const character = useAsync(async () => {
+    const found = await characterStore.get(slug);
+    return (
+      found && {
+        character: found,
+        draft: await editorDrafts.load(found),
+      }
+    );
+  }, [slug]);
 
   if (character.status === "loading") return <p>Wczytywanie…</p>;
   if (character.status === "error") {
@@ -17,12 +25,5 @@ export function EditView() {
   }
   if (!character.data) return <p>Nie ma postaci „{slug}”.</p>;
 
-  return (
-    <section className="flex flex-col gap-4">
-      <ViewHeader backTo={routes.character(slug)} backLabel="Wróć do karty">
-        Z Zewu do Pulp
-      </ViewHeader>
-      <CharacterEditor key={slug} character={character.data} />
-    </section>
-  );
+  return <CharacterEditor key={slug} {...character.data} />;
 }
