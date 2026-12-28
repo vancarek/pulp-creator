@@ -182,7 +182,7 @@ export function CharacterEditor({
                   <span
                     className={cn(
                       "h-1.5 w-full rounded-full bg-chrome-foreground/30 group-focus-visible:ring-3 group-focus-visible:ring-ring",
-                      index <= step && "bg-salmon",
+                      index <= step && "bg-pulp-red",
                     )}
                   />
                 </button>
