@@ -35,12 +35,14 @@ export function SelectField({
   options,
   value,
   onValue,
+  className,
 }: {
   label: string;
   placeholder: string;
   options: string[];
   value: string;
   onValue: (value: string) => void;
+  className?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -51,7 +53,7 @@ export function SelectField({
         <SelectLabel className="pulp-label text-lg leading-tight">
           {label}
         </SelectLabel>
-        <SelectTrigger>
+        <SelectTrigger className={className}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>

@@ -62,8 +62,15 @@ export function PortraitUpload({
               )}
             >
               <ImageIcon weight="bold" className="size-9" aria-hidden="true" />
-              {own ? "Zmień portret" : "Dodaj portret"}
-              {!own && optional && <span>(opcjonalnie)</span>}
+              <span className="leading-tight">
+                {own ? "Zmień portret" : "Dodaj portret"}
+                {!own && optional && (
+                  <>
+                    <br />
+                    (opcjonalnie)
+                  </>
+                )}
+              </span>
             </span>
             {own && (
               <span className="hidden size-9 place-items-center rounded-full bg-chrome text-chrome-foreground [@media(hover:none)]:grid">
