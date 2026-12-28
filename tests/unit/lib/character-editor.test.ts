@@ -115,6 +115,25 @@ describe("editorReducer", () => {
     );
   });
 
+  it("takes a step's choices back, or everything", () => {
+    const chosen = edit(
+      { type: "talent", id: "a" },
+      { type: "bonus", id: "historia", points: 10 },
+    );
+    const cleared = [
+      { type: "clear", part: "bonus" },
+      { type: "clear", part: "talents" },
+    ] as const;
+    const empty = cleared.reduce(editorReducer, chosen);
+    expect(empty.bonus).toEqual({});
+    expect(empty.character.talentIds).toEqual([]);
+    const restarted = editorReducer(chosen, {
+      type: "restart",
+      character: character(),
+    });
+    expect(restarted).toEqual(startEditing(character()));
+  });
+
   it("recognises a talent typed by name earlier", () => {
     const state = startEditing(
       character({ talentIds: ["żelazna kondycja", "Coś innego"] }),

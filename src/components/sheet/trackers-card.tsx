@@ -56,7 +56,7 @@ export function TrackersCard({
           label="Punkty Poczytalności"
           current={character.currentSanity ?? derived.sanity}
           max={derived.maxSanity}
-          note="Na start tyle co MOC"
+          note="= MOC"
         />
         <Tracker
           label="Punkty Magii"

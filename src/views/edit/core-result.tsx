@@ -59,7 +59,7 @@ export function CoreResult({
             added && "pulp-halo font-bold text-pulp-red [--halo:var(--card)]",
           )}
         >
-          {added ? `+${added} z Pulp` : "bez zmian"}
+          {added ? `+${added} dla Bohatera` : "bez zmian"}
         </span>
       </p>
     </section>

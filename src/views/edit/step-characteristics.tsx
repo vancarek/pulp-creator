@@ -33,10 +33,16 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
       <h3 className="pulp-halo pt-3 text-center font-display text-6xl leading-none font-black text-balance text-navy uppercase italic [--halo:var(--card)]">
         {archetype.name}
       </h3>
+      {/* A sentence to a line. */}
       <Lead>
-        {choice
-          ? "Ten archetyp ma dwie cechy główne do wyboru. Decyzja należy do Ciebie."
-          : "Ten archetyp ma jedną cechę główną. Nie musisz nic wybierać."}
+        <span className="block">
+          {choice
+            ? "Ten archetyp ma dwie cechy główne do wyboru."
+            : "Ten archetyp ma jedną cechę główną."}
+        </span>
+        <span className="block">
+          {choice ? "Decyzja należy do Ciebie." : "Nie musisz nic wybierać."}
+        </span>
       </Lead>
       {/* Laid out as on the sheet; only the archetype's own answer. */}
       <Card>

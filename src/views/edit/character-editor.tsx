@@ -1,6 +1,8 @@
 import {
+  ArrowCounterClockwiseIcon,
   CaretLeftIcon,
   CaretRightIcon,
+  EraserIcon,
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useReducer, useState } from "react";
@@ -16,6 +18,7 @@ import {
   startEditing,
 } from "@/lib/character-editor";
 import { characterStore } from "@/lib/character-store";
+import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { type EditorDraft, editorDrafts } from "@/lib/editor-draft";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { cn } from "@/lib/utils";
@@ -94,6 +97,34 @@ export function CharacterEditor({
   const { todo, Step } = STEPS[step];
   const last = step === STEPS.length - 1;
 
+  // What "Wyczyść ten krok" does on each, when there is something to clear.
+  const clearers: (false | (() => void))[] = [
+    !!archetypeId &&
+      (() =>
+        dispatch({
+          type: "field",
+          patch: { archetypeId: null, coreCharacteristic: null },
+        })),
+    // A lone core characteristic is the archetype's, not a choice to take back.
+    !!core &&
+      (archetype?.coreOptions.length ?? 0) > 1 &&
+      (() => dispatch({ type: "field", patch: { coreCharacteristic: null } })),
+    left < ARCHETYPE_POINTS &&
+      (() => dispatch({ type: "clear", part: "bonus" })),
+    state.character.talentIds.length > 0 &&
+      (() => dispatch({ type: "clear", part: "talents" })),
+  ];
+  const clearStep = clearers[step];
+  const changed =
+    JSON.stringify(finishEditing(state)) !==
+    JSON.stringify(finishEditing(startEditing(character)));
+
+  function restart() {
+    if (!window.confirm("Cofnąć wszystkie zmiany i zacząć od nowa?")) return;
+    dispatch({ type: "restart", character });
+    go(0);
+  }
+
   // Forgotten once used, so a reload stays on the step reached since.
   useEffect(() => {
     if (wanted) void navigate(pathname, { replace: true, state: null });
@@ -161,6 +192,26 @@ export function CharacterEditor({
         </nav>
       </div>
       <Step state={state} dispatch={dispatch} />
+      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
+        <Button
+          variant="outline"
+          className="h-11 text-base"
+          disabled={!clearStep}
+          onClick={clearStep || undefined}
+        >
+          <EraserIcon data-icon="inline-start" weight="bold" />
+          Wyczyść ten krok
+        </Button>
+        <Button
+          variant="ghost"
+          className="h-11 text-base"
+          disabled={!changed}
+          onClick={restart}
+        >
+          <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+          Zacznij od nowa
+        </Button>
+      </div>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
         {/* One width for all, however many there are. */}
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">

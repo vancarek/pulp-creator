@@ -35,7 +35,11 @@ export type EditorAction =
   | { type: "removeSpecialization"; id: string }
   | { type: "bonus"; id: string; points: number }
   /** Chooses the talent, or gives it back when already chosen. */
-  | { type: "talent"; id: string };
+  | { type: "talent"; id: string }
+  /** Takes back every point, or both talents. */
+  | { type: "clear"; part: "bonus" | "talents" }
+  /** Everything back to what the card says. */
+  | { type: "restart"; character: Character };
 
 export const TALENT_SLOTS = 2;
 
@@ -118,6 +122,12 @@ export function editorReducer(
 ): EditorState {
   const { character } = state;
   switch (action.type) {
+    case "clear":
+      return action.part === "bonus"
+        ? { ...state, bonus: {} }
+        : { ...state, character: { ...character, talentIds: [] } };
+    case "restart":
+      return startEditing(action.character);
     case "field": {
       const { archetypeId } = action.patch;
       // Another archetype has other skills: the points are spent anew.
