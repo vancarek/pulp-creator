@@ -226,7 +226,7 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     2,
     "Gadżet",
-    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91). Wymaga zgody Mistrza Gry.",
+    "Zaczynasz z jednym gadżetem szalonej nauki. Wymaga zgody Mistrza Gry.",
   ),
   t(
     "użytkowe",
@@ -244,7 +244,7 @@ export const TALENTS: TalentDef[] = [
     "użytkowe",
     5,
     "Szalona Nauka",
-    "Potrafisz budować i naprawiać urządzenia szalonej nauki (str. 91).",
+    "Potrafisz budować i naprawiać urządzenia szalonej nauki.",
   ),
   t(
     "użytkowe",
