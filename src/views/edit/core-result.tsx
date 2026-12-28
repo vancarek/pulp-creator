@@ -30,11 +30,12 @@ export function CoreResult({
       aria-live="polite"
       className="flex scroll-mb-28 flex-col gap-2 rounded-xl bg-navy px-4 py-3 text-chrome-foreground"
     >
-      <p className="flex items-baseline justify-between gap-3">
-        <span className="pulp-halo font-display text-3xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
+      {/* A name too long to share its line sends the value under it. */}
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <span className="pulp-halo font-display text-5xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
           {name}
         </span>
-        <span className="font-display text-5xl leading-none font-bold tabular-nums">
+        <span className="ml-auto font-display text-5xl leading-none font-bold tabular-nums">
           {value}
         </span>
       </p>
