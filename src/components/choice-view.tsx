@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { BackLink } from "@/components/back-link";
 import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
-import { cn } from "@/lib/utils";
 
 /**
  * A page that is one choice between poster cards: the title, what to pick
@@ -27,22 +26,18 @@ export function ChoiceView({
 }) {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-4 lg:max-w-none">
-      {/* The way back stands beside the title, so it doesn't push it down. */}
-      <div className="relative">
-        {backTo && (
-          <div className="absolute inset-y-0 left-0 flex items-center">
-            <BackLink to={backTo} label="Wróć" />
-          </div>
-        )}
-        <SectionHeading
-          as="h1"
-          className={cn(backTo && "sm:px-24")}
-          titleClassName="text-4xl whitespace-nowrap sm:text-5xl"
-        >
-          {title}
-        </SectionHeading>
+      {/* The way back's line, there even without one, so every title is at the
+          same height. A phone has its own way back. */}
+      <div className="h-11 max-sm:hidden">
+        {backTo && <BackLink to={backTo} label="Wróć" />}
       </div>
-      <Lead>
+      <SectionHeading
+        as="h1"
+        titleClassName="text-4xl whitespace-nowrap sm:text-5xl"
+      >
+        {title}
+      </SectionHeading>
+      <Lead className="text-xl leading-snug sm:text-2xl sm:leading-snug">
         <LeadLine bold>{prompt}</LeadLine>
         {about.map((line) => (
           <LeadLine key={line}>{line}</LeadLine>

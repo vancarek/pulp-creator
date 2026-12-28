@@ -44,6 +44,7 @@ export function HomeView() {
                 <PosterCard
                   to={routes.character(character.slug)}
                   frame={NAVY_FRAME}
+                  row
                   followUp={
                     archetype
                       ? `${nowadays.word} ${archetype.name.toLowerCase()}`
@@ -57,6 +58,7 @@ export function HomeView() {
                       ? character.occupation
                       : `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`)
                   }
+                  medallionClassName="size-20 overflow-hidden lg:size-36 lg:[&_svg]:size-20"
                   medallion={<InvestigatorBadge character={character} />}
                 />
               </li>

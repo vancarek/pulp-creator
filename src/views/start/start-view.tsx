@@ -54,7 +54,14 @@ export function StartView() {
               year={path.year}
               title={path.title}
               action={path.action}
-              medallion={<path.Icon weight="duotone" aria-hidden="true" />}
+              medallionClassName="size-16"
+              medallion={
+                <path.Icon
+                  weight="duotone"
+                  className="size-9"
+                  aria-hidden="true"
+                />
+              }
             />
           </li>
         ))}
