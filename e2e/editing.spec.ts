@@ -41,15 +41,18 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 3. The archetype's 100 points.
+  const points = page.getByRole("region", { name: "Pozostało" });
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
-  await expect(page.getByText("90/100")).toBeVisible();
+  await expect(points).toContainText("90");
   // No saving until every point is spent.
   await expect(page.getByRole("button", { name: "Zapisz" })).toHaveCount(0);
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
-  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toHaveText(
+    "Pozostało0",
+  );
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 4. Talents, the last step: no luck roll, no story.
@@ -69,7 +72,9 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   // Editing again doesn't grant the points a second time.
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: /Punkty archetypu/ }).click();
-  await expect(page.getByText("0/100", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toHaveText(
+    "Pozostało0",
+  );
   await page.goBack();
 
   // The player's copy can go back to the keeper's version.

@@ -1,0 +1,36 @@
+import { ARCHETYPE_POINTS } from "@/lib/conversion";
+import { cn } from "@/lib/utils";
+
+/** The points still to spend, one pip each; the pips go out as they are spent. */
+export function PointsLeft({ left }: { left: number }) {
+  return (
+    <section
+      aria-label="Pozostało"
+      aria-live="polite"
+      className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex flex-col gap-2 rounded-xl bg-navy px-4 py-3 text-chrome-foreground"
+    >
+      <p className="flex items-center justify-between gap-3">
+        <span className="pulp-halo font-display text-3xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
+          Pozostało
+        </span>
+        <span className="font-display text-5xl leading-none font-bold tabular-nums">
+          {left}
+        </span>
+      </p>
+      <div
+        aria-hidden="true"
+        className="grid grid-cols-25 gap-[3px] md:grid-cols-50"
+      >
+        {Array.from({ length: ARCHETYPE_POINTS }, (_, index) => (
+          <span
+            key={index}
+            className={cn(
+              "h-1.5 rounded-[2px] transition-colors",
+              index < left ? "bg-pulp-red" : "bg-chrome-foreground/25",
+            )}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

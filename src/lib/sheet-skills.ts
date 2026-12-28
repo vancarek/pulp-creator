@@ -13,7 +13,7 @@ export type SheetSkill = {
   improvable: boolean;
 };
 
-function printedBase(def: SkillDef | undefined, base: number): string {
+export function printedBase(def: SkillDef | undefined, base: number): string {
   return def?.baseLabel ?? `${String(base).padStart(2, "0")}%`;
 }
 

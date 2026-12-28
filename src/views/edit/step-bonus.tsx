@@ -1,16 +1,17 @@
 import { Lead } from "@/components/lead";
-import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
-
+import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ValueBox } from "@/components/value-box";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
-import { findSkill, SKILLS } from "@/lib/rules/skills";
+import { findSkill, skillBase, SKILLS } from "@/lib/rules/skills";
+import { printedBase } from "@/lib/sheet-skills";
 import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
-
-const STEP = 5;
+import { PointsLeft } from "./points-left";
 
 export function StepBonus({ state, dispatch }: StepProps) {
   const archetype = findArchetype(state.character.archetypeId);
@@ -20,95 +21,82 @@ export function StepBonus({ state, dispatch }: StepProps) {
   const skills = [
     ...SKILLS.map((s) => ({ id: s.id, name: s.name })),
     ...state.extra.map((s) => ({ id: s.id, name: s.label ?? s.id })),
-  ].filter((s) => !allowed || allowed.has(findSkill(s.id)?.id ?? s.id));
+  ]
+    .filter((s) => !allowed || allowed.has(findSkill(s.id)?.id ?? s.id))
+    .sort((a, b) => a.name.localeCompare(b.name, "pl"));
 
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        Archetyp daje {ARCHETYPE_POINTS} punktów do rozdania na przypisane do
-        niego umiejętności.
+        Archetyp daje Ci <b>{ARCHETYPE_POINTS} punktów</b> na przypisane do
+        niego umiejętności. Dodajesz je do tego, co już masz na karcie. Rozdaj
+        wszystkie, żeby móc zapisać postać.
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
-      <div
-        className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] flex items-center justify-between rounded-xl border-[5px] border-pulp-red bg-card px-4 py-2"
-        aria-live="polite"
-      >
-        <span className="pulp-label text-xl text-navy uppercase">
-          Pozostało
-        </span>
-        <span
-          className={cn(
-            "font-display text-4xl font-bold tabular-nums",
-            left === 0 && "text-pulp-red",
-          )}
-        >
-          {left}
-          <span className="text-lg text-muted-foreground">
-            /{ARCHETYPE_POINTS}
-          </span>
-        </span>
-      </div>
-      <div className="rounded-xl border-[5px] border-navy bg-card px-3 py-2">
-        <ul className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((skill) => {
-            const bonus = state.bonus[skill.id] ?? 0;
-            const value = sheetValue(state, skill.id);
-            return (
-              <li
-                key={skill.id}
-                className="flex items-center gap-2 py-1 even:bg-paper-deep/35"
-              >
-                <span className="pulp-label min-w-0 flex-1 text-lg leading-tight">
-                  {skill.name}
-                  <span className="block font-sans text-base font-medium">
-                    {value}
+      <PointsLeft left={left} />
+      <Card className="[--frame:var(--navy)]">
+        <SectionHeading band>Umiejętności</SectionHeading>
+        <CardContent>
+          <ul className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((skill) => {
+              const bonus = state.bonus[skill.id] ?? 0;
+              const def = findSkill(skill.id);
+              const base = def
+                ? skillBase(def, state.character.characteristics)
+                : 0;
+              const value = sheetValue(state, skill.id) + bonus;
+              const set = (points: number) =>
+                dispatch({ type: "bonus", id: skill.id, points });
+              const step = (by: number) => (
+                <Button
+                  variant={by > 0 ? "accent" : "outline"}
+                  size="icon"
+                  className="size-12 text-xl"
+                  aria-label={`${skill.name}: ${by > 0 ? "dodaj" : "odejmij"} ${Math.abs(by)}`}
+                  disabled={by > 0 ? left === 0 : bonus === 0}
+                  onClick={() => set(bonus + by)}
+                >
+                  {by > 0 ? `+${by}` : `−${-by}`}
+                </Button>
+              );
+              return (
+                <li
+                  key={skill.id}
+                  className="flex flex-col gap-1.5 px-2 py-2 even:bg-navy/10"
+                >
+                  <p className="flex items-baseline justify-between gap-2">
+                    <span className="pulp-label min-w-0 text-lg leading-tight">
+                      {skill.name}{" "}
+                      <span className="font-normal text-muted-foreground">
+                        ({printedBase(def, base)})
+                      </span>
+                    </span>
                     {bonus > 0 && (
-                      <>
-                        {" "}
-                        + <b className="text-pulp-red">{bonus}</b> ={" "}
-                        <b className="text-ink">{value + bonus}</b>
-                      </>
+                      <span className="pulp-label text-lg text-pulp-red">
+                        +{bonus}
+                      </span>
                     )}
-                  </span>
-                </span>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label={`${skill.name}: odejmij ${STEP}`}
-                  disabled={bonus === 0}
-                  onClick={() =>
-                    dispatch({
-                      type: "bonus",
-                      id: skill.id,
-                      points: bonus - STEP,
-                    })
-                  }
-                >
-                  <MinusIcon weight="bold" />
-                </Button>
-                <span className="w-8 text-center font-display text-xl font-bold tabular-nums">
-                  {bonus}
-                </span>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label={`${skill.name}: dodaj ${STEP}`}
-                  disabled={left === 0}
-                  onClick={() =>
-                    dispatch({
-                      type: "bonus",
-                      id: skill.id,
-                      points: bonus + STEP,
-                    })
-                  }
-                >
-                  <PlusIcon weight="bold" />
-                </Button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    {step(-5)}
+                    {step(-1)}
+                    <ValueBox
+                      value={value}
+                      size="lg"
+                      className={cn(
+                        value > base &&
+                          "bg-[color-mix(in_oklab,var(--navy)_16%,var(--card))]",
+                      )}
+                    />
+                    {step(1)}
+                    {step(5)}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   );
 }
