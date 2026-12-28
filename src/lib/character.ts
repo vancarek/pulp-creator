@@ -49,7 +49,9 @@ export type SkillValue = v.InferOutput<typeof SkillValueSchema>;
 const text = v.optional(v.string(), "");
 
 // The "Historia bohatera" page of the sheet, field by field.
-const BackstorySchema = v.object({
+export const BackstorySchema = v.object({
+  /** What a new hero did between 1921 and 1937. */
+  past: text,
   description: text,
   ideology: text,
   significantPeople: text,

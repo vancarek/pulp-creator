@@ -61,7 +61,7 @@ export function CombatCard({
             {/* Nine columns don't fit a phone: there each weapon is its own block. */}
             <CardContent className="flex flex-col gap-3 sm:hidden print:hidden">
               {weapons.map((weapon) => (
-                <div key={weapon.name}>
+                <div key={weapon.name + weapon.damage}>
                   <h3 className="pulp-label border-b border-navy/70 text-lg">
                     {weapon.name}
                   </h3>
@@ -112,9 +112,11 @@ export function CombatCard({
             </CardContent>
           </>
         )}
-        <p className="pulp-label px-4 text-center text-xl text-navy">
-          Uzbrojenie uzupełnimy na sesji
-        </p>
+        {weapons.length === 0 && (
+          <p className="pulp-label px-4 text-center text-xl text-navy">
+            Uzbrojenie uzupełnimy na sesji
+          </p>
+        )}
       </Card>
       <Card className="lg:w-52">
         <SectionHeading band>Walka</SectionHeading>

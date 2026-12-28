@@ -59,8 +59,11 @@ export function HomeView() {
                   }
                   title={character.name}
                   action={
+                    // Only a veteran was anything "back then".
                     character.occupation &&
-                    `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`
+                    (character.origin === "new"
+                      ? character.occupation
+                      : `${BACK_THEN[index % BACK_THEN.length]} ${character.occupation.toLowerCase()}`)
                   }
                   medallionClassName="size-20 overflow-hidden lg:size-36 lg:[&_svg]:size-20"
                   medallion={<InvestigatorBadge character={character} />}

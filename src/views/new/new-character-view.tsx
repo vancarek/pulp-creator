@@ -1,15 +1,14 @@
-import { routes } from "@/app/routes";
-import { Lead } from "@/components/lead";
-import { ViewHeader } from "@/components/view-header";
+import { useAsync } from "@/hooks/use-async";
+import { newDrafts } from "@/lib/new-character";
 
-/** The fresh start's path; its creator isn't built yet. */
+import { NewCharacterCreator } from "./new-character-creator";
+
 export function NewCharacterView() {
-  return (
-    <section className="flex flex-col gap-4">
-      <ViewHeader backTo={routes.appHome} backLabel="Wróć">
-        Nowa postać
-      </ViewHeader>
-      <Lead>Kreator nowej postaci jest jeszcze w przygotowaniu.</Lead>
-    </section>
-  );
+  const draft = useAsync(() => newDrafts.load(), []);
+
+  if (draft.status === "loading") return <p>Wczytywanie…</p>;
+  if (draft.status === "error") {
+    return <p className="text-destructive">{draft.error}</p>;
+  }
+  return <NewCharacterCreator draft={draft.data} />;
 }

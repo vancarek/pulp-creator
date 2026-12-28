@@ -11,8 +11,9 @@ export function AppShell() {
     pathname === APP_ROOT || pathname.startsWith(`${APP_ROOT}/`)
       ? routes.appHome
       : routes.reference;
-  // The upgrade needs the height: there the header scrolls away with the page.
-  const scrollsAway = pathname.endsWith("/edytuj");
+  // The upgrade and the creator need the height: there the header scrolls away with the page.
+  const scrollsAway =
+    pathname.endsWith("/edytuj") || pathname === routes.newCharacter;
   return (
     <>
       <header

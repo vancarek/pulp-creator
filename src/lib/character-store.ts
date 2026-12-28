@@ -16,6 +16,8 @@ export type CharacterStore = {
   save(character: Character): Promise<Character>;
   /** Whether this device holds changes over a bundled character. */
   isCustomized(slug: string): Promise<boolean>;
+  /** Whether the character was made on this device (no keeper's version). */
+  isLocal(slug: string): Promise<boolean>;
   /** Drops this device's changes, back to the keeper's version. */
   reset(slug: string): Promise<void>;
 };
@@ -75,6 +77,10 @@ export function createCharacterStore({
     async isCustomized(slug) {
       const known = [...base, ...unlisted].some((c) => c.slug === slug);
       return known && (await drafts()).has(slug);
+    },
+    async isLocal(slug) {
+      const known = [...base, ...unlisted].some((c) => c.slug === slug);
+      return !known && (await drafts()).has(slug);
     },
     async reset(slug) {
       const edited = await drafts();

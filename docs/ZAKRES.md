@@ -45,10 +45,9 @@ Podstawa już jest (edytor „Czas na Pulp!”). Dochodzi:
 
 ### 3. Kreator: ścieżka B, nowa postać z 1937 r.
 
-Kroki z rozdziału 2: archetyp → cechy (rzut w aplikacji albo wpisanie) → talenty → zawód →
-umiejętności z licznikiem punktów → historia → ostatnie szlify, plus ekwipunek z epoki.
-Archetypy, talenty, cechy i PW są gotowe; **brakuje danych zawodów** (punkty zawodowe,
-umiejętności zawodowe) i listy ekwipunku.
+✅ Kroki opisane w [`PLAN.md`](./PLAN.md). Zawód to na razie sama nazwa z listy: **brakuje danych
+zawodów** (punkty i umiejętności zawodowe) oraz listy ekwipunku z epoki, więc ekwipunek wpisuje
+się ręcznie.
 
 ### 4. Krok fabularny (tylko nowa postać)
 
