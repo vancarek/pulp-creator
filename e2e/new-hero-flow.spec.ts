@@ -134,7 +134,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 4. A weapon, and one given up again.
+  // 4. The optional things: a weapon, and one given up again.
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page
@@ -154,20 +154,17 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await page
     .getByLabel("Umiejętność")
     .selectOption({ label: "Broń Palna (Krótka): 70" });
-  await next(page);
-
-  // 5–6. The story and the belongings.
+  // The story and the belongings.
   for (const [label, value] of Object.entries(STORY)) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
-  await next(page);
   for (const [label, value] of Object.entries(BELONGINGS)) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
   await page.getByLabel("Co masz przy sobie?").fill("Mapa\nLatarka");
   await next(page);
 
-  // 7–10. The Pulp layer.
+  // 5–8. The Pulp layer.
   await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await next(page);
   await page.getByRole("button", { name: "Zręczność: 80" }).click();
@@ -185,7 +182,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 11. What the PDF is made of, the weapon's table included.
+  // 9. What the PDF is made of, the weapon's table included.
   const link = await copyLink(page);
   const colt = page.getByRole("row", { name: /^Colt/ });
   await page.emulateMedia({ media: "print" });
@@ -278,7 +275,7 @@ test("a hero left half way waits, until started over", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Siła: 80" })).toBeVisible();
   await page.getByRole("button", { name: "Zacznij od nowa" }).click();
   await page.getByRole("button", { name: "Tak, od nowa" }).click();
-  await expect(page.getByText("Krok 1 z 11")).toBeVisible();
+  await expect(page.getByText("Krok 1 z 9")).toBeVisible();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("");
   await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
 });

@@ -6,7 +6,7 @@ const next = (page: Page) =>
   page.getByRole("button", { name: /^(Dalej|Pomiń)$/ }).click();
 
 test("a new hero, from the metric to the saved sheet", async ({ page }) => {
-  // Over a hundred taps through eleven steps: too long for the usual limit on
+  // Over a hundred taps through nine steps: too long for the usual limit on
   // the slowest browser.
   test.slow();
   await page.goto("app/nowa");
@@ -61,16 +61,14 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(points).toContainText("Pozostało0");
   await next(page);
 
-  // 4–6. All optional.
+  // 4. All optional.
   await expect(page.getByRole("button", { name: "Pomiń" })).toBeVisible();
   await page.getByRole("button", { name: "Dodaj broń" }).click();
   await page.getByLabel("Broń", { exact: true }).fill("Rewolwer");
-  await next(page);
   await page.getByLabel("Co robisz od 1921 roku?").fill("Skupuję książki.");
   await next(page);
-  await next(page);
 
-  // 7–10. The Pulp layer.
+  // 5–8. The Pulp layer.
   await page
     .getByRole("button", { name: "Wybierz: Bojownik o sprawę" })
     .click();
@@ -85,8 +83,8 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   }
   await next(page);
 
-  // 11. Off to the Game Master.
-  await expect(page.getByText("Krok 11 z 11")).toBeVisible();
+  // 9. Off to the Game Master.
+  await expect(page.getByText("Krok 9 z 9")).toBeVisible();
   await page.evaluate(() => {
     window.print = () => document.body.setAttribute("data-printed", "");
   });
@@ -129,7 +127,7 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     .toContain("Ada Vale");
   await page.reload();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Vale");
-  await page.getByRole("button", { name: "11 Wyślij kartę" }).click();
+  await page.getByRole("button", { name: "9 Wyślij kartę" }).click();
   await page.getByRole("button", { name: "Zapisz", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ada Vale" })).toBeVisible();
 });

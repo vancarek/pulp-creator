@@ -35,12 +35,10 @@ import { StepArchetype } from "../edit/step-archetype";
 import { StepBonus } from "../edit/step-bonus";
 import { StepCharacteristics } from "../edit/step-characteristics";
 import { StepTalents } from "../edit/step-talents";
-import { StepBelongings } from "./step-belongings";
 import { StepIdentity } from "./step-identity";
+import { StepOptional } from "./step-optional";
 import { StepPool } from "./step-pool";
 import { StepSkills } from "./step-skills";
-import { StepStory } from "./step-story";
-import { StepWeapons } from "./step-weapons";
 
 // The card from top to bottom first, then the Pulp layer: the same steps a
 // veteran goes through, sending the sheet included.
@@ -53,9 +51,7 @@ const CARD_STEPS = [
   { title: "Metryka", Step: StepIdentity },
   { title: "Cechy", Step: StepPool },
   { title: "Umiejętności", Step: StepSkills },
-  { title: "Uzbrojenie", Step: StepWeapons },
-  { title: "Historia", Step: StepStory },
-  { title: "Dobytek", Step: StepBelongings },
+  { title: "Opcjonalne", Step: StepOptional },
 ];
 const PULP_STEPS = [
   { title: "Archetyp", Step: StepArchetype },
@@ -67,7 +63,7 @@ const SEND = "Wyślij kartę";
 const RESTART = "Skasować tę postać i zacząć od nowa?";
 const TITLES = [...CARD_STEPS, ...PULP_STEPS].map((s) => s.title).concat(SEND);
 
-/** What each step asks for; the card's optional ones block nothing. */
+/** What each step asks for; the card's optional one blocks nothing. */
 function doneSteps(draft: Draft): boolean[] {
   const archetype = findArchetype(draft.archetypeId);
   const core = draft.coreCharacteristic;
@@ -75,8 +71,6 @@ function doneSteps(draft: Draft): boolean[] {
     !!draft.name.trim() && !!draft.occupation.trim() && draft.age > 0,
     poolLeft(draft).length === 0,
     skillPointsLeft(draft) === 0,
-    true,
-    true,
     true,
     !!archetype,
     !!archetype && !!core && archetype.coreOptions.includes(core),
@@ -90,19 +84,19 @@ function doneSteps(draft: Draft): boolean[] {
   ];
 }
 
-/** Whether an optional step has been left as it was. */
+/** Whether the optional step has been left as it was. */
 function skipped(draft: Draft, step: number): boolean {
-  if (step === 3) return draft.weapons.length === 0;
-  if (step === 4) return Object.values(draft.backstory).every((v) => !v);
-  if (step === 5) {
-    return ![
+  if (CARD_STEPS[step]?.Step !== StepOptional) return false;
+  return (
+    draft.weapons.length === 0 &&
+    ![
+      ...Object.values(draft.backstory),
       draft.equipment,
       draft.spendingLevel,
       draft.cash,
       draft.assets,
-    ].some(Boolean);
-  }
-  return false;
+    ].some(Boolean)
+  );
 }
 
 // The footer's buttons: equal shares of a phone, one width on a computer.
@@ -184,11 +178,11 @@ export function NewCharacterCreator({
       empty: Object.values(draft.spent).every((n) => !n),
       run: () => patch({ spent: {} }),
     },
-    9: {
+    7: {
       empty: Object.values(draft.bonus).every((n) => !n),
       run: () => toEditor({ type: "clear", part: "bonus" }),
     },
-    8: {
+    6: {
       empty: draft.talentIds.length === 0,
       run: () => toEditor({ type: "clear", part: "talents" }),
     },
