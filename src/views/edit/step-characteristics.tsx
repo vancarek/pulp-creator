@@ -33,14 +33,19 @@ export function StepCharacteristics({ state, dispatch }: StepProps) {
       <h3 className="pulp-halo pt-3 text-center font-display text-6xl leading-none font-black text-balance text-navy uppercase italic [--halo:var(--card)]">
         {archetype.name}
       </h3>
-      {choice && (
-        <p className="pulp-label text-center text-xl text-navy">
-          Dotknij cechy na karcie
-        </p>
-      )}
+      <Lead>
+        {choice
+          ? "Ten archetyp ma dwie cechy główne do wyboru. Decyzja należy do Ciebie."
+          : "Ten archetyp ma jedną cechę główną. Nie musisz nic wybierać."}
+      </Lead>
       {/* Laid out as on the sheet; only the archetype's own answer. */}
       <Card>
         <SectionHeading band>Cechy</SectionHeading>
+        {choice && (
+          <p className="pulp-label px-4 text-center text-xl text-navy">
+            Wybierz cechę na karcie
+          </p>
+        )}
         <CardContent
           className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3"
           role="group"
