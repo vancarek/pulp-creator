@@ -7,6 +7,7 @@ import { type ReactNode, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 
 import { CharacterSheet } from "@/components/character-sheet";
+import { ShareButton } from "@/components/sheet/share-button";
 import { SheetFooter } from "@/components/sheet/sheet-footer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -14,8 +15,6 @@ import type { Character } from "@/lib/character";
 import { characterStore } from "@/lib/character-store";
 import { isPulp } from "@/lib/pulp";
 import { fromShareHash, SHARE_PREFIX } from "@/lib/share-link";
-
-import { ShareButton } from "./share-button";
 
 export function CharacterView() {
   const { slug = "" } = useParams();
@@ -152,7 +151,7 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   className:
-                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-lg text-chrome-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
+                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
                 })}
               >
                 <span className="pulp-logo text-xl leading-none">

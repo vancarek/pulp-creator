@@ -17,10 +17,14 @@ export function ShareButton({
 }) {
   async function share() {
     const { origin, pathname } = window.location;
+    // Offered from the editor and the creator too: the link is always the sheet's.
+    const sheet = pathname
+      .replace(/\/edytuj$/, "")
+      .replace(/\/nowa$/, `/p/${character.slug}`);
     const hash = changed ? await toShareHash(character) : "";
     // A browser may refuse the clipboard; there is nothing to do about it.
     await navigator.clipboard
-      .writeText(`${origin}${pathname}${hash}`)
+      .writeText(`${origin}${sheet}${hash}`)
       .catch(() => undefined);
   }
 

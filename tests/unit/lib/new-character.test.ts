@@ -130,7 +130,7 @@ describe("the finished hero", () => {
         },
       },
     );
-    const hero = toCharacter(draft, "nowa-1");
+    const hero = toCharacter({ ...draft, slug: "nowa-1" });
     expect(parseCharacter(hero)).not.toBeNull();
     expect(hero).toMatchObject({
       slug: "nowa-1",
@@ -144,6 +144,36 @@ describe("the finished hero", () => {
     expect(hero.weapons).toEqual([
       expect.objectContaining({ name: "Rewolwer", skill: 65 }),
     ]);
+  });
+
+  it("loses a talent's skill and choice with the talent", () => {
+    const talent = (id: string): DraftAction => ({
+      type: "editor",
+      action: { type: "talent", id },
+    });
+    const draft = run(
+      rolled(),
+      talent("moc-parapsychiczna"),
+      talent("gadzet"),
+      {
+        type: "editor",
+        action: { type: "talentChoice", id: "gadzet", choice: "Trąbka Babel" },
+      },
+      {
+        type: "editor",
+        action: {
+          type: "addSpecialization",
+          baseId: "moc-parapsychiczna",
+          name: "medium",
+          value: 0,
+        },
+      },
+    );
+    expect(toCharacter(draft).talentChoices).toEqual({
+      gadzet: "Trąbka Babel",
+    });
+    const without = run(draft, talent("moc-parapsychiczna"), talent("gadzet"));
+    expect(without).toMatchObject({ specials: [], talentChoices: {} });
   });
 
   it("can be thrown away", () => {

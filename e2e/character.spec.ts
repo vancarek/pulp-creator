@@ -66,7 +66,7 @@ test("a veteran's missing Pulp fields lead to their steps", async ({
   await expect(
     page.getByRole("button", { name: "1 Archetyp" }),
   ).toHaveAttribute("aria-current", "step");
-  await expect(page.getByRole("button", { name: "4 Talenty" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "3 Talenty" })).toBeDisabled();
 });
 
 test("a changed sheet travels in its link", async ({ page }) => {

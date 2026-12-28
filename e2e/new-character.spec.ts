@@ -67,11 +67,35 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     .click();
   await next(page);
   await next(page);
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
+  await page.getByRole("button", { name: "Talent Silna Wola" }).click();
+  await page.getByRole("button", { name: "Talent Hart Ducha" }).click();
+  await next(page);
   for (let i = 0; i < 20; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
   await next(page);
-  await page.getByRole("button", { name: "Zapisz" }).click();
+
+  // 11. Off to the Game Master.
+  await expect(page.getByText("Krok 11 z 11")).toBeVisible();
+  await page.evaluate(() => {
+    window.print = () => document.body.setAttribute("data-printed", "");
+  });
+  await page.getByRole("button", { name: "Zapisz jako PDF" }).click();
+  await expect(page.locator("body[data-printed]")).toHaveCount(1);
+  // The link is the sheet's, though the creator's address is another.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => {
+      document.body.dataset.copied = text;
+    };
+  });
+  await page.getByRole("button", { name: "Skopiuj link do karty" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-copied",
+    /\/app\/p\/nowa-\w+#karta=/,
+  );
+  await page.screenshot({ path: test.info().outputPath("send.png") });
+  await page.getByRole("button", { name: "Zapisz", exact: true }).click();
 
   await expect(page).toHaveURL(/\/app\/p\/nowa-/);
   await expect(

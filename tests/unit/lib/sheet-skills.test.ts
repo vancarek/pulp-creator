@@ -19,7 +19,9 @@ describe("sheetSkills", () => {
   const row = (key: string) => sheet.find((skill) => skill.key === key);
 
   it("lists every printed skill plus the character's own", () => {
-    expect(sheet).toHaveLength(SKILLS.length + 3);
+    // A talent's skill has no line of its own.
+    const printed = SKILLS.filter((skill) => !skill.talent);
+    expect(sheet).toHaveLength(printed.length + 3);
   });
   it("uses the character's value and tick, else the base", () => {
     expect(row("spostrzegawczosc")).toMatchObject({

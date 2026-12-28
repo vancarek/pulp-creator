@@ -134,6 +134,37 @@ describe("editorReducer", () => {
     expect(restarted).toEqual(startEditing(character()));
   });
 
+  it("drops a talent's skill and points with the talent", () => {
+    const chosen = edit(
+      { type: "talent", id: "moc-parapsychiczna" },
+      {
+        type: "addSpecialization",
+        baseId: "moc-parapsychiczna",
+        name: "medium",
+        value: 1,
+      },
+      { type: "bonus", id: "moc-parapsychiczna-medium", points: 10 },
+    );
+    const without = editorReducer(chosen, {
+      type: "talent",
+      id: "moc-parapsychiczna",
+    });
+    expect(without.extra).toEqual(edit().extra);
+    expect(without.bonus["moc-parapsychiczna-medium"]).toBeUndefined();
+  });
+
+  it("keeps what goes with a talent only as long as the talent", () => {
+    const chosen = edit(
+      { type: "talent", id: "gadzet" },
+      { type: "talentChoice", id: "gadzet", choice: "Plecak odrzutowy" },
+    );
+    expect(chosen.character.talentChoices).toEqual({
+      gadzet: "Plecak odrzutowy",
+    });
+    const without = editorReducer(chosen, { type: "talent", id: "gadzet" });
+    expect(without.character.talentChoices).toEqual({});
+  });
+
   it("recognises a talent typed by name earlier", () => {
     const state = startEditing(
       character({ talentIds: ["żelazna kondycja", "Coś innego"] }),

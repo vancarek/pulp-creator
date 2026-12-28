@@ -37,7 +37,7 @@ const BLANK: DraftWeapon = {
 };
 
 export function StepWeapons({ draft, dispatch }: DraftStepProps) {
-  const card = toCharacter(draft, "nowa");
+  const card = toCharacter(draft);
   const set = (weapons: DraftWeapon[]) =>
     dispatch({ type: "patch", patch: { weapons } });
 

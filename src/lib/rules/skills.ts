@@ -14,6 +14,8 @@ export type SkillDef = {
   baseLabel?: string;
   /** Not ticked for improvement (no checkbox on the sheet). */
   noImprovement?: boolean;
+  /** Only had through this talent: not a line on the printed sheet. */
+  talent?: string;
 };
 
 export const SKILLS: SkillDef[] = [
@@ -43,6 +45,21 @@ export const SKILLS: SkillDef[] = [
   { id: "mechanika", name: "Mechanika", base: 10 },
   { id: "medycyna", name: "Medycyna", base: 1 },
   { id: "mity-cthulhu", name: "Mity Cthulhu", base: 0, noImprovement: true },
+  // Base values to verify against the book.
+  {
+    id: "moc-parapsychiczna",
+    name: "Moc Parapsychiczna",
+    base: 1,
+    specialization: true,
+    talent: "moc-parapsychiczna",
+  },
+  {
+    id: "wiedza-tajemna",
+    name: "Wiedza Tajemna",
+    base: 1,
+    specialization: true,
+    talent: "wiedza-tajemna",
+  },
   { id: "nasluchiwanie", name: "Nasłuchiwanie", base: 20 },
   { id: "nauka", name: "Nauka", base: 1, specialization: true },
   { id: "nawigacja", name: "Nawigacja", base: 10 },

@@ -10,6 +10,7 @@ describe("parseCharacter", () => {
     expect(parsed).toMatchObject({
       player: "",
       talentIds: [],
+      talentChoices: {},
       weapons: [],
       fellows: [],
       majorWound: false,

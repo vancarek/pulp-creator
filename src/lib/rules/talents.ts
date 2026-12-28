@@ -29,6 +29,8 @@ const t = (
   roll: number,
   name: string,
   summary: string,
+  /** The die goes to a skill, not to a characteristic's test. */
+  { skillDie = false } = {},
 ): TalentDef => ({
   id: name
     .toLowerCase()
@@ -40,18 +42,26 @@ const t = (
   category,
   roll,
   // The group's reading of the rule, said wherever a bonus die is given.
-  summary: /premiow/i.test(summary)
-    ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności.`
+  summary: skillDie
+    ? `${summary} Kość premiowa z tego talentu nie blokuje rozwoju umiejętności na sesji.`
     : summary,
 });
 
 export const TALENTS: TalentDef[] = [
-  t("fizyczne", 1, "Bystry Wzrok", "Kostka premiowa do Spostrzegawczości."),
+  t(
+    "fizyczne",
+    1,
+    "Bystry Wzrok",
+    "Kość premiowa do rzutów na Spostrzegawczość.",
+    {
+      skillDie: true,
+    },
+  ),
   t(
     "fizyczne",
     2,
     "Szybka Regeneracja",
-    "Naturalne leczenie daje do +3 PW dziennie.",
+    "Naturalne leczenie daje do +3 Punktów Wytrzymałości dziennie.",
   ),
   t(
     "fizyczne",
@@ -63,19 +73,19 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     4,
     "Żelazna Kondycja",
-    "Kostka premiowa do testów KON, także do Ruchu w pościgu.",
+    "Kość premiowa do rzutów na KONDYCJĘ, także do Ruchu w pościgu.",
   ),
   t(
     "fizyczne",
     5,
     "Ciężarowiec",
-    "Kostka premiowa do testów S przy podnoszeniu rzeczy i ludzi.",
+    "Kość premiowa do rzutów na SIŁĘ przy podnoszeniu rzeczy i ludzi.",
   ),
   t(
     "fizyczne",
     6,
     "Mocna Głowa",
-    "Za 5 Szczęścia unikasz skutków upicia się w sztok.",
+    "Za 5 Szczęścia unikasz skutków upicia się w sztok. W Pulp Cthulhu picie alkoholu chroni Poczytalność i ten talent nie odbiera tego efektu.",
   ),
   t(
     "fizyczne",
@@ -89,22 +99,26 @@ export const TALENTS: TalentDef[] = [
     "Twardziel",
     "Za 5 Szczęścia ignorujesz do 5 punktów obrażeń z jednej rundy walki.",
   ),
-  t("fizyczne", 9, "Czuły Słuch", "Kostka premiowa do Nasłuchiwania."),
-  t("fizyczne", 10, "Bajerant", "Kostka premiowa do Uroku Osobistego."),
+  t("fizyczne", 9, "Czuły Słuch", "Kość premiowa do rzutów na Nasłuchiwanie.", {
+    skillDie: true,
+  }),
+  t("fizyczne", 10, "Bajerant", "Kość premiowa do rzutów na Urok Osobisty.", {
+    skillDie: true,
+  }),
 
   t(
     "umysłowe",
     1,
     "Hart Ducha",
-    "Nie tracisz PP za atakowanie ludzi, widok ran ani trupa.",
+    "Nie tracisz Punktów Poczytalności za atakowanie ludzi, widok ran ani trupa.",
   ),
   t(
     "umysłowe",
     2,
     "Nerwy ze Stali",
-    "Szczęście zastępuje utratę PP: jeden punkt Szczęścia za jeden PP.",
+    "Szczęście zastępuje utratę Punktów Poczytalności: jeden punkt Szczęścia za jeden Punkt Poczytalności.",
   ),
-  t("umysłowe", 3, "Silna Wola", "Kostka premiowa do testów MOC."),
+  t("umysłowe", 3, "Silna Wola", "Kość premiowa do rzutów na MOC."),
   t(
     "umysłowe",
     4,
@@ -115,37 +129,38 @@ export const TALENTS: TalentDef[] = [
     "umysłowe",
     5,
     "Lingwista",
-    "Rozpoznajesz język mowy i pisma; kostka premiowa do Języka.",
+    "Rozpoznajesz język mowy i pisma; kość premiowa do rzutów na Język.",
+    { skillDie: true },
   ),
   t(
     "umysłowe",
     6,
     "Magiczna Intuicja",
-    "Nauka czarów trwa o połowę krócej; kostka premiowa do czarowania.",
+    "Nauka czarów trwa o połowę krócej; kość premiowa do rzutów na czarowanie.",
   ),
   t(
     "umysłowe",
     7,
     "Fotograficzna Pamięć",
-    "Zapamiętujesz mnóstwo szczegółów; kostka premiowa do Wiedzy.",
+    "Zapamiętujesz mnóstwo szczegółów; kość premiowa do rzutów na Wiedzę.",
   ),
   t(
     "umysłowe",
     8,
     "Wiedza Tajemna",
-    "Jedna specjalizacja Wiedzy Tajemnej (np. o Snach, Wampirach); wymaga punktów umiejętności.",
+    "Jedna specjalizacja Wiedzy Tajemnej (np. o Snach, Wampirach); wymaga punktów umiejętności. Daje nową umiejętność: punkty rozdasz na nią w następnym kroku.",
   ),
   t(
     "umysłowe",
     9,
     "Moc Parapsychiczna",
-    "Jedna moc parapsychiczna: wróżbiarstwo, medium, czytanie aury, jasnowidzenie lub telekineza.",
+    "Jedna moc parapsychiczna: wróżbiarstwo, medium, czytanie aury, jasnowidzenie lub telekineza. Daje nową umiejętność: punkty rozdasz na nią w następnym kroku.",
   ),
   t(
     "umysłowe",
     10,
     "Bystry Umysł",
-    "Szybko kojarzysz fakty; kostka premiowa do Inteligencji (nie Pomysłowości).",
+    "Szybko kojarzysz fakty; kość premiowa do rzutów na Inteligencję (nie Pomysłowości).",
   ),
 
   t("bojowe", 1, "Czujność", "Nie da się Ciebie zaskoczyć w walce."),
@@ -195,7 +210,7 @@ export const TALENTS: TalentDef[] = [
     "bojowe",
     9,
     "Szybkie Dobywanie",
-    "Do kolejności działania liczysz +50 ZR, nawet gdy broń nie jest gotowa.",
+    "Do inicjatywy dodajesz 50 do ZRĘCZNOŚCI, nawet gdy broń nie jest gotowa.",
   ),
   t(
     "bojowe",
@@ -204,17 +219,14 @@ export const TALENTS: TalentDef[] = [
     "Bez kostki karnej za kolejne strzały z broni krótkiej.",
   ),
 
-  t(
-    "użytkowe",
-    1,
-    "Zakapior",
-    "Łatwiejsze albo premiowane testy Zastraszania (decyduje Strażnik).",
-  ),
+  t("użytkowe", 1, "Zakapior", "Kość premiowa do rzutów na Zastraszanie.", {
+    skillDie: true,
+  }),
   t(
     "użytkowe",
     2,
     "Gadżet",
-    "Zaczynasz z jednym gadżetem szalonej nauki (Szalona nauka, str. 91).",
+    "Zaczynasz z jednym gadżetem szalonej nauki. Wymaga zgody Mistrza Gry.",
   ),
   t(
     "użytkowe",
@@ -222,36 +234,45 @@ export const TALENTS: TalentDef[] = [
     "Szczęściarz",
     "Po odzyskaniu Szczęścia dostajesz dodatkowe +1K10.",
   ),
-  t("użytkowe", 4, "Znajomość Mitów", "Zaczynasz z 10 punktami Mitów Cthulhu."),
+  t(
+    "użytkowe",
+    4,
+    "Znajomość Mitów",
+    "Dodatkowe 10 punktów Mitów Cthulhu. Uwaga: może to obniżyć Poczytalność, bo Mity Cthulhu i Punkty Poczytalności mogą razem wynosić najwyżej 99.",
+  ),
   t(
     "użytkowe",
     5,
     "Szalona Nauka",
-    "Potrafisz budować i naprawiać urządzenia szalonej nauki (str. 91).",
+    "Potrafisz budować i naprawiać urządzenia szalonej nauki.",
   ),
   t(
     "użytkowe",
     6,
     "Cień",
-    "Łatwiejsze albo premiowane Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    "Kość premiowa do rzutów na Ukrywanie; z ukrycia możesz zaatakować dwa razy z zaskoczenia.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     7,
     "Majsterkowicz",
-    "Łatwiejsze albo premiowane testy Elektryki, Mechaniki i Obsługi Ciężkiego Sprzętu.",
+    "Kość premiowa do rzutów na Elektrykę, Mechanikę i Obsługę Ciężkiego Sprzętu.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     8,
     "Zwierzęcy Towarzysz",
-    "Zaczynasz z wiernym zwierzakiem; kostka premiowa do Tresury Zwierząt.",
+    "Zaczynasz z wiernym zwierzakiem; kość premiowa do rzutów na Tresurę Zwierząt.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",
     9,
     "Mistrz Kamuflażu",
-    "Za 10 Szczęścia kostka premiowa do Charakteryzacji i Aktorstwa (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+    "Za 10 Szczęścia kość premiowa do rzutów na Charakteryzację i Aktorstwo (w tym brzuchomówstwo); przejrzenie przebrania staje się Trudne.",
+    { skillDie: true },
   ),
   t(
     "użytkowe",

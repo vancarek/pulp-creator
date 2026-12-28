@@ -67,20 +67,24 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
 
   const rows = [
     // A bare "Nauka" is not a skill to raise; plain survival is.
-    ...SKILLS.filter((s) => !s.specialization || s.id === PLAIN_FOR_ALL).map(
-      (s) => ({ id: s.id, name: s.name, group: s.name, baseId: null }),
-    ),
-    ...draft.specials.map((s) => ({
-      id: s.id,
-      name: s.label,
-      group: findSkill(s.id)?.name ?? s.label,
-      baseId: null,
-    })),
+    ...SKILLS.filter(
+      (s) => !s.talent && (!s.specialization || s.id === PLAIN_FOR_ALL),
+    ).map((s) => ({ id: s.id, name: s.name, group: s.name, baseId: null })),
+    ...draft.specials
+      .filter((s) => !findSkill(s.id)?.talent)
+      .map((s) => ({
+        id: s.id,
+        name: s.label,
+        group: findSkill(s.id)?.name ?? s.label,
+        baseId: null,
+      })),
     // After a skill's specializations, the way to another one.
-    ...Object.keys(SPECIALIZATIONS).map((baseId) => {
-      const name = findSkill(baseId)?.name ?? baseId;
-      return { id: `add-${baseId}`, name, group: name, baseId };
-    }),
+    ...Object.keys(SPECIALIZATIONS)
+      .filter((baseId) => !findSkill(baseId)?.talent)
+      .map((baseId) => {
+        const name = findSkill(baseId)?.name ?? baseId;
+        return { id: `add-${baseId}`, name, group: name, baseId };
+      }),
   ].sort(
     (a, b) =>
       a.group.localeCompare(b.group, "pl") ||
@@ -92,9 +96,21 @@ export function StepSkills({ draft, dispatch }: DraftStepProps) {
     <div className="flex flex-col gap-4">
       <Lead>
         <span className="block">Rozdaj punkty na umiejętności.</span>
-        <span className="block">Kratką zaznacz zawodowe: ustal je z MG.</span>
+        <span className="block">
+          Kratką zaznacz zawodowe: ustal je z Mistrzem Gry.
+        </span>
       </Lead>
       <Counter left={left} of={skillBudget(draft)} />
+      {/* Every skill's points at once; in sight even with nothing to take back. */}
+      <Button
+        variant="outline"
+        className="h-11 self-center text-base"
+        disabled={Object.values(draft.spent).every((n) => !n)}
+        onClick={() => dispatch({ type: "patch", patch: { spent: {} } })}
+      >
+        <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+        Resetuj punkty
+      </Button>
       <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>
         <CardContent className="px-0">

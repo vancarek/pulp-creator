@@ -52,9 +52,14 @@ export function CoreResult({
           style={{ width: `${added}%` }}
         />
       </div>
-      <p className="pulp-label flex justify-between gap-3 font-semibold">
+      <p className="pulp-label flex items-center justify-between gap-3 font-semibold">
         <span>na karcie {was}</span>
-        <span className={cn(added && "font-bold text-pulp-red")}>
+        <span
+          className={cn(
+            added &&
+              "rounded-full bg-pulp-red px-3 py-0.5 text-xl font-bold text-accent-foreground",
+          )}
+        >
           {added ? `+${added} dla Bohatera` : "bez zmian"}
         </span>
       </p>

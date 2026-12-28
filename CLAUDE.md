@@ -62,7 +62,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
-- There is no print button, but the browser's printing still works: both tabs
+- The PDF is the browser's printing (the last step's button calls it): both tabs
   print (see the `[hidden]` override in `globals.css`), app chrome is
   `print:hidden`.
 
@@ -82,7 +82,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - Unsaved choices and the step are kept on the device (`src/lib/editor-draft.ts`)
   and dropped on save, or when the character they started from changes.
 - A new hero (`src/views/new`) fills the card first, then goes through the
-  same four Pulp steps. The choices are plain data in `src/lib/new-character.ts`
+  same Pulp steps, ending with sending the sheet (`SendSheet`). The choices are plain data in `src/lib/new-character.ts`
   (one draft, kept on the device): characteristics from a fixed pool, one pot
   of WYK×4 + INT×2 skill points, occupation skills marked by the player only
   as a note. Weapons, history, belongings and the portrait are optional.

@@ -24,7 +24,9 @@ function printedBase(def: SkillDef | undefined, base: number): string {
  */
 export function sheetSkills(character: Character): SheetSkill[] {
   const own = new Map(character.skills.map((skill) => [skill.id, skill]));
-  const rows: SheetSkill[] = SKILLS.map((def) => {
+  // A talent's skill shows only once it has a specialization written in.
+  const printed = SKILLS.filter((def) => !def.talent);
+  const rows: SheetSkill[] = printed.map((def) => {
     const skill = own.get(def.id);
     const base = skillBase(def, character.characteristics);
     return {

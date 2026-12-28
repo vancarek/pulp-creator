@@ -44,6 +44,8 @@ export type DraftWeapon = v.InferOutput<typeof DraftWeaponSchema>;
 
 const DraftSchema = v.object({
   step: count,
+  /** The sheet's address, fixed early: the link is sent before saving. */
+  slug: text,
   name: text,
   occupation: text,
   age: count,
@@ -72,6 +74,7 @@ const DraftSchema = v.object({
   coreCharacteristic: v.nullable(v.picklist(CHARACTERISTIC_KEYS)),
   bonus: points,
   talentIds: v.optional(v.array(v.string()), []),
+  talentChoices: v.optional(v.record(v.string(), v.string()), {}),
 });
 export type Draft = v.InferOutput<typeof DraftSchema>;
 
@@ -157,7 +160,7 @@ export function toEditorState(draft: Draft): EditorState {
     bonus: draft.bonus,
     ticked: new Set(),
     character: {
-      slug: "nowa",
+      slug: draft.slug || "nowa",
       origin: "new",
       name: draft.name,
       player: "",
@@ -176,6 +179,7 @@ export function toEditorState(draft: Draft): EditorState {
       skills: [],
       weapons: [],
       talentIds: draft.talentIds,
+      talentChoices: draft.talentChoices,
       portrait: draft.portrait,
       backstory: draft.backstory,
       equipment: draft.equipment,
@@ -236,6 +240,7 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
         archetypeId: next.character.archetypeId,
         coreCharacteristic: next.character.coreCharacteristic,
         talentIds: next.character.talentIds,
+        talentChoices: next.character.talentChoices,
         bonus: next.bonus,
       };
     }
@@ -243,8 +248,8 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
 }
 
 /** The finished hero, as the sheet and the store know them. */
-export function toCharacter(draft: Draft, slug: string): Character {
-  const character = { ...finishEditing(toEditorState(draft)), slug };
+export function toCharacter(draft: Draft): Character {
+  const character = finishEditing(toEditorState(draft));
   return {
     ...character,
     occupation: character.occupation.trim(),
