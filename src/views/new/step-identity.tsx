@@ -3,10 +3,9 @@ import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
 import { toEditorState } from "@/lib/new-character";
-import { OCCUPATIONS } from "@/lib/rules/occupations";
 
-import { SpecializationDialog } from "../edit/specialization-dialog";
 import { SelectField, TextField } from "./fields";
+import { OccupationDialog } from "./occupation-dialog";
 import type { DraftStepProps } from "./step-props";
 
 const SEXES = ["Mężczyzna", "Kobieta"];
@@ -47,12 +46,13 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
             </div>
             <div className="col-span-2 flex flex-col gap-1">
               <span className="pulp-label text-lg leading-tight">Profesja</span>
-              <SpecializationDialog
-                field
-                label={draft.occupation || "Wybierz profesję"}
-                title="Profesja"
-                otherLabel="Inna profesja"
-                options={OCCUPATIONS}
+              <OccupationDialog
+                value={draft.occupation}
+                warning={
+                  Object.values(draft.work).some(Boolean)
+                    ? "Zmiana profesji cofnie rozdane punkty zawodowe."
+                    : undefined
+                }
                 onPick={(occupation) => set({ occupation })}
               />
             </div>

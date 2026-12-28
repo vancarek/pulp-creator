@@ -15,7 +15,15 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Dalej" })).toBeDisabled();
   await page.getByLabel("Imię i nazwisko").fill("Ada Marlowe");
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
+  const accept = page.getByRole("button", { name: "Zatwierdź" });
+  await expect(accept).toBeDisabled();
   await page.getByRole("button", { name: "Archeolog", exact: true }).click();
+  // What the occupation can do shows before it is taken.
+  const can = page.getByRole("region", { name: "Umiejętności profesji" });
+  await expect(can).toContainText("WYK×4");
+  await expect(can.getByRole("listitem")).toHaveCount(8);
+  await expect(can).toContainText("Wycena");
+  await accept.click();
   await page.getByLabel("Wiek").fill("29");
   await next(page);
 

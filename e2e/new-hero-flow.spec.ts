@@ -89,7 +89,7 @@ test("a new hero with every field filled in reaches the Game Master", async ({
   await page.getByLabel("Imię i nazwisko").fill(SHEET.name);
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
   await page.getByLabel("Inna profesja").fill("Pilotka pocztowa");
-  await page.getByRole("button", { name: "Dodaj", exact: true }).click();
+  await page.getByRole("button", { name: "Zatwierdź" }).click();
   await page.getByLabel("Wiek").fill("42");
   await page.getByLabel("Płeć").click();
   await page.getByRole("option", { name: "Kobieta" }).click();
@@ -265,6 +265,7 @@ test("a hero left half way waits, until started over", async ({ page }) => {
   await page.getByLabel("Imię i nazwisko").fill("Jan Kos");
   await page.getByRole("button", { name: "Wybierz profesję" }).click();
   await page.getByRole("button", { name: "Lotnik", exact: true }).click();
+  await page.getByRole("button", { name: "Zatwierdź" }).click();
   await page.getByLabel("Wiek").fill("30");
   await next(page);
   await page.getByRole("button", { name: "Siła", exact: true }).click();

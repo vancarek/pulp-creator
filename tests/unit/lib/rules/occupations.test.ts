@@ -6,6 +6,7 @@ import {
   occupationPoints,
   OCCUPATIONS,
   openSkill,
+  pointsFormula,
   slotOptions,
   slotPrompt,
 } from "@/lib/rules/occupations";
@@ -43,6 +44,11 @@ describe("occupations", () => {
     expect(points("Atleta")).toEqual({ points: 300, formula: "WYK×2 + ZR×2" });
     expect(points("Muzyk")).toEqual({ points: 300, formula: "WYK×2 + ZR×2" });
     expect(points("Fanatyk").formula).toBe("WYK×2 + MOC×2");
+    expect(
+      ["Archeolog", "Szofer", "Tramp"].map((name) =>
+        pointsFormula(findOccupation(name)),
+      ),
+    ).toEqual(["WYK×4", "WYK×2 + ZR×2", "WYK×2 + (WYG×2 lub ZR×2 lub S×2)"]);
   });
 
   it("leave one off the list open: eight skills of any kind", () => {

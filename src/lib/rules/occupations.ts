@@ -150,6 +150,13 @@ export function occupationPoints(
     : { points: c.WYK * 4, formula: "WYK×4" };
 }
 
+/** The points' formula with every characteristic it allows. */
+export function pointsFormula({ points }: OccupationDef): string {
+  if (!points.length) return "WYK×4";
+  const rest = points.map((key) => `${key}×2`).join(" lub ");
+  return `WYK×2 + ${points.length > 1 ? `(${rest})` : rest}`;
+}
+
 export type SkillOption = { id: string; label: string };
 
 const special = (of: string, name: string): SkillOption => ({
@@ -195,6 +202,12 @@ export function slotOptions(slot: Slot, own: SkillOption[]): SkillOption[] {
 export function openSkill(slot: Slot): string | null {
   const only = slot !== "any" && slot.length === 1 ? slot[0] : null;
   return only && typeof only !== "string" && !only.name ? only.of : null;
+}
+
+/** What a slot's name alone doesn't say. */
+export function slotHint(slot: Slot): string | undefined {
+  if (slot !== TALK) return undefined;
+  return TALK.map((id) => plain(id).label).join(", ");
 }
 
 /** What an open slot asks for, in the book's words. */
