@@ -1,4 +1,8 @@
-import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
+import {
+  ArrowCounterClockwiseIcon,
+  PlusIcon,
+  TrashIcon,
+} from "@phosphor-icons/react";
 
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
@@ -6,25 +10,53 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ValueBox } from "@/components/value-box";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
-import { ARCHETYPE_POINTS } from "@/lib/conversion";
+import { ARCHETYPE_POINTS, specializationId } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { findSkill, skillBase, SKILLS } from "@/lib/rules/skills";
+import {
+  specializationChoices,
+  SPECIALIZATIONS,
+} from "@/lib/rules/specializations";
 import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
 import { PointsLeft } from "./points-left";
+import { SpecializationDialog } from "./specialization-dialog";
 
 export function StepBonus({ state, dispatch }: StepProps) {
   const archetype = findArchetype(state.character.archetypeId);
   const left = pointsLeft(state);
   // The archetype's own skills; a specialization counts as its base skill.
   const allowed = archetype?.skills.length ? new Set(archetype.skills) : null;
-  const skills = [
-    ...SKILLS.map((s) => ({ id: s.id, name: s.name })),
+  const choices = archetype ? specializationChoices(archetype) : [];
+  const { characteristics } = state.character;
+  const rows = [
+    ...SKILLS.filter(
+      // A bare "Nauka" is not a skill to raise: a specialization is.
+      (s) => !allowed || !s.specialization || state.bonus[s.id],
+    ).map((s) => ({ id: s.id, name: s.name })),
     ...state.extra.map((s) => ({ id: s.id, name: s.label ?? s.id })),
   ]
     .filter((s) => !allowed || allowed.has(findSkill(s.id)?.id ?? s.id))
-    .sort((a, b) => a.name.localeCompare(b.name, "pl"));
+    .map((s) => ({ ...s, group: findSkill(s.id)?.name ?? s.name, add: null }));
+  // After a skill's specializations, the way to another one.
+  const adders = choices.map((add) => {
+    const name = findSkill(add.baseId)?.name ?? add.baseId;
+    return { id: `add-${add.baseId}`, name, group: name, add };
+  });
+  const skills = [...rows, ...adders].sort(
+    (a, b) =>
+      a.group.localeCompare(b.group, "pl") ||
+      Number(!!a.add) - Number(!!b.add) ||
+      a.name.localeCompare(b.name, "pl"),
+  );
+
+  function addSpecialization(baseId: string, name: string) {
+    const def = findSkill(baseId);
+    if (!def) return;
+    const value = skillBase(def, characteristics);
+    dispatch({ type: "addSpecialization", baseId, name, value });
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,6 +72,46 @@ export function StepBonus({ state, dispatch }: StepProps) {
         <CardContent className="px-0">
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
             {skills.map((skill) => {
+              if (skill.add) {
+                const { baseId, any, fixed } = skill.add;
+                const taken = (name: string) =>
+                  state.extra.some(
+                    (s) => s.id === specializationId(baseId, name),
+                  );
+                const offered = any ? SPECIALIZATIONS[baseId] : null;
+                const missing = fixed.filter((name) => !taken(name));
+                if (!any && !missing.length) return null;
+                return (
+                  <li
+                    key={skill.id}
+                    className="flex flex-col gap-2 px-4 py-4 even:bg-navy/10"
+                  >
+                    <p className="pulp-label text-lg leading-tight">
+                      {skill.name}
+                    </p>
+                    {offered && (
+                      <SpecializationDialog
+                        label={offered.add}
+                        title={skill.name}
+                        names={offered.names.filter((name) => !taken(name))}
+                        onPick={(name) => addSpecialization(baseId, name)}
+                      />
+                    )}
+                    {/* The book names this one: nothing to choose. */}
+                    {missing.map((name) => (
+                      <Button
+                        key={name}
+                        variant="outline"
+                        className="w-full border-2 border-dashed border-navy text-navy"
+                        onClick={() => addSpecialization(baseId, name)}
+                      >
+                        <PlusIcon data-icon="inline-start" weight="bold" />
+                        Dodaj: {name}
+                      </Button>
+                    ))}
+                  </li>
+                );
+              }
               const bonus = state.bonus[skill.id] ?? 0;
               const def = findSkill(skill.id);
               const base = def
@@ -108,6 +180,25 @@ export function StepBonus({ state, dispatch }: StepProps) {
                   </div>
                   {/* Its room is kept, so the list doesn't jump when it shows. */}
                   <div className="flex h-7 justify-center">
+                    {/* One added here and not raised can go again. */}
+                    {!bonus &&
+                      value === base &&
+                      state.extra.some((s) => s.id === skill.id) && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`${skill.name}: usuń`}
+                          onClick={() =>
+                            dispatch({
+                              type: "removeSpecialization",
+                              id: skill.id,
+                            })
+                          }
+                        >
+                          <TrashIcon data-icon="inline-start" weight="bold" />
+                          Usuń
+                        </Button>
+                      )}
                     {bonus > 0 && (
                       <Button
                         variant="ghost"

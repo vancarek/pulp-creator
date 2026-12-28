@@ -171,3 +171,27 @@ test("the points, or the whole upgrade, can be started over", async ({
   ).toHaveAttribute("aria-current", "step");
   await expect(next).toBeEnabled();
 });
+
+test("a specialization is picked from a list", async ({ page }) => {
+  await openCharacter(page, "przyklad");
+  await page.getByRole("link", { name: "Edytuj" }).click();
+  await page.getByRole("button", { name: "Wybierz: Mistyk" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  await page.getByRole("button", { name: "Dodaj język" }).click();
+  await page.getByRole("button", { name: "niemiecki" }).click();
+  await page
+    .getByRole("button", { name: "Język Obcy (niemiecki): dodaj 5" })
+    .click();
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało95",
+  );
+
+  // The book names the Mystic's science: one tap, and it can go again.
+  await page.getByRole("button", { name: "Dodaj: astronomia" }).click();
+  await page.getByRole("button", { name: "Nauka (astronomia): usuń" }).click();
+  await expect(
+    page.getByRole("button", { name: "Dodaj: astronomia" }),
+  ).toBeVisible();
+});

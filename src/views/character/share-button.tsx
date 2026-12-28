@@ -31,7 +31,7 @@ export function ShareButton({
       onClick={() => void share()}
     >
       <LinkIcon weight="bold" />
-      Skopiuj link
+      Skopiuj link do karty
     </Button>
   );
 }

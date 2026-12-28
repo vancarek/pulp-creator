@@ -198,7 +198,13 @@ export function CharacterEditor({
             variant="outline"
             className="h-11 text-base"
             disabled={clear.empty}
-            onClick={clear.run}
+            onClick={() => {
+              clear.run();
+              // On a phone the button is a long way below what it emptied.
+              if (window.matchMedia("(max-width: 639px)").matches) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
           >
             <EraserIcon data-icon="inline-start" weight="bold" />
             Wyczyść ten krok
