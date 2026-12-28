@@ -4,9 +4,11 @@ import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { FIELD_VALUE } from "@/lib/field-value";
 import { type DraftWeapon, toCharacter } from "@/lib/new-character";
 import { SKILLS } from "@/lib/rules/skills";
 import { skillValue } from "@/lib/sheet-skills";
+import { cn } from "@/lib/utils";
 
 import { TextField } from "./fields";
 import type { DraftStepProps } from "./step-props";
@@ -75,7 +77,10 @@ export function StepWeapons({ draft, dispatch }: DraftStepProps) {
                     Umiejętność
                   </span>
                   <select
-                    className="h-11 w-full rounded-lg border-2 border-input bg-card px-3 text-base"
+                    className={cn(
+                      "h-11 w-full rounded-lg border-2 border-input bg-card px-3 text-base",
+                      FIELD_VALUE,
+                    )}
                     value={weapon.skillId}
                     onChange={(e) => change({ skillId: e.target.value })}
                   >

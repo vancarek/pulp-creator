@@ -16,10 +16,6 @@ const OCCUPATIONS = [...new Set(ARCHETYPES.flatMap((a) => a.occupations))].sort(
 
 const SEXES = ["Mężczyzna", "Kobieta"];
 
-// What's written on the card looks like the occupation picked from its button.
-const VALUE =
-  "font-display font-bold tracking-wide text-navy uppercase data-placeholder:text-navy";
-
 export function StepIdentity({ draft, dispatch }: DraftStepProps) {
   const set = (patch: Partial<typeof draft>) =>
     dispatch({ type: "patch", patch });
@@ -49,7 +45,6 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
           <div className="grid grid-cols-2 content-start gap-3 p-4">
             <div className="col-span-2">
               <TextField
-                className={VALUE}
                 label="Imię i nazwisko"
                 value={draft.name}
                 onValue={(name) => set({ name })}
@@ -67,7 +62,6 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
               />
             </div>
             <TextField
-              className={VALUE}
               label="Wiek"
               inputMode="numeric"
               value={draft.age || ""}
@@ -76,7 +70,6 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
               }
             />
             <SelectField
-              className={VALUE}
               label="Płeć"
               placeholder="Wybierz"
               options={SEXES}
@@ -85,7 +78,6 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
             />
             <div className="col-span-2">
               <TextField
-                className={VALUE}
                 label="Miejsce zamieszkania"
                 value={draft.residence}
                 onValue={(residence) => set({ residence })}
@@ -93,7 +85,6 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
             </div>
             <div className="col-span-2">
               <TextField
-                className={VALUE}
                 label="Miejsce urodzenia"
                 value={draft.birthplace}
                 onValue={(birthplace) => set({ birthplace })}

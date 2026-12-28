@@ -10,11 +10,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { FIELD_VALUE } from "@/lib/field-value";
+import { cn } from "@/lib/utils";
 
 /** A line of the card to write on, under its printed label. */
 export function TextField({
   label,
   onValue,
+  className,
   ...props
 }: { label: string; onValue: (value: string) => void } & Omit<
   ComponentProps<typeof Input>,
@@ -23,7 +26,11 @@ export function TextField({
   return (
     <label className="flex flex-col gap-1">
       <span className="pulp-label text-lg leading-tight">{label}</span>
-      <Input {...props} onChange={(event) => onValue(event.target.value)} />
+      <Input
+        {...props}
+        className={cn(FIELD_VALUE, className)}
+        onChange={(event) => onValue(event.target.value)}
+      />
     </label>
   );
 }
@@ -35,14 +42,12 @@ export function SelectField({
   options,
   value,
   onValue,
-  className,
 }: {
   label: string;
   placeholder: string;
   options: string[];
   value: string;
   onValue: (value: string) => void;
-  className?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -53,7 +58,7 @@ export function SelectField({
         <SelectLabel className="pulp-label text-lg leading-tight">
           {label}
         </SelectLabel>
-        <SelectTrigger className={className}>
+        <SelectTrigger className={FIELD_VALUE}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -71,6 +76,7 @@ export function SelectField({
 export function AreaField({
   label,
   onValue,
+  className,
   ...props
 }: { label: string; onValue: (value: string) => void } & Omit<
   ComponentProps<typeof Textarea>,
@@ -79,7 +85,11 @@ export function AreaField({
   return (
     <label className="flex flex-col gap-1">
       <span className="pulp-label text-lg leading-tight">{label}</span>
-      <Textarea {...props} onChange={(event) => onValue(event.target.value)} />
+      <Textarea
+        {...props}
+        className={cn(FIELD_VALUE, className)}
+        onChange={(event) => onValue(event.target.value)}
+      />
     </label>
   );
 }
