@@ -7,7 +7,6 @@ import { pointsLeft, sheetValue } from "@/lib/character-editor";
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { findSkill, skillBase, SKILLS } from "@/lib/rules/skills";
-import { printedBase } from "@/lib/sheet-skills";
 import { cn } from "@/lib/utils";
 
 import type { StepProps } from "./editor-props";
@@ -29,8 +28,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
     <div className="flex flex-col gap-4">
       <Lead>
         Archetyp daje Ci <b>{ARCHETYPE_POINTS} punktów</b> na przypisane do
-        niego umiejętności. Dodajesz je do tego, co już masz na karcie. Rozdaj
-        wszystkie, żeby móc zapisać postać.
+        niego umiejętności. Dodajesz je do tego, co już masz na karcie.
         {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
       </Lead>
       <PointsLeft left={left} />
@@ -68,14 +66,17 @@ export function StepBonus({ state, dispatch }: StepProps) {
                 >
                   <p className="flex items-baseline justify-between gap-2">
                     <span className="pulp-label min-w-0 text-lg leading-tight">
-                      {skill.name}{" "}
-                      <span className="font-normal text-muted-foreground">
-                        ({printedBase(def, base)})
-                      </span>
+                      {skill.name}
                     </span>
-                    {/* Its room is kept, so nothing moves when it shows. */}
-                    <span className="pulp-label w-12 shrink-0 text-right text-lg text-pulp-red">
-                      {bonus > 0 && `+${bonus}`}
+                    {/* Always there, if unseen: an empty one would move the
+                        row when it filled. */}
+                    <span
+                      className={cn(
+                        "pulp-label w-12 shrink-0 text-right text-lg leading-tight text-pulp-red",
+                        !bonus && "invisible",
+                      )}
+                    >
+                      +{bonus}
                     </span>
                   </p>
                   {/* What the sheet says and what is added, out of 100. */}

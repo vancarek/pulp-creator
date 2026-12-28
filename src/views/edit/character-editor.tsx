@@ -189,12 +189,6 @@ export function CharacterEditor({
               Wstecz
             </Link>
           )}
-          {!last && canSave && (
-            <Button variant="outline" className={QUIET} onClick={save}>
-              <FloppyDiskIcon data-icon="inline-start" weight="bold" />
-              Zapisz
-            </Button>
-          )}
           {last ? (
             <Button
               variant="accent"
