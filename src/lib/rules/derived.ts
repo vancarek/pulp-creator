@@ -1,4 +1,5 @@
 import type { Character, Characteristics } from "../character";
+import { skillValue } from "../sheet-skills";
 
 export type DerivedStats = {
   /** Hit points: (KON+BC)/5 in Pulp, twice Call of Cthulhu's. */
@@ -46,12 +47,12 @@ export function move(c: Characteristics, age: number): number {
 
 export function derive(ch: Character): DerivedStats {
   const c = ch.characteristics;
+  const maxSanity = 99 - skillValue(ch, "mity-cthulhu");
   return {
     hp: pulpHp(c),
     mp: Math.floor(c.MOC / 5),
-    sanity: c.MOC,
-    maxSanity:
-      99 - (ch.skills.find((s) => s.id === "mity-cthulhu")?.value ?? 0),
+    sanity: Math.min(c.MOC, maxSanity),
+    maxSanity,
     move: move(c, ch.age),
     ...buildAndDamageBonus(c),
   };
