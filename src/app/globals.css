@@ -325,6 +325,17 @@
       animation: pulp-grow 700ms ease-out both;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulp-pop {
+      animation: pulp-pop 250ms ease-out both;
+    }
+  }
+  @keyframes pulp-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
   @keyframes pulp-grow {
     from {
       transform: scaleX(0);

@@ -1,7 +1,10 @@
 import { ARCHETYPE_POINTS } from "@/lib/conversion";
 import { cn } from "@/lib/utils";
 
-/** The points still to spend, one pip each; the pips go out as they are spent. */
+/**
+ * The points still to spend, dressed like the core characteristic's result: a
+ * pip each, cream while it waits, red once spent.
+ */
 export function PointsLeft({ left }: { left: number }) {
   return (
     <section
@@ -10,8 +13,8 @@ export function PointsLeft({ left }: { left: number }) {
       // Edge to edge like the stepper above it, its content in the same column.
       className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-[5] full-bleed flex flex-col gap-2 bg-navy py-3 text-chrome-foreground"
     >
-      <p className="flex items-center justify-between gap-3">
-        <span className="pulp-halo font-display text-3xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
+      <p className="flex items-start justify-between gap-8">
+        <span className="pulp-halo font-display text-5xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
           Pozostało
         </span>
         <span className="font-display text-5xl leading-none font-bold tabular-nums">
@@ -25,13 +28,19 @@ export function PointsLeft({ left }: { left: number }) {
         {Array.from({ length: ARCHETYPE_POINTS }, (_, index) => (
           <span
             key={index}
+            // One after another, so the row fills like the core's bar.
+            style={{ animationDelay: `${index * 7}ms` }}
             className={cn(
-              "h-1.5 rounded-[2px] transition-colors",
-              index < left ? "bg-pulp-red" : "bg-chrome-foreground/25",
+              "pulp-pop h-1.5 rounded-[2px] transition-colors",
+              index < left ? "bg-card" : "bg-pulp-red",
             )}
           />
         ))}
       </div>
+      <p className="pulp-label flex justify-between gap-3 font-semibold">
+        <span>rozdane {ARCHETYPE_POINTS - left}</span>
+        <span>ze {ARCHETYPE_POINTS}</span>
+      </p>
     </section>
   );
 }

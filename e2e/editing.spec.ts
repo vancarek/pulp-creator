@@ -44,13 +44,13 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   const points = page.getByRole("region", { name: "Pozostało" });
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
   await page.getByRole("button", { name: "Historia: dodaj 5" }).click();
-  await expect(points).toContainText("90");
+  await expect(points).toContainText("Pozostało90");
   // No saving until every point is spent.
   await expect(page.getByRole("button", { name: "Zapisz" })).toHaveCount(0);
   for (let i = 0; i < 18; i++) {
     await page.getByRole("button", { name: "Prawo: dodaj 5" }).click();
   }
-  await expect(page.getByRole("region", { name: "Pozostało" })).toHaveText(
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
     "Pozostało0",
   );
   await page.getByRole("button", { name: "Dalej" }).click();
@@ -72,7 +72,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   // Editing again doesn't grant the points a second time.
   await page.getByRole("link", { name: "Edytuj" }).click();
   await page.getByRole("button", { name: /Punkty archetypu/ }).click();
-  await expect(page.getByRole("region", { name: "Pozostało" })).toHaveText(
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
     "Pozostało0",
   );
   await page.goBack();
