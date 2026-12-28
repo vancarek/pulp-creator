@@ -8,7 +8,7 @@ export function UpgradeAlert() {
   return (
     <Link
       to="edytuj"
-      className="flex items-center gap-3 border-2 border-pulp-red bg-navy px-3 py-3 text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring lg:justify-center lg:gap-5 print:hidden"
+      className="flex items-center gap-3 border-2 border-pulp-red bg-pulp-red px-3 py-3 text-chrome-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring lg:justify-center lg:gap-5 print:hidden"
     >
       <span className="grid size-20 shrink-0 -rotate-12 place-items-center rounded-full border-4 border-double border-pulp-red bg-card text-center">
         <span className="pulp-label text-sm leading-none text-pulp-red uppercase italic [text-shadow:0.75px_0.75px_0_var(--navy)]">
@@ -25,8 +25,7 @@ export function UpgradeAlert() {
         <span className="text-[length:min(1.125rem,7.6cqw)] leading-snug font-medium whitespace-nowrap lg:text-lg">
           Ta karta ma jeszcze stare statystyki.
         </span>
-        {/* The logo's navy letters would sink into the navy: light ones here. */}
-        <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap text-card">
+        <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap">
           <b>C</b>zas <b>n</b>a <b>P</b>ulp?
         </span>
       </span>

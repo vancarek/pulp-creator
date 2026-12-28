@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { routes } from "@/app/routes";
-import { buttonVariants } from "@/components/ui/button";
+import { BackLink } from "@/components/back-link";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,7 +27,7 @@ export function SheetFooter({
         className,
       )}
     >
-      <BackLink />
+      <BarBackLink />
       {children}
     </div>
   );
@@ -37,19 +37,16 @@ export function SheetFooter({
 export function SheetToolbar({ children }: { children?: ReactNode }) {
   return (
     <div className="hidden items-center justify-end gap-2 lg:flex print:hidden">
-      <Link
-        to={routes.investigators}
-        className={buttonVariants({ className: "mr-auto h-12 px-5" })}
-      >
-        <ArrowLeftIcon weight="bold" aria-hidden="true" />
-        Wróć
-      </Link>
+      <div className="mr-auto">
+        <BackLink to={routes.investigators} label="Wróć" />
+      </div>
       {children}
     </div>
   );
 }
 
-function BackLink() {
+/** The way back on the navy bar, so in its light colour. */
+function BarBackLink() {
   return (
     <Link
       to={routes.investigators}

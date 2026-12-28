@@ -163,7 +163,7 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   className:
-                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none",
+                    "h-12 flex-auto gap-2 bg-pulp-red px-3 text-xl text-accent-foreground hover:bg-pulp-red hover:brightness-110 sm:flex-none lg:px-6",
                 })}
               >
                 <span className="pulp-logo text-xl leading-none">

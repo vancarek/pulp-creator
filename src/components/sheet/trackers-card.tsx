@@ -1,4 +1,4 @@
-import { CloverIcon } from "@phosphor-icons/react";
+import { DiceSixIcon } from "@phosphor-icons/react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +28,7 @@ export function TrackersCard({
           label="Punkty Poczytalności"
           current={character.currentSanity ?? derived.sanity}
           max={derived.maxSanity}
-          note="= MOC"
+          note="= MOC (max to 99 - Mity Cthulhu)"
         />
         <Tracker
           label="Punkty Magii"
@@ -38,21 +38,25 @@ export function TrackersCard({
         />
         <Tracker
           label="Szczęście"
-          // Rolled at the table: an empty box until then.
-          current={
-            character.currentLuck ??
-            (character.luck || (
-              <CloverIcon
-                weight="duotone"
-                role="img"
-                aria-label="jeszcze nie wylosowane"
-                className="size-7 self-center text-clover"
-              />
-            ))
-          }
+          // Rolled at the table: until then, how.
+          current={character.currentLuck ?? (character.luck || <LuckRoll />)}
           note="Wylosujemy na sesji"
         />
       </CardContent>
     </Card>
+  );
+}
+
+/** (2K6 + 6) × 5, with a die for the "K6". */
+function LuckRoll() {
+  return (
+    <span
+      role="img"
+      aria-label="(2K6 + 6) × 5"
+      className="inline-flex items-center self-center text-2xl whitespace-nowrap max-[380px]:text-xl"
+    >
+      (2
+      <DiceSixIcon weight="fill" className="mx-1 size-7 text-navy" />+ 6) × 5
+    </span>
   );
 }

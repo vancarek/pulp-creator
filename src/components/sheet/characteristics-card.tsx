@@ -21,7 +21,7 @@ export function CharacteristicsCard({
       <SectionHeading band>Cechy</SectionHeading>
       {/* Three columns reach both edges; on a computer the names are spelled
           out, as in the creator. */}
-      <CardContent className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-[repeat(3,auto)] md:justify-between lg:grid-cols-3 lg:gap-x-6">
+      <CardContent className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-[repeat(3,auto)] md:justify-between lg:grid-cols-3 lg:gap-x-4 xl:gap-x-6">
         {CHARACTERISTICS.map(({ key, name }) => {
           const core = character.coreCharacteristic === key;
           return (
@@ -32,7 +32,7 @@ export function CharacteristicsCard({
                 </abbr>
                 <span
                   aria-hidden="true"
-                  className="pulp-label hidden text-sm leading-tight lg:block print:hidden"
+                  className="pulp-label mt-0.5 ml-1.5 hidden text-sm leading-tight text-muted-foreground lg:block print:hidden"
                 >
                   {name}
                 </span>

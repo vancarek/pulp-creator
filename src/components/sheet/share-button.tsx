@@ -1,5 +1,4 @@
 import { LinkIcon } from "@phosphor-icons/react";
-import type { ComponentProps } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { Character } from "@/lib/character";
@@ -12,11 +11,9 @@ import { toShareHash } from "@/lib/share-link";
 export function ShareButton({
   character,
   changed,
-  variant,
 }: {
   character: Character;
   changed: boolean;
-  variant?: ComponentProps<typeof Button>["variant"];
 }) {
   async function share() {
     const { origin, pathname } = window.location;
@@ -33,8 +30,8 @@ export function ShareButton({
 
   return (
     <Button
-      variant={variant}
-      className="h-12 px-5 sm:self-center print:hidden"
+      variant="outline"
+      className="h-12 border-2 border-primary px-5 sm:self-center print:hidden"
       onClick={() => void share()}
     >
       <LinkIcon weight="bold" />
