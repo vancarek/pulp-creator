@@ -5,7 +5,7 @@ import {
   EraserIcon,
   FloppyDiskIcon,
 } from "@phosphor-icons/react";
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { routes } from "@/app/routes";
@@ -143,8 +143,10 @@ export function CharacterEditor({
     go(0);
   }
 
-  // Forgotten once used, so a reload stays on the step reached since.
-  useEffect(() => {
+  // Forgotten once used, so a reload stays on the step reached since. Done as
+  // the step appears: a late replace would land on the sheet's own entry if the
+  // player had already gone back.
+  useLayoutEffect(() => {
     if (wanted) void navigate(pathname, { replace: true, state: null });
   }, [wanted, pathname, navigate]);
 
