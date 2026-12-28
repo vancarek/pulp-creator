@@ -20,8 +20,8 @@ export function ChoiceView({
   /** The page before, if there is one. */
   backTo?: string;
   prompt: string;
-  /** A line to a sentence. */
-  about: ReactNode[];
+  /** A line to a sentence; none where the cards say it themselves. */
+  about?: string[];
   children: ReactNode;
 }) {
   return (
@@ -40,11 +40,13 @@ export function ChoiceView({
       <Lead className="pb-6 text-xl leading-snug sm:text-2xl sm:leading-snug">
         <LeadLine bold>{prompt}</LeadLine>
         {/* As wide on every such page. */}
-        <span className="mx-auto mt-3 block max-w-2xl">
-          {about.map((line, index) => (
-            <LeadLine key={index}>{line}</LeadLine>
-          ))}
-        </span>
+        {about && (
+          <span className="mx-auto mt-3 block max-w-2xl">
+            {about.map((line) => (
+              <LeadLine key={line}>{line}</LeadLine>
+            ))}
+          </span>
+        )}
       </Lead>
       {children}
     </section>

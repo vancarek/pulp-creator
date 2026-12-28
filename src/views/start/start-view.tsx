@@ -3,12 +3,13 @@ import { type Icon, LightningIcon, StarIcon } from "@phosphor-icons/react";
 import { routes } from "@/app/routes";
 import { ChoiceList, ChoiceView } from "@/components/choice-view";
 import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
-import { cn } from "@/lib/utils";
 
 type Path = {
   to: string;
   year: string;
   title: string;
+  /** Who the card is for, said under it. */
+  about: string;
   /** The button's word. */
   action: string;
   Icon: Icon;
@@ -22,6 +23,9 @@ const RETURNING: Path = {
   to: routes.investigators,
   year: "1920 > 1937",
   title: "Powrót bohatera",
+  about:
+    // The game's name stays on one line.
+    "Masz już postać z\u00a0kampanii Zew\u00a0Cthulhu albo stworzoną na tej stronie?",
   action: "To jeszcze nie koniec!",
   Icon: LightningIcon,
   frame: NAVY_FRAME,
@@ -30,43 +34,18 @@ const FRESH: Path = {
   to: routes.newCharacter,
   year: "1937",
   title: "Nowy bohater",
+  about: "Tworzysz nową postać od zera?",
   action: "Dołączam do przygody",
   Icon: StarIcon,
   frame: RED_FRAME,
 };
 
-/** A card's title within a sentence, looking as it does on the card. */
-function CardName({ of: { title, frame } }: { of: Path }) {
-  return (
-    <span
-      className={cn(
-        "pulp-heading pulp-halo text-[1.12em] leading-none whitespace-nowrap text-[var(--frame)]",
-        frame,
-      )}
-    >
-      {title}
-    </span>
-  );
-}
-
 export function StartView() {
   return (
-    <ChoiceView
-      title="Kim jesteś?"
-      prompt="Wybierz swoją drogę."
-      about={[
-        "Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie?",
-        <>
-          Wybierz <CardName of={RETURNING} />
-        </>,
-        <>
-          Tworzysz nową postać od zera? Wybierz <CardName of={FRESH} />
-        </>,
-      ]}
-    >
+    <ChoiceView title="Kim jesteś?" prompt="Wybierz swoją drogę.">
       <ChoiceList>
         {[RETURNING, FRESH].map((path) => (
-          <li key={path.to}>
+          <li key={path.to} className="flex-col gap-3 max-sm:pb-4">
             <PosterCard
               to={path.to}
               frame={path.frame}
@@ -82,6 +61,9 @@ export function StartView() {
                 />
               }
             />
+            <p className="px-3 text-center text-xl leading-snug font-medium text-balance sm:text-2xl sm:leading-snug">
+              {path.about}
+            </p>
           </li>
         ))}
       </ChoiceList>
