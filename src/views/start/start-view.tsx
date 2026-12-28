@@ -25,7 +25,7 @@ const RETURNING: Path = {
   title: "Powrót bohatera",
   about:
     // The game's name stays on one line.
-    "Twoja postać ma już kartę:\nz\u00a0kampanii Zew\u00a0Cthulhu albo z\u00a0tej strony.",
+    "Twoja postać ma już kartę:\nz\u00a0kampanii Zew\u00a0Cthulhu albo z\u00a0tej\u00a0strony.",
   action: "To jeszcze nie koniec!",
   Icon: LightningIcon,
   frame: NAVY_FRAME,
