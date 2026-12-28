@@ -8,7 +8,7 @@ type Path = {
   to: string;
   years: string[];
   title: string;
-  /** Who the card is for, said under it. */
+  /** Who the card is for, said under it; "\n" starts a new line. */
   about: string;
   /** The button's word. */
   action: string;
@@ -25,7 +25,7 @@ const RETURNING: Path = {
   title: "Powrót bohatera",
   about:
     // The game's name stays on one line.
-    "Twoja postać ma już kartę: z\u00a0kampanii Zew\u00a0Cthulhu albo z\u00a0tej strony.",
+    "Twoja postać ma już kartę:\nz\u00a0kampanii Zew\u00a0Cthulhu albo z\u00a0tej strony.",
   action: "To jeszcze nie koniec!",
   Icon: LightningIcon,
   frame: NAVY_FRAME,
@@ -34,7 +34,8 @@ const FRESH: Path = {
   to: routes.newCharacter,
   years: ["1937"],
   title: "Nowy bohater",
-  about: "Twoja postać nie ma jeszcze karty: stworzysz ją tutaj krok po kroku.",
+  about:
+    "Twoja postać nie ma jeszcze karty:\nstworzysz ją tutaj krok po kroku.",
   action: "Dołączam do przygody!",
   Icon: StarIcon,
   frame: RED_FRAME,
@@ -61,7 +62,7 @@ export function StartView() {
                 />
               }
             />
-            <p className="px-3 text-center text-xl leading-snug font-medium text-balance sm:text-2xl sm:leading-snug">
+            <p className="px-3 text-center text-xl leading-snug font-medium text-balance whitespace-pre-line sm:text-2xl sm:leading-snug">
               {path.about}
             </p>
           </li>
