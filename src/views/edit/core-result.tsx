@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
 
 import { PULP_CORE_VALUE } from "@/lib/conversion";
@@ -53,7 +54,13 @@ export function CoreResult({
       </div>
       <p className="pulp-label flex justify-between gap-3 font-semibold">
         <span>na karcie {was}</span>
-        <span>{added ? `+${added} z Pulp` : "bez zmian"}</span>
+        <span
+          className={cn(
+            added && "pulp-halo font-bold text-pulp-red [--halo:var(--card)]",
+          )}
+        >
+          {added ? `+${added} z Pulp` : "bez zmian"}
+        </span>
       </p>
     </section>
   );

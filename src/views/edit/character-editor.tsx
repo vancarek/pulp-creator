@@ -73,24 +73,26 @@ export function CharacterEditor({
     draft?.character ?? character,
     startEditing,
   );
-  const [step, setStep] = useState(() =>
+  const [chosenStep, setStep] = useState(() =>
     Math.min(
       Math.max(wanted ? wanted - 1 : (draft?.step ?? 0), 0),
       STEPS.length - 1,
     ),
   );
   const [saving, setSaving] = useState(false);
-  const { todo, Step } = STEPS[step];
-  const last = step === STEPS.length - 1;
   const left = pointsLeft(state);
   const { archetypeId, coreCharacteristic: core } = state.character;
   const archetype = findArchetype(archetypeId);
   const coreMissing =
     !!archetype && !(core && archetype.coreOptions.includes(core));
-  const hints = [
-    coreMissing && "wybierz cechę główną",
-    left > 0 && `rozdaj punkty archetypu (zostało ${left})`,
-  ].filter(Boolean);
+  // What each step asks for; the talents close the list and block nothing.
+  const done = [!!archetype, !!archetype && !coreMissing, left === 0, true];
+  // No skipping ahead: the first step still to do is as far as one can go.
+  const firstOpen = done.indexOf(false);
+  const furthest = firstOpen === -1 ? STEPS.length - 1 : firstOpen;
+  const step = Math.min(chosenStep, furthest);
+  const { todo, Step } = STEPS[step];
+  const last = step === STEPS.length - 1;
 
   // Forgotten once used, so a reload stays on the step reached since.
   useEffect(() => {
@@ -105,8 +107,7 @@ export function CharacterEditor({
   }, [character, state, step]);
 
   const canSave =
-    !saving && hints.length === 0 && !!state.character.name.trim();
-  const showHint = last && hints.length > 0;
+    !saving && done.every(Boolean) && !!state.character.name.trim();
 
   function go(next: number) {
     setStep(next);
@@ -142,6 +143,7 @@ export function CharacterEditor({
                   type="button"
                   aria-label={`${index + 1} ${s.title}`}
                   aria-current={index === step ? "step" : undefined}
+                  disabled={index > furthest}
                   onClick={() => go(index)}
                   // Taller than the line it draws, for a finger.
                   className="group flex h-6 w-full items-center outline-none"
@@ -160,14 +162,6 @@ export function CharacterEditor({
       </div>
       <Step state={state} dispatch={dispatch} />
       <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
-        {showHint && (
-          <p
-            id="save-hint"
-            className="px-4 pt-2 text-center text-sm text-chrome-foreground"
-          >
-            Żeby zapisać, {hints.join(" i ")}.
-          </p>
-        )}
         {/* One width for all, however many there are. */}
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">
           {step > 0 ? (
@@ -194,7 +188,6 @@ export function CharacterEditor({
               variant="accent"
               className={LOUD}
               disabled={!canSave}
-              aria-describedby={showHint ? "save-hint" : undefined}
               onClick={save}
             >
               <FloppyDiskIcon data-icon="inline-start" weight="bold" />
@@ -204,6 +197,7 @@ export function CharacterEditor({
             <Button
               variant="accent"
               className={LOUD}
+              disabled={!done[step]}
               onClick={() => go(step + 1)}
             >
               Dalej

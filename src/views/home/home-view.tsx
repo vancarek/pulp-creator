@@ -1,5 +1,6 @@
 import { routes } from "@/app/routes";
 import { InvestigatorBadge } from "@/components/investigator-badge";
+import { Lead } from "@/components/lead";
 import { NAVY_FRAME, PosterCard } from "@/components/poster-card";
 import { ViewHeader } from "@/components/view-header";
 import { useAsync } from "@/hooks/use-async";
@@ -31,10 +32,10 @@ export function HomeView() {
       </ViewHeader>
       <div className="flex flex-col items-center gap-1 text-center">
         <p className="pulp-label text-2xl">Wybierz swoją postać</p>
-        <p className="max-w-md text-balance">
+        <Lead className="max-w-md text-balance">
           Twoje zmiany zapisują się tylko tutaj: w przeglądarce na tym
           urządzeniu. Na innym telefonie czy komputerze ich nie zobaczysz.
-        </p>
+        </Lead>
       </div>
       {characters.status === "loading" && <p>Wczytywanie…</p>}
       {characters.status === "error" && (

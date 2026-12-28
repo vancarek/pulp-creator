@@ -19,8 +19,9 @@ export function UpgradeAlert() {
           1920
         </span>
       </span>
-      <span className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
-        <span className="text-lg leading-snug font-medium">
+      <span className="@container flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
+        {/* One line on any phone: the size follows the room beside the stamp. */}
+        <span className="text-[length:min(1.125rem,7.6cqw)] leading-snug font-medium whitespace-nowrap">
           Ta karta ma jeszcze stare statystyki.
         </span>
         <span className="pulp-logo text-[1.75rem] leading-tight whitespace-nowrap">

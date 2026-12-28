@@ -62,10 +62,11 @@ test("a veteran's missing Pulp fields lead to their steps", async ({
   await page.goBack();
   await page.getByRole("tab", { name: "Historia" }).click();
   await page.getByRole("link", { name: "Wybierz talenty" }).click();
-  await expect(page.getByRole("button", { name: "4 Talenty" })).toHaveAttribute(
-    "aria-current",
-    "step",
-  );
+  // No skipping ahead: without an archetype that is as far as it goes.
+  await expect(
+    page.getByRole("button", { name: "1 Archetyp" }),
+  ).toHaveAttribute("aria-current", "step");
+  await expect(page.getByRole("button", { name: "4 Talenty" })).toBeDisabled();
 });
 
 test("a changed sheet travels in its link", async ({ page }) => {
