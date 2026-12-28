@@ -234,7 +234,12 @@ export const TALENTS: TalentDef[] = [
     "Szczęściarz",
     "Po odzyskaniu Szczęścia dostajesz dodatkowe +1K10.",
   ),
-  t("użytkowe", 4, "Znajomość Mitów", "Dodatkowe 10 punktów Mitów Cthulhu."),
+  t(
+    "użytkowe",
+    4,
+    "Znajomość Mitów",
+    "Dodatkowe 10 punktów Mitów Cthulhu. Uwaga: może to obniżyć Poczytalność, bo Mity Cthulhu i Punkty Poczytalności mogą razem wynosić najwyżej 99.",
+  ),
   t(
     "użytkowe",
     5,
