@@ -18,7 +18,8 @@ export function CharacteristicsCard({
   return (
     <Card>
       <SectionHeading band>Cechy</SectionHeading>
-      <CardContent className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3">
+      {/* Three columns reach both edges, each name staying by its value. */}
+      <CardContent className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-[repeat(3,auto)] md:justify-between">
         {CHARACTERISTICS.map(({ key, name }) => {
           const core = character.coreCharacteristic === key;
           return (
