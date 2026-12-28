@@ -61,6 +61,7 @@ test("upgrading from Call of Cthulhu to Pulp", async ({ page }) => {
   await page.getByRole("button", { name: "Dalej" }).click();
 
   // 4. Talents, the last step: no luck roll, no story.
+  await page.getByRole("tab", { name: "Umysłowe" }).click();
   await page.getByRole("button", { name: "Talent Silna Wola" }).click();
   await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
   await page.getByRole("button", { name: "Zapisz" }).click();
