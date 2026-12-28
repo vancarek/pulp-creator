@@ -73,6 +73,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   migration for `pulp-data`.
 - Rules data in `src/lib/rules/`. `skills.ts` matches the printed sheet;
   `archetypes.ts` and `talents.ts` are drafts to verify against the book.
+  `occupations.ts` is taken from the book.
 
 ## Editing
 
@@ -83,9 +84,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   and dropped on save, or when the character they started from changes.
 - A new hero (`src/views/new`) fills the card first, then goes through the
   same Pulp steps, ending with sending the sheet (`SendSheet`). The choices are plain data in `src/lib/new-character.ts`
-  (one draft, kept on the device): characteristics from a fixed pool, one pot
-  of WYK×4 + INT×2 skill points, occupation skills marked by the player only
-  as a note. Weapons, history and belongings share one optional step; the portrait is optional too. The
+  (one draft, kept on the device): characteristics from a fixed pool, then two
+  pots of skill points: the occupation's (`work`, only on the skills its slots in
+  `src/lib/rules/occupations.ts` allow) and the hobby ones (`spent`, INT×2, on anything). Weapons, history and belongings share one optional step; the portrait is optional too. The
   draft is kept after saving, so "Edytuj" reopens the creator on it.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the

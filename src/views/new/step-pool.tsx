@@ -18,9 +18,9 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
-        <span className="block">Stukaj cechy od najważniejszej.</span>
+        <span className="block">Wybierz cechy od najważniejszej.</span>
         <span className="block">
-          Każda dostaje kolejną liczbę. Stuknij jeszcze raz, żeby ją cofnąć.
+          Każda dostaje kolejną liczbę. Wybierz jeszcze raz, żeby ją cofnąć.
         </span>
       </Lead>
       {/* Side by side on a computer: the choice, and what it gives. */}

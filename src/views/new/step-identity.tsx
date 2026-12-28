@@ -3,16 +3,11 @@ import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
 import { toEditorState } from "@/lib/new-character";
-import { ARCHETYPES } from "@/lib/rules/archetypes";
+import { OCCUPATIONS } from "@/lib/rules/occupations";
 
 import { SpecializationDialog } from "../edit/specialization-dialog";
 import { SelectField, TextField } from "./fields";
 import type { DraftStepProps } from "./step-props";
-
-// The archetype comes later, so every occupation any of them names is offered.
-const OCCUPATIONS = [...new Set(ARCHETYPES.flatMap((a) => a.occupations))].sort(
-  (a, b) => a.localeCompare(b, "pl"),
-);
 
 const SEXES = ["Mężczyzna", "Kobieta"];
 
@@ -57,7 +52,7 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
                 label={draft.occupation || "Wybierz profesję"}
                 title="Profesja"
                 otherLabel="Inna profesja"
-                options={OCCUPATIONS.map((name) => ({ name, value: null }))}
+                options={OCCUPATIONS}
                 onPick={(occupation) => set({ occupation })}
               />
             </div>

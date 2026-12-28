@@ -6,6 +6,7 @@ import {
   draftBase,
   draftReducer,
   emptyDraft,
+  jobSkills,
   POOL,
   poolLeft,
   skillBudget,
@@ -14,6 +15,7 @@ import {
   toEditorState,
   type Draft,
   type DraftAction,
+  type Pot,
 } from "@/lib/new-character";
 
 import { memoryStorage } from "../memory-storage";
@@ -50,26 +52,41 @@ describe("the pool", () => {
 });
 
 describe("skill points", () => {
-  it("come from WYK and INT and can't be overspent", () => {
+  it("come in two pots, neither of which can be overspent", () => {
     const draft = rolled();
-    expect(skillBudget(draft)).toBe(40 * 4 + 50 * 2);
-    const spent = run(draft, { type: "spend", id: "prawo", points: 999 });
-    expect(spent.spent.prawo).toBe(260);
-    expect(skillPointsLeft(spent)).toBe(0);
-    const back = run(spent, { type: "spend", id: "prawo", points: -5 });
-    expect(back.spent.prawo).toBe(0);
+    expect(skillBudget(draft, "work").points).toBe(40 * 4);
+    expect(skillBudget(draft, "spent").points).toBe(50 * 2);
+    const all = (pot: Pot, points: number): DraftAction => ({
+      type: "spend",
+      pot,
+      id: "prawo",
+      points,
+    });
+    const spent = run(draft, all("work", 999), all("spent", 999));
+    expect([spent.work.prawo, spent.spent.prawo]).toEqual([160, 100]);
+    expect(skillPointsLeft(spent, "work")).toBe(0);
+    expect(skillPointsLeft(spent, "spent")).toBe(0);
+    // Both count: 5 to start with, and the two pots.
+    expect(toEditorState(spent).values).toEqual({ prawo: 265 });
+    const back = run(spent, all("spent", -5));
+    expect([back.work.prawo, back.spent.prawo]).toEqual([160, 0]);
   });
 
   it("start at nothing for a skill nobody knows", () => {
     expect(draftBase(rolled(), "zonglerka")).toBe(0);
-    const draft = run(rolled(), { type: "spend", id: "zonglerka", points: 5 });
+    const draft = run(rolled(), {
+      type: "spend",
+      pot: "spent",
+      id: "zonglerka",
+      points: 5,
+    });
     expect(toEditorState(draft).values).toEqual({ zonglerka: 5 });
   });
 
   it("sit on top of a base that follows the characteristics", () => {
     const draft = run(
       rolled(),
-      { type: "spend", id: "unik", points: 10 },
+      { type: "spend", pot: "spent", id: "unik", points: 10 },
       {
         type: "editor",
         action: {
@@ -79,7 +96,7 @@ describe("skill points", () => {
           value: 0,
         },
       },
-      { type: "spend", id: "nauka-chemia", points: 20 },
+      { type: "spend", pot: "spent", id: "nauka-chemia", points: 20 },
     );
     const state = toEditorState(draft);
     expect(state.values).toEqual({ unik: 40 });
@@ -91,11 +108,86 @@ describe("skill points", () => {
     expect(removed.specials).toEqual([]);
     expect(removed.spent["nauka-chemia"]).toBeUndefined();
   });
+});
 
-  it("marks and unmarks an occupation's skill", () => {
-    const marked = run(rolled(), { type: "job", id: "prawo" });
-    expect(marked.jobs).toEqual(["prawo"]);
-    expect(run(marked, { type: "job", id: "prawo" }).jobs).toEqual([]);
+describe("the occupation's skills", () => {
+  const as = (occupation: string) =>
+    run(rolled(), { type: "patch", patch: { occupation } });
+  const names = (draft: Draft) => jobSkills(draft).map((j) => j.skill?.id);
+  const talk = (slot: number, id: string, label: string): DraftAction => ({
+    type: "job",
+    slot,
+    skill: { id, label },
+  });
+
+  it("fill themselves in where the book leaves no choice", () => {
+    expect(names(as("Fotograf"))).toEqual([
+      "nauka-chemia",
+      "psychologia",
+      "spostrzegawczosc",
+      "sztuka-rzemioslo-fotografia",
+      "ukrywanie",
+      undefined,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it("offer a skill once, and let it be given up with its points", () => {
+    const draft = run(as("Oszust"), talk(6, "gadanina", "Gadanina"), {
+      type: "spend",
+      pot: "work",
+      id: "gadanina",
+      points: 10,
+    });
+    const [, , , , , , first, second] = jobSkills(draft);
+    expect(first.skill?.label).toBe("Gadanina");
+    expect(second.options.map((o) => o.id)).toEqual([
+      "perswazja",
+      "urok-osobisty",
+      "zastraszanie",
+    ]);
+    const without = run(draft, { type: "job", slot: 6, skill: null });
+    expect(without).toMatchObject({ picks: {}, work: {} });
+  });
+
+  it("write a named specialization in only while it has points", () => {
+    const spend = (points: number): DraftAction => ({
+      type: "spend",
+      pot: "work",
+      id: "nauka-chemia",
+      points,
+    });
+    const draft = run(as("Fotograf"), spend(20));
+    expect(draft.specials).toEqual([
+      { id: "nauka-chemia", label: "Nauka (chemia)" },
+    ]);
+    expect(toEditorState(draft).extra[0].value).toBe(21);
+    expect(run(draft, spend(0)).specials).toEqual([]);
+    expect(run(draft, { type: "patch", patch: { work: {} } }).specials).toEqual(
+      [],
+    );
+  });
+
+  it("start over with another occupation, the hobby points staying", () => {
+    const greek = { id: "jezyk-obcy-grecki", label: "Język Obcy (grecki)" };
+    const draft = run(
+      as("Profesor"),
+      { type: "job", slot: 0, skill: greek },
+      { type: "spend", pot: "work", id: greek.id, points: 30 },
+      { type: "spend", pot: "spent", id: "prawo", points: 10 },
+    );
+    expect(draft.specials).toEqual([greek]);
+    const other = run(draft, {
+      type: "patch",
+      patch: { occupation: "Lotnik" },
+    });
+    expect(other).toMatchObject({
+      work: {},
+      picks: {},
+      specials: [],
+      spent: { prawo: 10 },
+    });
   });
 });
 
@@ -103,7 +195,7 @@ describe("the finished hero", () => {
   it("carries the Pulp layer and the weapons' values", () => {
     const draft = run(
       rolled(),
-      { type: "spend", id: "bron-krotka", points: 30 },
+      { type: "spend", pot: "spent", id: "bron-krotka", points: 30 },
       {
         type: "editor",
         action: {

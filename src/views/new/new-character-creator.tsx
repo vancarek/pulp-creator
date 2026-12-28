@@ -35,10 +35,11 @@ import { StepArchetype } from "../edit/step-archetype";
 import { StepBonus } from "../edit/step-bonus";
 import { StepCharacteristics } from "../edit/step-characteristics";
 import { StepTalents } from "../edit/step-talents";
+import { StepHobby } from "./step-hobby";
 import { StepIdentity } from "./step-identity";
 import { StepOptional } from "./step-optional";
 import { StepPool } from "./step-pool";
-import { StepSkills } from "./step-skills";
+import { StepWork } from "./step-work";
 
 // The card from top to bottom first, then the Pulp layer: the same steps a
 // veteran goes through, sending the sheet included.
@@ -50,7 +51,8 @@ function StepSend({ draft }: { draft: Draft }) {
 const CARD_STEPS = [
   { title: "Metryka", Step: StepIdentity },
   { title: "Cechy", Step: StepPool },
-  { title: "Umiejętności", Step: StepSkills },
+  { title: "Umiejętności zawodowe", Step: StepWork },
+  { title: "Hobby", Step: StepHobby },
   { title: "Opcjonalne", Step: StepOptional },
 ];
 const PULP_STEPS = [
@@ -70,7 +72,8 @@ function doneSteps(draft: Draft): boolean[] {
   return [
     !!draft.name.trim() && !!draft.occupation.trim() && draft.age > 0,
     poolLeft(draft).length === 0,
-    skillPointsLeft(draft) === 0,
+    skillPointsLeft(draft, "work") === 0,
+    skillPointsLeft(draft, "spent") === 0,
     true,
     !!archetype,
     !!archetype && !!core && archetype.coreOptions.includes(core),
@@ -175,14 +178,20 @@ export function NewCharacterCreator({
       run: () => patch({ characteristics: {} }),
     },
     2: {
+      empty:
+        Object.values(draft.work).every((n) => !n) &&
+        Object.keys(draft.picks).length === 0,
+      run: () => patch({ work: {}, picks: {} }),
+    },
+    3: {
       empty: Object.values(draft.spent).every((n) => !n),
       run: () => patch({ spent: {} }),
     },
-    7: {
+    8: {
       empty: Object.values(draft.bonus).every((n) => !n),
       run: () => toEditor({ type: "clear", part: "bonus" }),
     },
-    6: {
+    7: {
       empty: draft.talentIds.length === 0,
       run: () => toEditor({ type: "clear", part: "talents" }),
     },
