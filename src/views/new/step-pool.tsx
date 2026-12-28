@@ -1,5 +1,7 @@
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
+import { CombatStat } from "@/components/sheet/combat-stat";
+import { Tracker } from "@/components/sheet/tracker";
 import { Card, CardContent } from "@/components/ui/card";
 import { characteristicsOf, poolLeft } from "@/lib/new-character";
 import { CHARACTERISTICS } from "@/lib/rules/characteristics";
@@ -12,14 +14,6 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
   const [next, ...then] = poolLeft(draft);
   const all = characteristicsOf(draft);
   const { build, damageBonus } = buildAndDamageBonus(all);
-  const derived = [
-    ["PW", pulpHp(all)],
-    ["PM", Math.floor(all.MOC / 5)],
-    ["Poczytalność", all.MOC],
-    ["Ruch", move(all, draft.age)],
-    ["Krzepa", build],
-    ["Mod. obrażeń", damageBonus],
-  ];
 
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
@@ -54,61 +48,74 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
             </>
           )}
         </div>
-        <div
-          role="group"
-          aria-label="Cechy"
-          className="grid grid-cols-2 gap-2.5 md:grid-cols-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid-cols-2"
-        >
-          {CHARACTERISTICS.map(({ key, name }) => {
-            const value = draft.characteristics[key];
-            const set = value !== undefined;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={set}
-                aria-label={set ? `${name}: ${value}` : name}
-                onClick={() => dispatch({ type: "pick", key })}
-                className={cn(
-                  "flex h-20 items-center gap-2 rounded-tr-xl border-2 border-pulp-red bg-card px-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
-                  set && "bg-navy text-card",
-                )}
-              >
-                <span className="flex min-w-0 flex-1 flex-col">
+        {/* Laid out as on the sheet, with the names spelled out. */}
+        <Card className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <SectionHeading band>Cechy</SectionHeading>
+          <CardContent
+            role="group"
+            aria-label="Cechy"
+            className="grid grid-cols-2 gap-x-3 gap-y-2 max-sm:px-2.5 md:grid-cols-4 lg:grid-cols-2 lg:gap-x-6"
+          >
+            {CHARACTERISTICS.map(({ key, name }) => {
+              const value = draft.characteristics[key];
+              const set = value !== undefined;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={set}
+                  aria-label={set ? `${name}: ${value}` : name}
+                  onClick={() => dispatch({ type: "pick", key })}
+                  className="flex items-center justify-between gap-1 rounded-sm p-1 text-left outline-none hover:bg-navy/10 focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <span className="flex min-w-0 flex-col">
+                    <span className="pulp-heading text-3xl leading-none">
+                      {key}
+                    </span>
+                    <span className="pulp-label text-sm leading-tight">
+                      {name}
+                    </span>
+                  </span>
+                  {/* An empty box waits for its number. */}
                   <span
                     className={cn(
-                      "text-3xl",
-                      set ? "font-display font-black italic" : "pulp-heading",
+                      "grid h-14 w-16 shrink-0 place-items-center rounded-tr-lg border-2 border-[var(--frame)] font-display text-3xl font-bold tabular-nums max-[380px]:w-13",
+                      set ? "bg-card" : "border-dashed",
                     )}
                   >
-                    {key}
+                    {set && <span className="pulp-pop">{value}</span>}
                   </span>
-                  <span className="pulp-label text-sm leading-tight">
-                    {name}
-                  </span>
-                </span>
-                <span className="font-display text-4xl font-bold tabular-nums">
-                  {value}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </CardContent>
+        </Card>
         {next === undefined && (
           <Card className="lg:col-start-1 lg:row-start-2">
             <SectionHeading band>Z cech wynika</SectionHeading>
-            <CardContent>
-              <dl className="grid grid-cols-3 gap-2 text-center">
-                {derived.map(([name, value]) => (
-                  <div
-                    key={name}
-                    className="border-2 border-[var(--frame)] py-1"
-                  >
-                    <dt className="pulp-label text-sm">{name}</dt>
-                    <dd className="font-display text-2xl font-bold">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+            {/* The sheet's "Punkty" and "Walka" boxes. */}
+            <CardContent className="grid grid-cols-3 gap-2 max-sm:px-2.5">
+              <Tracker
+                className="max-sm:px-1.5"
+                label="Punkty Wytrzymałości"
+                current={pulpHp(all)}
+                note="(Kondycja + Budowa Ciała) / 5"
+              />
+              <Tracker
+                className="max-sm:px-1.5"
+                label="Punkty Poczytalności"
+                current={all.MOC}
+                note="= Moc"
+              />
+              <Tracker
+                className="max-sm:px-1.5"
+                label="Punkty Magii"
+                current={Math.floor(all.MOC / 5)}
+                note="Moc / 5"
+              />
+              <CombatStat label="Modyfikator Obrażeń" value={damageBonus} />
+              <CombatStat label="Krzepa" value={String(build)} />
+              <CombatStat label="Ruch" value={String(move(all, draft.age))} />
             </CardContent>
           </Card>
         )}
