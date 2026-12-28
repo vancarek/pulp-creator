@@ -38,7 +38,9 @@ export function ChoiceView({
         {title}
       </SectionHeading>
       <Lead className="pb-6 text-xl leading-snug sm:text-2xl sm:leading-snug">
-        <LeadLine bold>{prompt}</LeadLine>
+        <span className="text-2xl leading-tight sm:text-3xl">
+          <LeadLine bold>{prompt}</LeadLine>
+        </span>
         {/* As wide on every such page. */}
         {about && (
           <span className="mx-auto mt-3 block max-w-2xl">
