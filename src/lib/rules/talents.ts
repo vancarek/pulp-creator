@@ -67,13 +67,13 @@ export const TALENTS: TalentDef[] = [
     "fizyczne",
     4,
     "Żelazna Kondycja",
-    "Kostka premiowa do testów KON, także do Ruchu w pościgu.",
+    "Kostka premiowa do testów KONDYCJI, także do Ruchu w pościgu.",
   ),
   t(
     "fizyczne",
     5,
     "Ciężarowiec",
-    "Kostka premiowa do testów S przy podnoszeniu rzeczy i ludzi.",
+    "Kostka premiowa do testów SIŁY przy podnoszeniu rzeczy i ludzi.",
   ),
   t(
     "fizyczne",
@@ -112,7 +112,7 @@ export const TALENTS: TalentDef[] = [
     "Nerwy ze Stali",
     "Szczęście zastępuje utratę PP: jeden punkt Szczęścia za jeden PP.",
   ),
-  t("umysłowe", 3, "Silna Wola", "Kostka premiowa do testów MOC."),
+  t("umysłowe", 3, "Silna Wola", "Kostka premiowa do testów MOCY."),
   t(
     "umysłowe",
     4,
@@ -204,7 +204,7 @@ export const TALENTS: TalentDef[] = [
     "bojowe",
     9,
     "Szybkie Dobywanie",
-    "Do kolejności działania liczysz +50 ZR, nawet gdy broń nie jest gotowa.",
+    "Do kolejności działania liczysz +50 ZRĘCZNOŚCI, nawet gdy broń nie jest gotowa.",
   ),
   t(
     "bojowe",
