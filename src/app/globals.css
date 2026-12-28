@@ -5,6 +5,19 @@
    shadcn's tokens keep their names, so generated components pick it up as is.
    There is one theme only: the printed sheet, whatever the system prefers. */
 
+/* A poster card's parts while the card is pointed at, focused or pressed — and
+   after it is picked, until it opens, as a touch screen has no hover. */
+@custom-variant lit {
+  @media (hover: hover) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+  &:is(:where(.group):is(:focus-visible, :active, [data-picked]) *) {
+    @slot;
+  }
+}
+
 @theme inline {
   --font-sans: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-display:

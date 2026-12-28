@@ -1,4 +1,10 @@
-import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
+import {
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useNavigate } from "react-router";
 
 import { PosterPill } from "@/components/poster-pill";
@@ -10,10 +16,10 @@ export const NAVY_FRAME = "[--frame:var(--navy)] [--other:var(--pulp-red)]";
 export const RED_FRAME = "[--frame:var(--pulp-red)] [--other:var(--navy)]";
 
 const RAYS =
-  "fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] group-hover:fill-[var(--frame)] group-focus-visible:fill-[var(--frame)] group-active:fill-[var(--frame)]";
+  "fill-[color-mix(in_oklab,var(--frame)_14%,transparent)] lit:fill-[var(--frame)]";
 
-/** How long the follow-up question stays before the card opens. */
-const ASKING_MS = 900;
+/** How long a picked card stays lit, asking its question, before it opens. */
+const PICKED_MS = 1500;
 
 /**
  * A choice to tap, drawn like a poster: a sunburst behind a round medallion,
@@ -44,26 +50,37 @@ export function PosterCard({
   followUp?: string;
 }) {
   const navigate = useNavigate();
-  const [asked, setAsked] = useState(false);
+  const card = useRef<HTMLAnchorElement>(null);
+  const [picked, setPicked] = useState(false);
 
   useEffect(() => {
-    if (!asked) return;
-    const timer = setTimeout(() => void navigate(to), ASKING_MS);
-    return () => clearTimeout(timer);
-  }, [asked, navigate, to]);
+    if (!picked) return;
+    const timer = setTimeout(() => void navigate(to), PICKED_MS);
+    // Tapping another card in the meantime changes the choice.
+    function changeMind(event: Event) {
+      if (!card.current?.contains(event.target as Node)) setPicked(false);
+    }
+    document.addEventListener("click", changeMind);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("click", changeMind);
+    };
+  }, [picked, navigate, to]);
 
-  function ask(event: MouseEvent) {
+  function pick(event: MouseEvent) {
     // A new tab or window opens straight away.
     const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
-    if (!followUp || elsewhere) return;
+    if (elsewhere) return;
     event.preventDefault();
-    setAsked(true);
+    setPicked(true);
   }
 
   return (
     <Link
+      ref={card}
       to={to}
-      onClick={ask}
+      onClick={pick}
+      data-picked={picked || undefined}
       className={cn(
         "group flex w-full flex-col rounded-xl text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         frame,
@@ -85,7 +102,7 @@ export function PosterCard({
         {/* The sheet's sunburst, right up to the frame, behind the badge. */}
         <span
           className={cn(
-            "relative isolate flex flex-1 items-center overflow-hidden py-4 group-hover:bg-[var(--other)] group-focus-visible:bg-[var(--other)] group-active:bg-[var(--other)]",
+            "relative isolate flex flex-1 items-center overflow-hidden py-4 lit:bg-[var(--other)]",
             // A row is tight so a long name stays on one line on a 360px phone.
             row
               ? "gap-2 px-2 lg:gap-4 lg:px-4 lg:py-12"
@@ -105,7 +122,7 @@ export function PosterCard({
           )}
           <span
             className={cn(
-              "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] group-hover:border-solid group-hover:border-[var(--other)] group-focus-visible:border-solid group-focus-visible:border-[var(--other)] group-active:border-solid group-active:border-[var(--other)]",
+              "grid shrink-0 place-items-center rounded-full border-4 border-double border-[var(--frame)] bg-popover text-[var(--frame)] lit:border-solid lit:border-[var(--other)]",
               medallionClassName,
             )}
           >
@@ -119,7 +136,7 @@ export function PosterCard({
           >
             <h2
               className={cn(
-                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] group-hover:[--halo:var(--card)] group-focus-visible:[--halo:var(--card)] group-active:[--halo:var(--card)]",
+                "pulp-heading pulp-halo leading-none text-balance text-[var(--frame)] lit:[--halo:var(--card)]",
                 row ? "text-3xl tracking-normal lg:text-5xl" : "text-4xl",
               )}
             >
@@ -128,7 +145,7 @@ export function PosterCard({
             <PosterPill
               action={action}
               followUp={followUp}
-              asked={asked}
+              asked={picked && !!followUp}
               className={cn(
                 "px-4 py-1 text-sm",
                 row &&
