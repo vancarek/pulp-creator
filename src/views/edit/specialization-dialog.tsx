@@ -1,4 +1,4 @@
-import { PlusIcon, XIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -18,12 +18,18 @@ export function SpecializationDialog({
   title,
   options,
   onPick,
+  otherLabel = "Inna specjalizacja",
+  field = false,
 }: {
   label: string;
   title: string;
   /** With the investigator's value for the ones they have already. */
   options: { name: string; value: number | null }[];
   onPick: (name: string) => void;
+  /** What the typed-in entry is called. */
+  otherLabel?: string;
+  /** A line of a form holding the pick, not a button that adds one. */
+  field?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [own, setOwn] = useState("");
@@ -40,12 +46,17 @@ export function SpecializationDialog({
         render={
           <Button
             variant="outline"
-            className="w-full border-2 border-dashed border-navy text-navy"
+            className={
+              field
+                ? "h-11 w-full justify-between border-2 border-input px-3 text-base"
+                : "w-full border-2 border-dashed border-navy text-navy"
+            }
           />
         }
       >
-        <PlusIcon data-icon="inline-start" weight="bold" />
+        {!field && <PlusIcon data-icon="inline-start" weight="bold" />}
         {label}
+        {field && <CaretDownIcon data-icon="inline-end" weight="bold" />}
       </DialogTrigger>
       {/* A sheet from the foot of the screen. */}
       <DialogContent className="top-auto bottom-0 left-0 flex max-h-[85dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none rounded-t-2xl border-0 p-0 transition-transform duration-300 data-ending-style:translate-y-full data-starting-style:translate-y-full motion-reduce:transition-none sm:left-1/2 sm:max-w-md sm:-translate-x-1/2">
@@ -96,7 +107,7 @@ export function SpecializationDialog({
           }}
         >
           <Input
-            aria-label="Inna specjalizacja"
+            aria-label={otherLabel}
             placeholder="Inna…"
             value={own}
             onChange={(event) => setOwn(event.target.value)}

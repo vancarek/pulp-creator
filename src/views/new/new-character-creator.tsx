@@ -1,0 +1,329 @@
+import {
+  ArrowCounterClockwiseIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  EraserIcon,
+  FloppyDiskIcon,
+} from "@phosphor-icons/react";
+import { type Dispatch, useEffect, useReducer, useState } from "react";
+import { Link, useNavigate } from "react-router";
+
+import { routes } from "@/app/routes";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { type EditorAction, pointsLeft } from "@/lib/character-editor";
+import { characterStore } from "@/lib/character-store";
+import {
+  type Draft,
+  draftReducer,
+  newDrafts,
+  poolLeft,
+  skillPointsLeft,
+  toCharacter,
+  toEditorState,
+} from "@/lib/new-character";
+import { findArchetype } from "@/lib/rules/archetypes";
+import { cn } from "@/lib/utils";
+
+import { StepArchetype } from "../edit/step-archetype";
+import { StepBonus } from "../edit/step-bonus";
+import { StepCharacteristics } from "../edit/step-characteristics";
+import { StepTalents } from "../edit/step-talents";
+import { StepBelongings } from "./step-belongings";
+import { StepIdentity } from "./step-identity";
+import { StepPool } from "./step-pool";
+import { StepSkills } from "./step-skills";
+import { StepStory } from "./step-story";
+import { StepWeapons } from "./step-weapons";
+
+// The card from top to bottom first, then the Pulp layer: the same four steps
+// a veteran goes through.
+const CARD_STEPS = [
+  { title: "Metryka", Step: StepIdentity },
+  { title: "Cechy", Step: StepPool },
+  { title: "Umiejętności", Step: StepSkills },
+  { title: "Uzbrojenie", Step: StepWeapons },
+  { title: "Historia", Step: StepStory },
+  { title: "Dobytek", Step: StepBelongings },
+];
+const PULP_STEPS = [
+  { title: "Archetyp", Step: StepArchetype },
+  { title: "Cecha główna", Step: StepCharacteristics },
+  { title: "Punkty archetypu", Step: StepBonus },
+  { title: "Talenty", Step: StepTalents },
+];
+const TITLES = [...CARD_STEPS, ...PULP_STEPS].map((s) => s.title);
+
+/** What each step asks for; the optional ones and the talents block nothing. */
+function doneSteps(draft: Draft): boolean[] {
+  const archetype = findArchetype(draft.archetypeId);
+  const core = draft.coreCharacteristic;
+  return [
+    !!draft.name.trim() && !!draft.occupation.trim() && draft.age > 0,
+    poolLeft(draft).length === 0,
+    skillPointsLeft(draft) === 0,
+    true,
+    true,
+    true,
+    !!archetype,
+    !!archetype && !!core && archetype.coreOptions.includes(core),
+    pointsLeft(toEditorState(draft)) === 0,
+    true,
+  ];
+}
+
+/** Whether an optional step has been left as it was. */
+function skipped(draft: Draft, step: number): boolean {
+  if (step === 3) return draft.weapons.length === 0;
+  if (step === 4) return Object.values(draft.backstory).every((v) => !v);
+  if (step === 5) {
+    return ![
+      draft.equipment,
+      draft.spendingLevel,
+      draft.cash,
+      draft.assets,
+    ].some(Boolean);
+  }
+  return false;
+}
+
+// The footer's buttons: equal shares of a phone, one width on a computer.
+const LOUD = "h-12 flex-1 text-lg sm:w-40 sm:flex-none";
+const QUIET = cn(
+  LOUD,
+  "border-2 border-chrome-foreground bg-transparent text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground",
+);
+
+export function NewCharacterCreator({ draft: saved }: { draft: Draft }) {
+  const navigate = useNavigate();
+  const [draft, dispatch] = useReducer(draftReducer, saved);
+  const [saving, setSaving] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+
+  const done = doneSteps(draft);
+  // No skipping ahead: the first step still to do is as far as one can go.
+  const firstOpen = done.indexOf(false);
+  const furthest = firstOpen === -1 ? TITLES.length - 1 : firstOpen;
+  const step = Math.min(draft.step, furthest);
+  const last = step === TITLES.length - 1;
+
+  useEffect(() => {
+    // Nothing to keep once the hero is on their way to the store.
+    if (!saving) void newDrafts.save(draft);
+  }, [draft, saving]);
+
+  function go(next: number) {
+    setConfirming(false);
+    dispatch({ type: "patch", patch: { step: next } });
+    window.scrollTo({ top: 0 });
+  }
+
+  async function save() {
+    setSaving(true);
+    const slug = `nowa-${Date.now().toString(36)}`;
+    await characterStore.save(toCharacter(draft, slug));
+    await newDrafts.clear();
+    await navigate(routes.character(slug), { replace: true });
+  }
+
+  const toEditor: Dispatch<EditorAction> = (action) =>
+    dispatch({ type: "editor", action });
+
+  const patch = (changes: Partial<Draft>) =>
+    dispatch({ type: "patch", patch: changes });
+  // "Wyczyść ten krok", where one tap wouldn't undo it.
+  const clearers: Record<number, { empty: boolean; run: () => void }> = {
+    1: {
+      empty: Object.keys(draft.characteristics).length === 0,
+      run: () => patch({ characteristics: {} }),
+    },
+    2: {
+      empty: Object.values(draft.spent).every((n) => !n),
+      run: () => patch({ spent: {} }),
+    },
+    8: {
+      empty: Object.values(draft.bonus).every((n) => !n),
+      run: () => toEditor({ type: "clear", part: "bonus" }),
+    },
+    9: {
+      empty: draft.talentIds.length === 0,
+      run: () => toEditor({ type: "clear", part: "talents" }),
+    },
+  };
+  const clear = clearers[step];
+
+  function segment(index: number) {
+    return (
+      <li key={TITLES[index]} className="flex-1">
+        <button
+          type="button"
+          aria-label={`${index + 1} ${TITLES[index]}`}
+          aria-current={index === step ? "step" : undefined}
+          disabled={index > furthest}
+          onClick={() => go(index)}
+          // Taller than the line it draws, for a finger.
+          className="group flex h-6 w-full items-center outline-none"
+        >
+          <span
+            className={cn(
+              "h-1.5 w-full rounded-full bg-chrome-foreground/30 group-focus-visible:ring-3 group-focus-visible:ring-ring",
+              index <= step && "bg-salmon",
+            )}
+          />
+        </button>
+      </li>
+    );
+  }
+
+  const Card = CARD_STEPS[step]?.Step;
+  const Pulp = PULP_STEPS[step - CARD_STEPS.length]?.Step;
+
+  return (
+    <div className="flex flex-col gap-4 pb-24">
+      {/* Its height is fixed, as the steps' own sticky bars sit under it. */}
+      <div className="sticky top-0 z-10 full-bleed -mt-4 flex h-[calc(4rem+env(safe-area-inset-top))] flex-col justify-end bg-chrome pb-1 text-chrome-foreground">
+        <h1 className="sr-only">Nowa postać</h1>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="pulp-label text-xl leading-tight font-semibold whitespace-nowrap">
+            {TITLES[step]}
+          </h2>
+          <p className="font-display text-xl leading-tight font-normal whitespace-nowrap">
+            Krok {step + 1} z {TITLES.length}
+          </p>
+        </div>
+        <nav aria-label="Kroki" className="flex items-center gap-3">
+          {[
+            { name: "Karta", from: 0, count: CARD_STEPS.length },
+            {
+              name: "Pulp",
+              from: CARD_STEPS.length,
+              count: PULP_STEPS.length,
+            },
+          ].map((part) => (
+            <div
+              key={part.name}
+              className="flex items-center gap-1.5"
+              style={{ flex: part.count }}
+            >
+              <span
+                aria-hidden="true"
+                className="pulp-label text-sm uppercase opacity-75"
+              >
+                {part.name}
+              </span>
+              <ol className="flex flex-1 gap-1">
+                {Array.from({ length: part.count }, (_, i) =>
+                  segment(part.from + i),
+                )}
+              </ol>
+            </div>
+          ))}
+        </nav>
+      </div>
+      {Card && <Card draft={draft} dispatch={dispatch} />}
+      {Pulp && <Pulp state={toEditorState(draft)} dispatch={toEditor} />}
+      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
+        {clear && (
+          <Button
+            variant="outline"
+            className="h-11 text-base"
+            disabled={clear.empty}
+            onClick={() => {
+              clear.run();
+              // On a phone the button is a long way below what it emptied.
+              if (window.matchMedia("(max-width: 639px)").matches) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+          >
+            <EraserIcon data-icon="inline-start" weight="bold" />
+            Wyczyść ten krok
+          </Button>
+        )}
+        {step > 0 && !confirming && (
+          <Button
+            variant="outline"
+            className="h-11 border-2 border-pulp-red text-base text-pulp-red"
+            onClick={() => setConfirming(true)}
+          >
+            <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
+            Zacznij od nowa
+          </Button>
+        )}
+        {step > 0 && confirming && (
+          <div
+            role="group"
+            aria-label="Zacząć od nowa?"
+            className="flex flex-col items-center gap-2"
+          >
+            <p className="pulp-label text-lg text-pulp-red">
+              Skasować tę postać i zacząć od nowa?
+            </p>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="h-11 text-base"
+                onClick={() => setConfirming(false)}
+              >
+                Nie
+              </Button>
+              <Button
+                variant="accent"
+                className="h-11 text-base"
+                onClick={() => {
+                  setConfirming(false);
+                  dispatch({ type: "restart" });
+                  window.scrollTo({ top: 0 });
+                }}
+              >
+                Tak, od nowa
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t-[5px] border-pulp-red bg-chrome pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:justify-end">
+          {step > 0 ? (
+            <Button
+              variant="outline"
+              className={QUIET}
+              onClick={() => go(step - 1)}
+            >
+              <CaretLeftIcon data-icon="inline-start" weight="bold" />
+              Wstecz
+            </Button>
+          ) : (
+            <Link
+              to={routes.appHome}
+              className={cn(buttonVariants({ variant: "outline" }), QUIET)}
+            >
+              <CaretLeftIcon data-icon="inline-start" weight="bold" />
+              Wstecz
+            </Link>
+          )}
+          {last ? (
+            <Button
+              variant="accent"
+              className={LOUD}
+              disabled={saving || !done.every(Boolean)}
+              onClick={() => void save()}
+            >
+              <FloppyDiskIcon data-icon="inline-start" weight="bold" />
+              Zapisz
+            </Button>
+          ) : (
+            <Button
+              variant="accent"
+              className={LOUD}
+              disabled={!done[step]}
+              onClick={() => go(step + 1)}
+            >
+              {skipped(draft, step) ? "Pomiń" : "Dalej"}
+              <CaretRightIcon data-icon="inline-end" weight="bold" />
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

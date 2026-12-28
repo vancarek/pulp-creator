@@ -75,8 +75,10 @@ a repo aplikacji jest publiczne. Pełne opisy mogą leżeć w `pulp-data`.
 (rośnie sama do 90), punkty z archetypu, talenty, przeliczenie PW według zasad Pulp. Szczęście
 gracze rzucają na sesji; historię i ekwipunek wpisują wtedy sami.
 
-**Nowa postać:** kreator krok po kroku: koncept → archetyp → cechy (rzut w aplikacji albo wpisanie)
-→ profesja → umiejętności (licznik punktów) → talenty → historia → podsumowanie.
+**Nowa postać:** najpierw karta po kolei: metryka (z profesją i portretem) → cechy z puli
+(80, 70, 60, 60, 50, 50, 50, 40) → umiejętności (jeden licznik WYK×4 + INT×2, zawodowe gracz zaznacza
+sam) → uzbrojenie, historia i dobytek (opcjonalne). Potem warstwa Pulp: archetyp → cecha główna
+(rośnie do 90) → punkty archetypu → talenty. Szczęście na sesji.
 
 Na telefonie kroki z przyklejonym dolnym paskiem (punkty, Dalej/Wstecz), na komputerze formularz
 i podgląd karty na żywo obok siebie.

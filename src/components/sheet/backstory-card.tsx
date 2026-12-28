@@ -25,6 +25,17 @@ export function BackstoryCard({ character }: { character: Character }) {
     <Card>
       <SectionHeading band>Historia Bohatera</SectionHeading>
       <CardContent>
+        {/* Only a new hero is asked about these years. */}
+        {character.backstory.past && (
+          <div className="border-b border-navy/60 p-2">
+            <p className="pulp-label text-center text-sm text-navy">
+              Lata 1921–1937
+            </p>
+            <p className={cn(LEAD_TEXT, "whitespace-pre-line")}>
+              {character.backstory.past}
+            </p>
+          </div>
+        )}
         <dl className="grid gap-x-4 md:grid-cols-2">
           {FIELDS.map(([field, label]) => (
             <div
