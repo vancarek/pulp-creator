@@ -1,6 +1,7 @@
 import { DropIcon, HourglassIcon, type Icon } from "@phosphor-icons/react";
 
 import { routes } from "@/app/routes";
+import { Lead, LeadLine } from "@/components/lead";
 import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -44,6 +45,15 @@ export function StartView() {
       >
         Kim jesteś?
       </SectionHeading>
+      <Lead className="sm:mx-auto sm:max-w-2xl lg:max-w-none">
+        <LeadLine>
+          Masz już postać z kampanii Zew Cthulhu albo stworzoną na tej stronie?
+          Pod „Weteran lat 20.” już na Ciebie czeka.
+        </LeadLine>
+        <LeadLine>
+          Tworzysz nową postać od zera? Wybierz „Świeża krew”.
+        </LeadLine>
+      </Lead>
       <ul className="grid gap-4 sm:grid-cols-2">
         {PATHS.map((path) => (
           <li key={path.to} className="flex">

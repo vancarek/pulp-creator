@@ -50,7 +50,7 @@ export function TrackersCard({
               />
             ))
           }
-          note="Losujemy na sesji"
+          note="Wylosujemy na sesji"
         />
       </CardContent>
     </Card>
