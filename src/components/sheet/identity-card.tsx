@@ -44,10 +44,16 @@ export function IdentityCard({
       </div>
       <div className="p-4">
         <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-          <LabeledValue label="Profesja">{character.occupation}</LabeledValue>
-          <LabeledValue label="Wiek">{character.age}</LabeledValue>
-          <LabeledValue label="Płeć">{character.sex}</LabeledValue>
-          <LabeledValue label="Archetyp">
+          <LabeledValue large label="Profesja">
+            {character.occupation}
+          </LabeledValue>
+          <LabeledValue large label="Wiek">
+            {character.age}
+          </LabeledValue>
+          <LabeledValue large label="Płeć">
+            {character.sex}
+          </LabeledValue>
+          <LabeledValue large label="Archetyp">
             {archetype?.name ??
               (upgradable ? (
                 <UpgradeLink step={1} inline>
@@ -57,10 +63,10 @@ export function IdentityCard({
                 "—"
               ))}
           </LabeledValue>
-          <LabeledValue label="Miejsce zamieszkania">
+          <LabeledValue large label="Miejsce zamieszkania">
             {character.residence}
           </LabeledValue>
-          <LabeledValue label="Miejsce urodzenia">
+          <LabeledValue large label="Miejsce urodzenia">
             {character.birthplace}
           </LabeledValue>
         </dl>
