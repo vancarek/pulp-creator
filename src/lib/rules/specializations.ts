@@ -4,6 +4,9 @@ import { SKILLS } from "./skills";
 // What the specialization skills offer to pick from. A draft, to verify against
 // the book; anything else can be typed in.
 
+/** Everyone has it unspecialized too, on top of any specialization. */
+export const PLAIN_FOR_ALL = "sztuka-przetrwania";
+
 export const SPECIALIZATIONS: Record<string, { add: string; names: string[] }> =
   {
     "jezyk-obcy": {

@@ -10,17 +10,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { ValueBox } from "@/components/value-box";
 
 /** A button and the list it opens: one pick, from the list or typed in. */
 export function SpecializationDialog({
   label,
   title,
-  names,
+  options,
   onPick,
 }: {
   label: string;
   title: string;
-  names: string[];
+  /** With the investigator's value for the ones they have already. */
+  options: { name: string; value: number | null }[];
   onPick: (name: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -65,7 +67,7 @@ export function SpecializationDialog({
           </DialogClose>
         </div>
         <ul className="min-h-0 flex-1 overflow-y-auto">
-          {names.map((name) => (
+          {options.map(({ name, value }) => (
             <li key={name} className="even:bg-navy/10">
               <button
                 type="button"
@@ -73,7 +75,15 @@ export function SpecializationDialog({
                 onClick={() => pick(name)}
               >
                 {name}
-                <PlusIcon aria-hidden weight="bold" className="text-pulp-red" />
+                {value === null ? (
+                  <PlusIcon
+                    aria-hidden
+                    weight="bold"
+                    className="text-pulp-red"
+                  />
+                ) : (
+                  <ValueBox value={value} />
+                )}
               </button>
             </li>
           ))}

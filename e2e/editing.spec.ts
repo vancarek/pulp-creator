@@ -181,6 +181,10 @@ test("a specialization is picked from a list", async ({ page }) => {
 
   await page.getByRole("button", { name: "Dodaj język" }).click();
   await page.getByRole("button", { name: "niemiecki" }).click();
+  // What the investigator has already shows its value in the list.
+  await page.getByRole("button", { name: "Dodaj język" }).click();
+  await expect(page.getByRole("button", { name: "niemiecki 1" })).toBeVisible();
+  await page.getByRole("button", { name: "Zamknij" }).click();
   await page
     .getByRole("button", { name: "Język Obcy (niemiecki): dodaj 5" })
     .click();

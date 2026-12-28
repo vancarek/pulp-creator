@@ -14,6 +14,7 @@ import { ARCHETYPE_POINTS, specializationId } from "@/lib/conversion";
 import { findArchetype } from "@/lib/rules/archetypes";
 import { findSkill, skillBase, SKILLS } from "@/lib/rules/skills";
 import {
+  PLAIN_FOR_ALL,
   specializationChoices,
   SPECIALIZATIONS,
 } from "@/lib/rules/specializations";
@@ -30,10 +31,54 @@ export function StepBonus({ state, dispatch }: StepProps) {
   const allowed = archetype?.skills.length ? new Set(archetype.skills) : null;
   const choices = archetype ? specializationChoices(archetype) : [];
   const { characteristics } = state.character;
+  const total = (id: string) => sheetValue(state, id) + (state.bonus[id] ?? 0);
+
+  /** What the list offers: the usual names and whatever the card has. */
+  function options(baseId: string) {
+    const skill = findSkill(baseId)?.name ?? baseId;
+    const own = state.extra
+      .filter((s) => findSkill(s.id)?.id === baseId)
+      .map((s) => ({
+        id: s.id,
+        name: (s.label ?? s.id).replace(`${skill} (`, "").replace(/\)$/, ""),
+      }));
+    const usual = SPECIALIZATIONS[baseId].names.map((name) => ({
+      id: specializationId(baseId, name),
+      name,
+    }));
+    return [
+      ...usual,
+      ...own.filter((s) => !usual.some((u) => u.id === s.id)),
+    ].map(({ id, name }) => ({
+      id,
+      name,
+      value: own.some((s) => s.id === id) ? total(id) : null,
+    }));
+  }
+
+  function pick(baseId: string, name: string) {
+    const id = specializationId(baseId, name);
+    if (!state.extra.some((s) => s.id === id)) {
+      addSpecialization(baseId, name);
+      return;
+    }
+    // There already: show it, once the list is out of the way.
+    setTimeout(() => {
+      document
+        .getElementById(`skill-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+  }
+
   const rows = [
     ...SKILLS.filter(
-      // A bare "Nauka" is not a skill to raise: a specialization is.
-      (s) => !allowed || !s.specialization || state.bonus[s.id],
+      // A bare "Nauka" is not a skill to raise, unless the card has it so.
+      (s) =>
+        !allowed ||
+        !s.specialization ||
+        s.id === PLAIN_FOR_ALL ||
+        state.values[s.id] !== undefined ||
+        state.bonus[s.id],
     ).map((s) => ({ id: s.id, name: s.name })),
     ...state.extra.map((s) => ({ id: s.id, name: s.label ?? s.id })),
   ]
@@ -93,8 +138,8 @@ export function StepBonus({ state, dispatch }: StepProps) {
                       <SpecializationDialog
                         label={offered.add}
                         title={skill.name}
-                        names={offered.names.filter((name) => !taken(name))}
-                        onPick={(name) => addSpecialization(baseId, name)}
+                        options={options(baseId)}
+                        onPick={(name) => pick(baseId, name)}
                       />
                     )}
                     {/* The book names this one: nothing to choose. */}
@@ -136,6 +181,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
               return (
                 <li
                   key={skill.id}
+                  id={`skill-${skill.id}`}
                   className="flex flex-col gap-2.5 px-4 py-4 even:bg-navy/10"
                 >
                   <p className="flex items-baseline justify-between gap-2">
