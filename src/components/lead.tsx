@@ -24,5 +24,5 @@ export function LeadLine({
   children: ReactNode;
   bold?: boolean;
 }) {
-  return <span className={cn("block", bold && "font-bold")}>{children}</span>;
+  return <span className={cn("block text-balance", bold && "font-bold")}>{children}</span>;
 }
