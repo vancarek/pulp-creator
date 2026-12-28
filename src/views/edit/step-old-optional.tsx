@@ -30,7 +30,7 @@ export function StepOldOptional({
           variant="outline"
           className="h-11 self-center text-base"
           disabled={same}
-          question="Przywrócić wartości z karty Zew Cthulhu?"
+          question="Przywrócić wartości z karty Zew&nbsp;Cthulhu?"
           note="Twoje zmiany w uzbrojeniu, historii, dobytku i ekwipunku znikną."
           yes="Tak, przywróć"
           onConfirm={() =>
@@ -38,7 +38,7 @@ export function StepOldOptional({
           }
         >
           <ArrowCounterClockwiseIcon data-icon="inline-start" weight="bold" />
-          Przywróć z karty Zew Cthulhu
+          Przywróć z karty Zew&nbsp;Cthulhu
         </ConfirmButton>
       )}
       <OptionalCards

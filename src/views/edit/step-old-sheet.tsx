@@ -27,7 +27,7 @@ function OldSheet({
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
         <LeadLine bold>
-          To wartości z Twojej karty Zew Cthulhu: tutaj ich nie zmienisz.
+          To wartości z Twojej karty Zew&nbsp;Cthulhu: tutaj ich nie zmienisz.
         </LeadLine>
         <LeadLine>{later}</LeadLine>
       </Lead>

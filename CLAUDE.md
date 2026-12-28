@@ -61,6 +61,7 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   lines and value boxes inside follow `--frame`.
 - A page that is one choice between poster cards ("Kim jesteś?", "Bohaterowie") is a
   `ChoiceView`, so both keep the same places.
+- "Zew Cthulhu" in the copy always has a non-breaking space in it.
 - `src/components/ui/` holds shadcn-generated primitives. The shadcn
   registry may be unreachable from cloud sessions; generate with
   `npx shadcn add <component>` locally when possible.
