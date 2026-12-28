@@ -23,7 +23,7 @@ export function PointsLeft({ left }: { left: number }) {
       </p>
       <div
         aria-hidden="true"
-        className="grid grid-cols-25 gap-[3px] md:grid-cols-50"
+        className="grid grid-cols-25 gap-[3px] md:grid-cols-50 lg:gap-1"
       >
         {Array.from({ length: ARCHETYPE_POINTS }, (_, index) => (
           <span
@@ -31,7 +31,7 @@ export function PointsLeft({ left }: { left: number }) {
             // One after another, so the row fills like the core's bar.
             style={{ animationDelay: `${index * 7}ms` }}
             className={cn(
-              "pulp-pop h-1.5 rounded-[2px] transition-colors",
+              "pulp-pop h-1.5 rounded-[2px] transition-colors lg:h-5 lg:rounded",
               index < left ? "bg-pulp-red" : "bg-chrome-foreground/25",
             )}
           />

@@ -136,7 +136,9 @@ export function StepBonus({ state, dispatch }: StepProps) {
       <Card className="gap-0 pb-0 [--frame:var(--navy)]">
         <SectionHeading band>Umiejętności</SectionHeading>
         <CardContent className="px-0">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
+          {/* On a computer, listed as the sheet lists them: down the columns,
+              a line to a skill. */}
+          <ul className="grid sm:grid-cols-2 lg:block lg:columns-2 lg:gap-x-6 lg:px-4 lg:py-2">
             {skills.map((skill) => {
               if (skill.add) {
                 const { baseId, any, fixed } = skill.add;
@@ -150,25 +152,27 @@ export function StepBonus({ state, dispatch }: StepProps) {
                 return (
                   <li
                     key={skill.id}
-                    className="flex flex-col gap-2 px-4 py-4 even:bg-navy/10"
+                    className="flex break-inside-avoid flex-col gap-2 px-4 py-4 even:bg-navy/10 lg:flex-row lg:items-center lg:px-2 lg:py-1 lg:even:bg-transparent"
                   >
-                    <p className="pulp-label text-lg leading-tight">
+                    <p className="pulp-label text-lg leading-tight lg:min-w-0 lg:flex-1 lg:text-base">
                       {skill.name}
                     </p>
                     {offered && (
-                      <SpecializationDialog
-                        label={offered.add}
-                        title={skill.name}
-                        options={options(baseId)}
-                        onPick={(name) => pick(baseId, name)}
-                      />
+                      <div className="flex flex-col lg:w-80">
+                        <SpecializationDialog
+                          label={offered.add}
+                          title={skill.name}
+                          options={options(baseId)}
+                          onPick={(name) => pick(baseId, name)}
+                        />
+                      </div>
                     )}
                     {/* The book names this one: nothing to choose. */}
                     {missing.map((name) => (
                       <Button
                         key={name}
                         variant="outline"
-                        className="w-full border-2 border-dashed border-navy text-navy"
+                        className="w-full border-2 border-dashed border-navy text-navy lg:w-80"
                         onClick={() => addSpecialization(baseId, name)}
                       >
                         <PlusIcon data-icon="inline-start" weight="bold" />
@@ -191,7 +195,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                 <Button
                   variant={by > 0 ? "accent" : "outline"}
                   size="icon"
-                  className="size-12 text-xl"
+                  className="size-12 text-xl lg:size-10 lg:text-base"
                   aria-label={`${skill.name}: ${by > 0 ? "dodaj" : "odejmij"} ${Math.abs(by)}`}
                   disabled={by > 0 ? left === 0 : bonus === 0}
                   onClick={() => set(bonus + by)}
@@ -203,10 +207,10 @@ export function StepBonus({ state, dispatch }: StepProps) {
                 <li
                   key={skill.id}
                   id={`skill-${skill.id}`}
-                  className="flex flex-col gap-2.5 px-4 py-4 even:bg-navy/10"
+                  className="flex break-inside-avoid flex-col gap-2.5 px-4 py-4 even:bg-navy/10 lg:flex-row lg:items-center lg:gap-2 lg:px-2 lg:py-1 lg:even:bg-transparent"
                 >
-                  <p className="flex items-baseline justify-between gap-2">
-                    <span className="pulp-label min-w-0 text-lg leading-tight">
+                  <p className="flex items-baseline justify-between gap-2 lg:min-w-0 lg:flex-1">
+                    <span className="pulp-label min-w-0 text-lg leading-tight lg:text-base">
                       {skill.name}
                     </span>
                     {/* Always there, if unseen: an empty one would move the
@@ -223,7 +227,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                   {/* What the sheet says and what is added, out of 100. */}
                   <div
                     aria-hidden="true"
-                    className="flex h-2 overflow-hidden rounded-full bg-navy/20"
+                    className="flex h-2 overflow-hidden rounded-full bg-navy/20 lg:hidden"
                   >
                     <span className="bg-navy" style={{ width: `${own}%` }} />
                     <span
@@ -231,13 +235,14 @@ export function StepBonus({ state, dispatch }: StepProps) {
                       style={{ width: `${bonus}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 lg:gap-1">
                     {step(-5)}
                     {step(-1)}
                     <ValueBox
                       value={value}
                       size="lg"
                       className={cn(
+                        "lg:h-10 lg:w-12 lg:text-xl",
                         value > base &&
                           "bg-[color-mix(in_oklab,var(--navy)_16%,var(--card))]",
                       )}
@@ -246,7 +251,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
                     {step(5)}
                   </div>
                   {/* Its room is kept, so the list doesn't jump when it shows. */}
-                  <div className="flex h-7 justify-center">
+                  <div className="flex h-7 justify-center lg:h-10 lg:w-20 lg:shrink-0 lg:items-center">
                     {/* One added here and not raised can go again. */}
                     {!bonus &&
                       value === base &&
