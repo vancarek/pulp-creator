@@ -1,8 +1,7 @@
 import { Lead } from "@/components/lead";
 import { useState } from "react";
 
-import { ArchetypeFacts, CoreFilter } from "@/components/archetype-list";
-import { Card, CardContent } from "@/components/ui/card";
+import { CoreFilter } from "@/components/archetype-list";
 import type { CharacteristicKey } from "@/lib/character";
 import { ARCHETYPE_POINTS, PULP_CORE_VALUE } from "@/lib/conversion";
 import {
@@ -41,38 +40,13 @@ export function StepArchetype({ state, dispatch }: StepProps) {
       <div className="px-2 pt-1 pb-4">
         <CoreFilter value={core} onChange={setCore} />
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
-        {/* A filter starts the turning over. */}
-        <ArchetypeCarousel
-          key={core}
-          shown={shown}
-          chosen={chosen?.id}
-          onSelect={select}
-        />
-        <section
-          aria-label="Szczegóły archetypu"
-          aria-live="polite"
-          className="sticky top-[calc(5rem+env(safe-area-inset-top))] max-h-[calc(100dvh-11rem)] overflow-y-auto max-lg:hidden"
-        >
-          <Card>
-            <CardContent className="flex flex-col gap-3">
-              {chosen ? (
-                <>
-                  <h3 className="pulp-heading text-2xl">{chosen.name}</h3>
-                  <p className="text-lg leading-snug font-medium">
-                    {chosen.description}
-                  </p>
-                  <ArchetypeFacts archetype={chosen} />
-                </>
-              ) : (
-                <p className="py-10 text-center text-muted-foreground">
-                  Wybierz archetyp, żeby zobaczyć szczegóły.
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        </section>
-      </div>
+      {/* A filter starts the turning over. */}
+      <ArchetypeCarousel
+        key={core}
+        shown={shown}
+        chosen={chosen?.id}
+        onSelect={select}
+      />
     </div>
   );
 }

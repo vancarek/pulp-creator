@@ -118,24 +118,22 @@ test("a choice of two characteristics is made on its own step", async ({
   await expect(looks).toHaveAttribute("aria-pressed", "true");
 });
 
-test("archetype details: beside the list, or in a dialog on a phone", async ({
+test("archetype details open from the poster on any screen", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
   await openCharacter(page, "harvey-smith");
   await page.getByRole("link", { name: "Czas na Pulp!" }).click();
-  const panel = page.getByRole("region", { name: "Szczegóły archetypu" });
-  await expect(panel).toContainText("Wybierz archetyp");
-  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
-  await expect(panel).toContainText("Sugerowane zawody");
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(panel).toBeHidden();
-  await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
-  const dialog = page.getByRole("dialog", { name: "Uczony" });
-  await expect(dialog).toContainText("Sugerowane przymioty");
-  await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
-  await expect(dialog).toBeHidden();
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.getByRole("button", { name: "Szczegóły: Uczony" }).click();
+    const dialog = page.getByRole("dialog", { name: "Uczony" });
+    await expect(dialog).toContainText("Sugerowane przymioty");
+    await dialog.getByRole("button", { name: "Zamknij", exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
 });
 
 test("unsaved choices survive a reload", async ({ page }) => {

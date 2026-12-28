@@ -34,7 +34,7 @@ export function CoreResult({
       {/* The name shrinks with the card, so that even the longest keeps twice
           the card's padding clear of the value. */}
       <p className="flex items-start justify-between gap-8">
-        <span className="pulp-halo font-display text-[length:min(3rem,calc((100cqw_-_5.25rem)/6.1))] leading-none font-black whitespace-nowrap text-navy uppercase italic [--halo:var(--card)]">
+        <span className="pulp-halo font-display text-[length:min(3rem,calc((100cqw_-_5.25rem)/6.1))] leading-none font-black whitespace-nowrap text-navy uppercase italic [--halo:var(--card)] lg:text-3xl">
           {name}
         </span>
         <span className="font-display text-5xl leading-none font-bold tabular-nums">
