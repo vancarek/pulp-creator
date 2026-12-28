@@ -84,7 +84,7 @@ test("a veteran's missing Pulp fields lead to their steps", async ({
   await openCharacter(page, "harvey-smith");
   await expect(page.getByText("1937", { exact: true })).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /statystyki z Zew Cthulhu/ }),
+    page.getByRole("link", { name: /statystyki z Zew\sCthulhu/ }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Wybierz archetyp" }).click();
   await expect(

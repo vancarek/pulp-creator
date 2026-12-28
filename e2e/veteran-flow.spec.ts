@@ -284,7 +284,7 @@ for (const veteran of VETERANS) {
     expect(await sheetSkills(page)).toEqual({ ...before, ...veteran.raised });
     await page.reload();
     await expectSheet(page, sheet);
-    await expect(page.getByText(/statystyki z Zew Cthulhu/)).toHaveCount(0);
+    await expect(page.getByText(/statystyki z Zew\sCthulhu/)).toHaveCount(0);
 
     // The Game Master sees the same from the link, with nothing to change;
     // their own copy of the character stays the old one.
@@ -297,7 +297,7 @@ for (const veteran of VETERANS) {
         gm.getByRole("link", { name: "Edytuj", exact: true }),
       ).toHaveCount(0);
       await openCharacter(gm, slug);
-      await expect(gm.getByText(/statystyki z Zew Cthulhu/)).toBeVisible();
+      await expect(gm.getByText(/statystyki z Zew\sCthulhu/)).toBeVisible();
     });
   });
 }
