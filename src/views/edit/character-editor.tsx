@@ -100,24 +100,21 @@ export function CharacterEditor({
   const { todo, Step } = STEPS[step];
   const last = step === STEPS.length - 1;
 
-  // What "Wyczyść ten krok" does on each, when there is something to clear.
-  const clearers: (false | (() => void))[] = [
-    !!archetypeId &&
-      (() =>
-        dispatch({
-          type: "field",
-          patch: { archetypeId: null, coreCharacteristic: null },
-        })),
-    // A lone core characteristic is the archetype's, not a choice to take back.
-    !!core &&
-      (archetype?.coreOptions.length ?? 0) > 1 &&
-      (() => dispatch({ type: "field", patch: { coreCharacteristic: null } })),
-    left < ARCHETYPE_POINTS &&
-      (() => dispatch({ type: "clear", part: "bonus" })),
-    state.character.talentIds.length > 0 &&
-      (() => dispatch({ type: "clear", part: "talents" })),
+  // "Wyczyść ten krok", only on the points and the talents: the first two
+  // choices take one tap to change.
+  const clearers = [
+    null,
+    null,
+    {
+      empty: left === ARCHETYPE_POINTS,
+      run: () => dispatch({ type: "clear", part: "bonus" }),
+    },
+    {
+      empty: state.character.talentIds.length === 0,
+      run: () => dispatch({ type: "clear", part: "talents" }),
+    },
   ];
-  const clearStep = clearers[step];
+  const clear = clearers[step];
   const changed =
     JSON.stringify(finishEditing(state)) !==
     JSON.stringify(finishEditing(startEditing(character)));
@@ -196,15 +193,17 @@ export function CharacterEditor({
       </div>
       <Step state={state} dispatch={dispatch} />
       <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
-        <Button
-          variant="outline"
-          className="h-11 text-base"
-          disabled={!clearStep}
-          onClick={clearStep || undefined}
-        >
-          <EraserIcon data-icon="inline-start" weight="bold" />
-          Wyczyść ten krok
-        </Button>
+        {clear && (
+          <Button
+            variant="outline"
+            className="h-11 text-base"
+            disabled={clear.empty}
+            onClick={clear.run}
+          >
+            <EraserIcon data-icon="inline-start" weight="bold" />
+            Wyczyść ten krok
+          </Button>
+        )}
         {/* Not on the first step: that is the start already. */}
         {step > 0 && !confirming && (
           <Button

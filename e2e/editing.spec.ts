@@ -137,30 +137,34 @@ test("unsaved choices survive a reload", async ({ page }) => {
   await expect(looks).toHaveAttribute("aria-pressed", "true");
 });
 
-test("a step, or the whole upgrade, can be started over", async ({ page }) => {
+test("the points, or the whole upgrade, can be started over", async ({
+  page,
+}) => {
   await openCharacter(page, "przyklad");
   await page.getByRole("link", { name: "Edytuj" }).click();
   const clear = page.getByRole("button", { name: "Wyczyść ten krok" });
+  const restart = page.getByRole("button", { name: "Zacznij od nowa" });
   const next = page.getByRole("button", { name: "Dalej" });
-  const pick = page.getByRole("button", { name: "Wybierz: Awanturnik" });
 
-  // The first step is the start already.
-  await expect(
-    page.getByRole("button", { name: "Zacznij od nowa" }),
-  ).toHaveCount(0);
-  // The sample already has an archetype: clearing the step takes it away.
-  await clear.click();
-  await expect(clear).toBeDisabled();
-  await expect(next).toBeDisabled();
-
-  await pick.click();
+  // The first two choices take a tap to change: nothing to clear there.
+  await expect(clear).toHaveCount(0);
+  await expect(restart).toHaveCount(0);
+  await page.getByRole("button", { name: "Wybierz: Awanturnik" }).click();
   await next.click();
   await page.getByRole("button", { name: /^Wygląd/ }).click();
+  await expect(clear).toHaveCount(0);
+  await next.click();
+
+  await expect(clear).toBeDisabled();
+  await page
+    .getByRole("button", { name: /: dodaj 5$/ })
+    .first()
+    .click();
   await clear.click();
-  await expect(next).toBeDisabled();
+  await expect(clear).toBeDisabled();
 
   // All over again: back to what the card says.
-  await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  await restart.click();
   await page.getByRole("button", { name: "Tak, od nowa" }).click();
   await expect(
     page.getByRole("button", { name: "1 Archetyp" }),
