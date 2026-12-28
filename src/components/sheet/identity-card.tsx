@@ -21,12 +21,12 @@ export function IdentityCard({
     .filter(Boolean)
     .join(" / ");
   return (
-    <Card className="gap-0 overflow-hidden py-0">
+    <Card className="gap-0 overflow-hidden py-0 lg:absolute lg:inset-0">
       <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic [text-shadow:var(--print-shadow)]">
         1937
       </div>
       {/* The poster cards' hover look, always on behind the face and name. */}
-      <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center lg:flex-1 lg:flex-col lg:justify-center lg:gap-5 lg:text-center">
+      <div className="relative isolate flex flex-col gap-3 overflow-hidden bg-pulp-red p-4 sm:flex-row sm:items-center lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center lg:gap-4 lg:text-center">
         {/* Centred on the portrait. */}
         <Sunburst x={88} y={104} className="fill-navy lg:hidden" />
         <Sunburst x="50%" y="40%" className="hidden fill-navy lg:block" />

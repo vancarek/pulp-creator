@@ -118,11 +118,15 @@ export function CharacterSheet({
         >
           {/* Side by side on a computer: who, as tall as their numbers. */}
           <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-            <IdentityCard
-              character={character}
-              onPortraitChange={onPortraitChange}
-              upgradable={upgradable}
-            />
+            {/* On a computer the identity column adds no height of its own:
+                it is exactly as tall as the two cards beside it. */}
+            <div className="relative">
+              <IdentityCard
+                character={character}
+                onPortraitChange={onPortraitChange}
+                upgradable={upgradable}
+              />
+            </div>
             <div className="flex flex-col gap-4">
               <CharacteristicsCard character={character} derived={derived} />
               <TrackersCard character={character} derived={derived} />
