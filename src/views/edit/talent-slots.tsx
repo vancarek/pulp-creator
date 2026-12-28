@@ -33,7 +33,7 @@ export function TalentSlots({
             return (
               <span
                 key={index}
-                className="pulp-label grid min-h-11 place-items-center rounded-lg border-2 border-dashed border-chrome-foreground/50 text-chrome-foreground/70"
+                className="pulp-label grid min-h-20 place-items-center rounded-lg border-2 border-dashed border-chrome-foreground/50 text-chrome-foreground/70"
               >
                 wolne miejsce
               </span>
@@ -46,10 +46,15 @@ export function TalentSlots({
               type="button"
               aria-label={`Usuń talent ${name}`}
               onClick={() => onRemove(id)}
-              className="pulp-label flex min-h-11 items-center justify-center gap-2 rounded-lg bg-pulp-red px-2 py-1 leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring"
+              className="pulp-label flex min-h-20 items-stretch overflow-hidden rounded-lg bg-pulp-red text-xl leading-tight font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring"
             >
-              {name}
-              <XIcon aria-hidden weight="bold" className="shrink-0" />
+              {/* Two parts: what is picked, and the way to drop it. */}
+              <span className="grid min-w-0 flex-1 place-items-center px-2 py-1">
+                {name}
+              </span>
+              <span className="grid w-11 shrink-0 place-items-center border-l-2 border-chrome-foreground">
+                <XIcon aria-hidden weight="bold" className="size-6" />
+              </span>
             </button>
           );
         })}

@@ -210,7 +210,7 @@ export const TALENTS: TalentDef[] = [
     "bojowe",
     9,
     "Szybkie Dobywanie",
-    "Do kolejności działania liczysz +50 ZRĘCZNOŚCI, nawet gdy broń nie jest gotowa.",
+    "Do kolejności działania dodajesz 50 do ZRĘCZNOŚCI, nawet gdy broń nie jest gotowa.",
   ),
   t(
     "bojowe",
