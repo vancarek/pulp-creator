@@ -1,19 +1,19 @@
 import { Lead } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
-import { CombatStat } from "@/components/sheet/combat-stat";
-import { Tracker } from "@/components/sheet/tracker";
+import { FightCard } from "@/components/sheet/fight-card";
+import { TrackersCard } from "@/components/sheet/trackers-card";
 import { Card, CardContent } from "@/components/ui/card";
-import { characteristicsOf, poolLeft } from "@/lib/new-character";
+import { poolLeft, toEditorState } from "@/lib/new-character";
 import { CHARACTERISTICS } from "@/lib/rules/characteristics";
-import { buildAndDamageBonus, move, pulpHp } from "@/lib/rules/derived";
+import { derive } from "@/lib/rules/derived";
 import { cn } from "@/lib/utils";
 
 import type { DraftStepProps } from "./step-props";
 
 export function StepPool({ draft, dispatch }: DraftStepProps) {
   const [next, ...then] = poolLeft(draft);
-  const all = characteristicsOf(draft);
-  const { build, damageBonus } = buildAndDamageBonus(all);
+  const { character } = toEditorState(draft);
+  const derived = derive(character);
 
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
@@ -91,33 +91,14 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
           </CardContent>
         </Card>
         {next === undefined && (
-          <Card className="lg:col-start-1 lg:row-start-2">
-            <SectionHeading band>Z cech wynika</SectionHeading>
-            {/* The sheet's "Punkty" and "Walka" boxes. */}
-            <CardContent className="grid grid-cols-3 gap-2 max-sm:px-2.5">
-              <Tracker
-                className="max-sm:px-1.5"
-                label="Punkty Wytrzymałości"
-                current={pulpHp(all)}
-                note="(Kondycja + Budowa Ciała) / 5"
-              />
-              <Tracker
-                className="max-sm:px-1.5"
-                label="Punkty Poczytalności"
-                current={all.MOC}
-                note="= Moc"
-              />
-              <Tracker
-                className="max-sm:px-1.5"
-                label="Punkty Magii"
-                current={Math.floor(all.MOC / 5)}
-                note="Moc / 5"
-              />
-              <CombatStat label="Modyfikator Obrażeń" value={damageBonus} />
-              <CombatStat label="Krzepa" value={String(build)} />
-              <CombatStat label="Ruch" value={String(move(all, draft.age))} />
-            </CardContent>
-          </Card>
+          // The sheet's own two cards, so they look the same there.
+          <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
+            <TrackersCard character={character} derived={derived} />
+            <FightCard
+              derived={derived}
+              last={{ label: "Ruch", value: derived.move }}
+            />
+          </div>
         )}
       </div>
     </div>

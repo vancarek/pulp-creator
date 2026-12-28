@@ -4,7 +4,7 @@ import type { Character, Weapon } from "@/lib/character";
 import { type DerivedStats, fifth, half } from "@/lib/rules/derived";
 import { skillValue } from "@/lib/sheet-skills";
 
-import { CombatStat } from "./combat-stat";
+import { FightCard } from "./fight-card";
 
 const HEADERS = [
   "Broń",
@@ -107,23 +107,11 @@ export function CombatCard({
           </p>
         )}
       </Card>
-      <Card className="lg:w-52">
-        <SectionHeading band>Walka</SectionHeading>
-        <CardContent className="grid grid-cols-2 items-stretch gap-2 lg:grid-cols-1">
-          {/* The long name has a row to itself. */}
-          <div className="col-span-2 lg:col-span-1">
-            <CombatStat
-              label="Modyfikator Obrażeń"
-              value={derived.damageBonus}
-            />
-          </div>
-          <CombatStat label="Krzepa" value={String(derived.build)} />
-          <CombatStat
-            label="Unik"
-            value={String(skillValue(character, "unik"))}
-          />
-        </CardContent>
-      </Card>
+      <FightCard
+        narrow
+        derived={derived}
+        last={{ label: "Unik", value: skillValue(character, "unik") }}
+      />
     </div>
   );
 }
