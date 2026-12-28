@@ -83,6 +83,9 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
 - `src/lib/character-editor.ts` is the editor's reducer (pure, unit-tested):
   skills split into the CoC sheet's values and the archetype's bonus on top,
   capped at `ARCHETYPE_POINTS`. `finishEditing` rebuilds the stored skills.
+- A core characteristic raised to 90 lifts the skills based on it (Język Ojczysty,
+  Unik) at least to their new base, a veteran's written-in ones too; what they
+  were is kept in `skillOriginals`.
 - Everyone goes through one creator, `CreatorShell` (`src/views/edit/creator-shell.tsx`):
   the card's steps, then the Pulp ones. A veteran (from the keeper's JSON files)
   only looks at Metryka, Cechy and Umiejętności, and starts at Archetyp;

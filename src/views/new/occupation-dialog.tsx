@@ -33,7 +33,7 @@ export function OccupationDialog({ value, warning, onPick }: PickerProps) {
           />
         }
       >
-        {value || "Wybierz profesję"}
+        <span className="truncate">{value || "Wybierz profesję"}</span>
         <CaretDownIcon data-icon="inline-end" weight="bold" />
       </DialogTrigger>
       {/* The whole screen on a phone, a window in the middle of a bigger one. */}

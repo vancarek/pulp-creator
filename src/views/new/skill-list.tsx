@@ -48,7 +48,7 @@ export function SkillList<Row>({
 /** A skill's name, the same in every kind of line. */
 export function SkillName({ name }: { name: string }) {
   return (
-    <span className="pulp-label min-w-0 flex-1 text-lg leading-tight lg:text-base">
+    <span className="pulp-label min-w-0 flex-1 text-lg leading-tight wrap-anywhere lg:text-base">
       {name}
     </span>
   );

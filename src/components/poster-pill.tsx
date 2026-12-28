@@ -21,7 +21,7 @@ export function PosterPill({
     <span
       aria-live="polite"
       className={cn(
-        "pulp-label mt-1 grid overflow-hidden rounded-full bg-[var(--frame)] px-5 py-1.5 text-chrome-foreground uppercase ring-4 ring-transparent lit:ring-card",
+        "pulp-label mt-1 grid overflow-hidden rounded-full bg-[var(--frame)] px-5 py-1.5 wrap-anywhere text-chrome-foreground uppercase ring-4 ring-transparent lit:ring-card",
         className,
       )}
     >

@@ -28,6 +28,18 @@ describe("editor drafts", () => {
     await expect(drafts.load({ ...from, luck: 1 })).resolves.toBeNull();
   });
 
+  it("doesn't mind the order of the sheet's fields", async () => {
+    // As just edited, before the store has read it back.
+    const { archetypeBonus = {}, ...rest } = from;
+    const drafts = createEditorDrafts(memoryStorage());
+    await drafts.save(
+      { ...rest, archetypeBonus },
+      { character: chosen, step: 1 },
+    );
+    const read = character({ slug: "jan", archetypeBonus: {} });
+    await expect(drafts.load(read)).resolves.toMatchObject({ step: 1 });
+  });
+
   it("ignores a record it can't read", async () => {
     const storage = memoryStorage();
     const drafts = createEditorDrafts(storage);

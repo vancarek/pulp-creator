@@ -108,6 +108,7 @@ export function startEditing(character: Character): EditorState {
     if (value === skillBase(def, character.characteristics)) delete values[id];
     else values[id] = value;
   }
+  Object.assign(values, character.skillOriginals);
   const { coreCharacteristic: core, coreOriginal } = character;
   const original = { ...character.characteristics };
   if (core && coreOriginal !== undefined) original[core] = coreOriginal;
@@ -134,10 +135,21 @@ const clamp = (value: number, min: number, max: number) =>
     Math.max(min, Number.isFinite(value) ? Math.round(value) : min),
   );
 
+/**
+ * A written-in value, at least at its base where the core characteristic raised
+ * that: Język Ojczysty grows with Wykształcenie, Unik with Zręczność.
+ */
+function lifted(state: EditorState, id: string, value: number): number {
+  const def = findSkill(id);
+  if (!def) return value;
+  const base = skillBase(def, state.character.characteristics);
+  return base > skillBase(def, state.original) ? Math.max(value, base) : value;
+}
+
 /** A skill's value before the bonus: what the CoC sheet says, or its base. */
 export function sheetValue(state: EditorState, id: string): number {
   const own = state.values[id] ?? state.extra.find((s) => s.id === id)?.value;
-  if (own !== undefined) return own;
+  if (own !== undefined) return lifted(state, id, own);
   const def = findSkill(id);
   return def ? skillBase(def, state.character.characteristics) : 0;
 }
@@ -254,17 +266,29 @@ export function editorReducer(
 /** The character to save: skills rebuilt with the bonus, blanks dropped. */
 export function finishEditing(state: EditorState): Character {
   const { character } = state;
+  const values = Object.fromEntries(
+    Object.entries(state.values).map(([id, own]) => [
+      id,
+      lifted(state, id, own),
+    ]),
+  );
+  const originals = Object.entries(state.values).filter(
+    ([id, own]) => values[id] !== own,
+  );
   const finished: Character = {
     ...character,
     name: character.name.trim(),
     coreOriginal: character.coreCharacteristic
       ? state.original[character.coreCharacteristic]
       : undefined,
+    skillOriginals: originals.length
+      ? Object.fromEntries(originals)
+      : undefined,
     archetypeBonus: Object.fromEntries(
       Object.entries(state.bonus).filter(([, points]) => points > 0),
     ),
     skills: buildSkills({
-      values: state.values,
+      values,
       extra: state.extra,
       bonus: state.bonus,
       ticked: state.ticked,

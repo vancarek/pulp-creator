@@ -94,7 +94,7 @@ export function Possessions({
         >
           Ekwipunek
         </SectionHeading>
-        <CardContent className="text-2xl font-bold whitespace-pre-line">
+        <CardContent className="text-2xl font-bold wrap-anywhere whitespace-pre-line">
           {character.equipment || <Empty />}
         </CardContent>
       </Card>
@@ -108,7 +108,7 @@ export function Possessions({
               {character.fellows.map((fellow) => (
                 <li
                   key={`${fellow.character}-${fellow.player}`}
-                  className="border-b border-navy/60 pb-1"
+                  className="border-b border-navy/60 pb-1 wrap-anywhere"
                 >
                   {fellow.character}
                   {fellow.player && ` (${fellow.player})`}

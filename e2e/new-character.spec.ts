@@ -25,7 +25,11 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await expect(can).toContainText("Wycena");
   await expect(can).not.toContainText("Majętność");
   await accept.click();
-  await page.getByLabel("Wiek").fill("29");
+  // Whole years: the half is dropped, not read as 295.
+  const age = page.getByLabel("Wiek");
+  await age.pressSequentially("29.5");
+  await age.blur();
+  await expect(age).toHaveValue("29");
   await next(page);
 
   // 2. The pool, in order of importance.

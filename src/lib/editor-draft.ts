@@ -16,9 +16,16 @@ export type EditorDraft = {
 
 const key = (slug: string) => `editor-draft:${slug}`;
 
-/** What the draft was made from: it lapses once that changes. */
+/**
+ * What the draft was made from: it lapses once that changes. Read the way the
+ * store reads it, as the same sheet just edited has its fields in another order.
+ */
 const basis = (character: Character) =>
-  JSON.stringify({ ...character, portrait: null, updatedAt: "" });
+  JSON.stringify({
+    ...(parseCharacter(character) ?? character),
+    portrait: null,
+    updatedAt: "",
+  });
 
 export function createEditorDrafts(storage: KeyValueStore) {
   return {

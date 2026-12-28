@@ -84,7 +84,9 @@ export function specializationId(baseId: string, name: string): string {
     .replace(/[ąćęłńóśźż]/g, (char) => POLISH[char])
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `${baseId}-${slug}`;
+  // Nothing left of a name in another script or in emoji: its characters' codes.
+  const codes = [...name.trim()].map((c) => c.codePointAt(0)!.toString(16));
+  return `${baseId}-${slug || codes.join("-")}`;
 }
 
 /** The label a specialization shows: "Nauka (Chemia)". */

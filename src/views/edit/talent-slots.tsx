@@ -46,13 +46,13 @@ export function TalentSlots({
               type="button"
               aria-label={`Usuń talent ${name}`}
               onClick={() => onRemove(id)}
-              className="pulp-label flex min-h-20 items-stretch overflow-hidden rounded-lg bg-pulp-red text-xl leading-tight font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring lg:min-h-12"
+              className="pulp-label flex min-h-20 items-stretch overflow-hidden rounded-lg bg-pulp-red text-lg leading-tight font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring sm:text-xl lg:min-h-12"
             >
               {/* Two parts: what is picked, and the way to drop it. */}
-              <span className="grid min-w-0 flex-1 place-items-center px-2 py-1">
+              <span className="grid min-w-0 flex-1 place-items-center px-1.5 py-1 sm:px-2">
                 {name}
               </span>
-              <span className="grid w-11 shrink-0 place-items-center border-l-2 border-chrome-foreground">
+              <span className="grid w-9 shrink-0 place-items-center border-l-2 border-chrome-foreground sm:w-11">
                 <XIcon aria-hidden weight="bold" className="size-6" />
               </span>
             </button>

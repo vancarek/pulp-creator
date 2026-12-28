@@ -50,6 +50,12 @@ describe("specializations", () => {
     expect(specializationId("jezyk-obcy", " Łacina średniowieczna ")).toBe(
       "jezyk-obcy-lacina-sredniowieczna",
     );
+    // A name with no such letters still has an id of its own.
+    const [greek, emoji] = ["Ελληνικά", "🎲"].map((name) =>
+      specializationId("jezyk-obcy", name),
+    );
+    expect(emoji).toBe("jezyk-obcy-1f3b2");
+    expect(greek).not.toBe(emoji);
     expect(specializationLabel("nauka", " Chemia ")).toBe("Nauka (Chemia)");
     expect(specializationLabel("nieznana", "X")).toBe("nieznana (X)");
   });

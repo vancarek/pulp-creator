@@ -10,6 +10,9 @@ import {
   type EditorAction,
 } from "@/lib/character-editor";
 
+import type { Character } from "@/lib/character";
+import { skillValue } from "@/lib/sheet-skills";
+
 import { character } from "../fixtures";
 
 function edit(...actions: EditorAction[]) {
@@ -345,5 +348,52 @@ describe("core characteristic", () => {
     );
     const state = editorReducer(startEditing(saved), core("KON"));
     expect(sheetValue(state, "unik")).toBe(Math.floor(sheet.ZR / 2));
+  });
+
+  describe("and a skill written in on the sheet", () => {
+    const wyk: EditorAction = {
+      type: "field",
+      patch: { archetypeId: "a", coreCharacteristic: "WYK" },
+    };
+    const language = (skills: object[], ...actions: EditorAction[]) =>
+      finishEditing(
+        actions.reduce(editorReducer, startEditing(character({ skills }))),
+      );
+    const value = (sheet: Character) => skillValue(sheet, "jezyk-ojczysty");
+
+    // At its base (WYK 75), above it, or left out: the same Język Ojczysty.
+    it.each([[75], [77], [undefined]])("lifts %s to its new base", (own) => {
+      const skills =
+        own === undefined ? [] : [{ id: "jezyk-ojczysty", value: own }];
+      const saved = language(skills, wyk);
+      expect(value(saved)).toBe(90);
+      // Saved again, it stays; another core characteristic takes it back.
+      const state = startEditing(saved);
+      expect(value(finishEditing(state))).toBe(90);
+      expect(value(oldSheet(state))).toBe(own ?? 75);
+      expect(value(finishEditing(editorReducer(state, core("KON"))))).toBe(
+        own ?? 75,
+      );
+    });
+
+    it("leaves a higher one, and one its characteristic didn't raise", () => {
+      expect(value(language([{ id: "jezyk-ojczysty", value: 95 }], wyk))).toBe(
+        95,
+      );
+      expect(
+        value(language([{ id: "jezyk-ojczysty", value: 60 }], core("KON"))),
+      ).toBe(60);
+    });
+
+    it("adds the archetype's points on top", () => {
+      const saved = language([{ id: "jezyk-ojczysty", value: 77 }], wyk, {
+        type: "bonus",
+        id: "jezyk-ojczysty",
+        points: 10,
+      });
+      expect(value(saved)).toBe(100);
+      expect(value(finishEditing(startEditing(saved)))).toBe(100);
+      expect(value(oldSheet(startEditing(saved)))).toBe(77);
+    });
   });
 });
