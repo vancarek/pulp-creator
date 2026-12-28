@@ -6,7 +6,7 @@ import { NAVY_FRAME, PosterCard, RED_FRAME } from "@/components/poster-card";
 
 type Path = {
   to: string;
-  year: string;
+  years: string[];
   title: string;
   /** Who the card is for, said under it. */
   about: string;
@@ -21,7 +21,7 @@ type Path = {
 // 1920s or made here, or start fresh.
 const RETURNING: Path = {
   to: routes.investigators,
-  year: "1920 > 1937",
+  years: ["1920", "1937"],
   title: "Powrót bohatera",
   about:
     // The game's name stays on one line.
@@ -32,7 +32,7 @@ const RETURNING: Path = {
 };
 const FRESH: Path = {
   to: routes.newCharacter,
-  year: "1937",
+  years: ["1937"],
   title: "Nowy bohater",
   about: "Tworzysz nową postać od zera?",
   action: "Dołączam do przygody",
@@ -49,7 +49,7 @@ export function StartView() {
             <PosterCard
               to={path.to}
               frame={path.frame}
-              year={path.year}
+              years={path.years}
               title={path.title}
               action={path.action}
               medallionClassName="size-16"

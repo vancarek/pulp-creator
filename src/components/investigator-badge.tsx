@@ -1,7 +1,12 @@
-import { DetectiveIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { DetectiveIcon } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
 
-import { AmuletIcon, PyramidIcon, TrumpetIcon } from "@/components/relic-icons";
+import {
+  AmuletIcon,
+  LoupeIcon,
+  PyramidIcon,
+  TrumpetIcon,
+} from "@/components/relic-icons";
 import type { Character } from "@/lib/character";
 
 // Each veteran's keepsake; anyone else is just an investigator.
@@ -9,9 +14,7 @@ const KEEPSAKES: Record<string, ComponentType<{ className?: string }>> = {
   "allan-cooper": AmuletIcon,
   "dave-fitch": TrumpetIcon,
   "harvey-smith": PyramidIcon,
-  "lawrence-oneal": (props) => (
-    <MagnifyingGlassIcon weight="duotone" {...props} />
-  ),
+  "lawrence-oneal": LoupeIcon,
 };
 
 /** The medallion on an investigator's card: their portrait, or a keepsake. */

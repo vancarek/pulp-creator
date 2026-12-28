@@ -26,6 +26,7 @@
   --font-logo: "Amarante", Georgia, serif;
 
   --color-background: var(--background);
+  --color-gold: var(--logo-gold);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
