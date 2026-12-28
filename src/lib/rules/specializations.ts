@@ -19,7 +19,6 @@ export const SPECIALIZATIONS: Record<string, { add: string; names: string[] }> =
         "hiszpański",
         "łacina",
         "niemiecki",
-        "rosyjski",
         "włoski",
       ],
     },
