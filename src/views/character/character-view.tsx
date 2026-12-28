@@ -133,7 +133,9 @@ function OwnSheet({ slug }: { slug: string }) {
                 to="edytuj"
                 className={buttonVariants({
                   variant: "outline",
-                  className: "h-12 flex-auto px-3 sm:flex-none",
+                  // Dressed like the editor's "Wstecz": quiet on the bar.
+                  className:
+                    "h-12 flex-auto border-2 border-chrome-foreground bg-transparent px-3 text-lg text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground sm:flex-none",
                 })}
               >
                 <PencilSimpleIcon weight="bold" />
