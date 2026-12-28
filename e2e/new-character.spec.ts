@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { stored } from "./utils";
+
 const next = (page: Page) =>
   page.getByRole("button", { name: /^(Dalej|Pomiń)$/ }).click();
 
@@ -48,6 +50,10 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     }
   }
   await expect(points).toContainText("Pozostało0");
+  // Twelve fives on the last skill: the write of the last one.
+  await expect
+    .poll(() => page.evaluate(stored, "new-character-draft"))
+    .toContain('"okultyzm":60');
   await page.reload();
   await expect(points).toContainText("Pozostało0");
   await next(page);
@@ -112,6 +118,12 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
     page.getByRole("button", { name: "Zacznij od nowa" }),
   ).toHaveCount(0);
   await page.getByLabel("Imię i nazwisko").fill("Ada Vale");
+  await expect
+    .poll(async () => {
+      const slug = page.url().split("/p/")[1].split("/")[0];
+      return page.evaluate(stored, `hero-correction:${slug}`);
+    })
+    .toContain("Ada Vale");
   await page.reload();
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Ada Vale");
   await page.getByRole("button", { name: "11 Wyślij kartę" }).click();
