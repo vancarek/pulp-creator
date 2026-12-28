@@ -11,5 +11,18 @@ export function Lead({
   children: ReactNode;
   className?: string;
 }) {
-  return <p className={cn(LEAD_TEXT, "py-3", className)}>{children}</p>;
+  return (
+    <p className={cn(LEAD_TEXT, "py-3 leading-tight", className)}>{children}</p>
+  );
+}
+
+/** A sentence on a line of its own; the one that matters is bold, whole. */
+export function LeadLine({
+  children,
+  bold = false,
+}: {
+  children: ReactNode;
+  bold?: boolean;
+}) {
+  return <span className={cn("block", bold && "font-bold")}>{children}</span>;
 }

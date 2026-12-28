@@ -1,6 +1,6 @@
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { Button } from "@/components/ui/button";
 import { specializationId, specializationLabel } from "@/lib/conversion";
 import {
@@ -67,15 +67,14 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        <span className="block">
-          Rozdaj punkty na umiejętności swojej profesji:{" "}
-          <b>{draft.occupation}</b>.
-        </span>
-        {!credit && (
-          <span className="block">
-            Nie ma jej na liście, więc wybierz je razem z Mistrzem Gry.
-          </span>
-        )}
+        <LeadLine bold>
+          Rozdaj punkty na umiejętności swojej profesji: {draft.occupation}.
+        </LeadLine>
+        <LeadLine>
+          {credit
+            ? "Punkty na hobby rozdasz w następnym kroku."
+            : "Nie ma jej na liście, więc wybierz je razem z Mistrzem Gry."}
+        </LeadLine>
       </Lead>
       <PointsCounter left={left} of={points} formula={formula} />
       <Button

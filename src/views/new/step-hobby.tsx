@@ -1,6 +1,6 @@
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { Button } from "@/components/ui/button";
 import { specializationId } from "@/lib/conversion";
 import {
@@ -62,12 +62,10 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        <span className="block">
-          Teraz <b>hobby</b>: rozdaj punkty na dowolne umiejętności.
-        </span>
-        <span className="block">
-          Dodajesz je do tego, co masz już z profesji.
-        </span>
+        <LeadLine bold>
+          Teraz hobby: rozdaj punkty na dowolne umiejętności.
+        </LeadLine>
+        <LeadLine>Dodajesz je do tego, co masz już z profesji.</LeadLine>
       </Lead>
       <PointsCounter left={left} of={points} formula={formula} />
       {/* Every skill's points at once; in sight even with nothing to take back. */}

@@ -5,7 +5,7 @@ import {
 } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -128,11 +128,16 @@ export function StepBonus({ state, dispatch }: StepProps) {
   return (
     <div className="flex flex-col gap-4">
       <Lead>
-        Archetyp daje Ci <b>{ARCHETYPE_POINTS} punktów</b> na przypisane do
-        niego umiejętności. Dodajesz je do tego, co już masz na karcie.
-        {given.length > 0 &&
-          ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
-        {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
+        <LeadLine bold>
+          Archetyp daje Ci {ARCHETYPE_POINTS} punktów na przypisane do niego
+          umiejętności.
+        </LeadLine>
+        <LeadLine>
+          Dodajesz je do tego, co już masz na karcie.
+          {given.length > 0 &&
+            ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
+          {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
+        </LeadLine>
       </Lead>
       <PointsLeft left={left} />
       {/* Every skill's points at once; in sight even with nothing to take back. */}

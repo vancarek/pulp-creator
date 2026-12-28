@@ -1,4 +1,4 @@
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
@@ -17,9 +17,11 @@ export function StepIdentity({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
-        Jest rok 1937. Świat pędzi ku katastrofie, a w mroku budzi się coś
-        znacznie starszego niż wojna. <b>Kim jesteś</b>, zanim wciągnie cię ta
-        historia?
+        <LeadLine>
+          Jest rok 1937. Świat pędzi ku katastrofie, a w mroku budzi się coś
+          znacznie starszego niż wojna.
+        </LeadLine>
+        <LeadLine bold>Kim jesteś, zanim wciągnie cię ta historia?</LeadLine>
       </Lead>
       <Card className="gap-0 overflow-hidden py-0">
         <div className="bg-chrome py-1 text-center font-display text-xl font-bold tracking-[0.3em] text-chrome-foreground italic">

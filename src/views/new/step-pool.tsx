@@ -1,4 +1,4 @@
-import { Lead } from "@/components/lead";
+import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { FightCard } from "@/components/sheet/fight-card";
 import { TrackersCard } from "@/components/sheet/trackers-card";
@@ -18,10 +18,10 @@ export function StepPool({ draft, dispatch }: DraftStepProps) {
   return (
     <div className="flex flex-col gap-4 lg:mx-auto lg:w-full lg:max-w-5xl">
       <Lead>
-        <span className="block">Wybierz cechy od najważniejszej.</span>
-        <span className="block">
+        <LeadLine>Wybierz cechy od najważniejszej.</LeadLine>
+        <LeadLine>
           Każda dostaje kolejną liczbę. Wybierz jeszcze raz, żeby ją cofnąć.
-        </span>
+        </LeadLine>
       </Lead>
       {/* Side by side on a computer: the choice, and what it gives. */}
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
