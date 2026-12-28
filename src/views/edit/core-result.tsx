@@ -51,7 +51,7 @@ export function CoreResult({
           style={{ width: `${added}%` }}
         />
       </div>
-      <p className="pulp-label flex justify-between gap-3">
+      <p className="pulp-label flex justify-between gap-3 font-semibold">
         <span>na karcie {was}</span>
         <span>{added ? `+${added} z Pulp` : "bez zmian"}</span>
       </p>
