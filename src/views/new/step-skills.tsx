@@ -30,7 +30,7 @@ function Counter({ left, of }: { left: number; of: number }) {
         <span className="pulp-halo font-display text-4xl leading-none font-black text-navy uppercase italic [--halo:var(--card)]">
           Pozostało
         </span>
-        <span className="pulp-halo font-display text-5xl leading-none font-bold text-pulp-red tabular-nums [--halo:var(--card)]">
+        <span className="font-display text-5xl leading-none font-bold tabular-nums">
           {left}
         </span>
       </p>
