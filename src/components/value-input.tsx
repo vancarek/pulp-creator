@@ -32,7 +32,9 @@ export function ValueInput({
         className,
       )}
       value={typed ?? value}
-      onFocus={(event) => event.target.select()}
+      // On the click, not on focus: Safari drops a selection made before the
+      // button is let go, and the digits would land beside the old value.
+      onClick={(event) => event.currentTarget.select()}
       onChange={(event) => type(event.target.value)}
       onBlur={leave}
       onKeyDown={(event) => {
