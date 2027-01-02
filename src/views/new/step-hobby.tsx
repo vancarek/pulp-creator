@@ -6,6 +6,7 @@ import { PLAIN_FOR_ALL, SPECIALIZATIONS } from "@/lib/rules/specializations";
 
 import { ResetPoints } from "../edit/reset-points";
 import { SpecializationDialog } from "../edit/specialization-dialog";
+import { TypeHint } from "../edit/type-hint";
 import { PointsCounter } from "./points-counter";
 import { LockedRow, PickRow, SkillList } from "./skill-list";
 import { SkillRow } from "./skill-row";
@@ -63,6 +64,7 @@ export function StepHobby({ draft, dispatch }: DraftStepProps) {
           Teraz hobby: rozdaj punkty na dowolne umiejętności.
         </LeadLine>
         <LeadLine>Dodajesz je do tego, co masz już z profesji.</LeadLine>
+        <TypeHint />
       </Lead>
       <ResetPoints
         disabled={Object.values(draft.spent).every((n) => !n)}

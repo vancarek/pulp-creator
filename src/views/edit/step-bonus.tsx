@@ -9,7 +9,7 @@ import { Lead, LeadLine } from "@/components/lead";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ValueBox } from "@/components/value-box";
+import { ValueInput } from "@/components/value-input";
 import { pointsLeft, sheetValue } from "@/lib/character-editor";
 import { rowsFor, shadedRow } from "@/lib/column-stripes";
 import { ARCHETYPE_POINTS, specializationId } from "@/lib/conversion";
@@ -26,6 +26,7 @@ import type { StepProps } from "./editor-props";
 import { PointsLeft } from "./points-left";
 import { ResetPoints } from "./reset-points";
 import { SpecializationDialog } from "./specialization-dialog";
+import { TypeHint } from "./type-hint";
 
 export function StepBonus({ state, dispatch }: StepProps) {
   const archetype = findArchetype(state.character.archetypeId);
@@ -139,6 +140,7 @@ export function StepBonus({ state, dispatch }: StepProps) {
             ` Możesz je też dać na: ${given.map((s) => s.name).join(", ")}.`}
           {!allowed && " Wybierz archetyp, żeby zobaczyć jego umiejętności."}
         </LeadLine>
+        <TypeHint />
       </Lead>
       <ResetPoints
         disabled={left === ARCHETYPE_POINTS}
@@ -266,9 +268,12 @@ export function StepBonus({ state, dispatch }: StepProps) {
                   <div className="flex items-center justify-between gap-2 lg:gap-1">
                     {step(-5)}
                     {step(-1)}
-                    <ValueBox
+                    <ValueInput
+                      label={`${skill.name}: wartość`}
                       value={value}
-                      size="lg"
+                      // Nothing to add, nothing to take back.
+                      readOnly={left === 0 && bonus === 0}
+                      onValue={(wanted) => set(wanted - own)}
                       className={cn(
                         "lg:h-10 lg:w-12 lg:text-xl",
                         value > base &&

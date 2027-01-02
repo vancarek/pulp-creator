@@ -235,6 +235,11 @@ test("a specialization is picked from a list", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
     "Pozostało95",
   );
+  // Typed in, the value counts from what the card says: 1.
+  await page.getByLabel("Język Obcy (niemiecki): wartość").fill("31");
+  await expect(page.getByRole("region", { name: "Pozostało" })).toContainText(
+    "Pozostało70",
+  );
 
   // The book names the Mystic's science: one tap, and it can go again.
   await page.getByRole("button", { name: "Dodaj: astronomia" }).click();
