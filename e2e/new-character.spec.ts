@@ -189,3 +189,63 @@ test("a new hero, from the metric to the saved sheet", async ({ page }) => {
   await page.goto(`app/p/${slug}`);
   await expect(page.getByText(`Nie ma postaci „${slug}”.`)).toBeVisible();
 });
+
+test("the value to raise a skill to can be typed in", async ({ page }) => {
+  await page.goto("app/nowa");
+  await page.getByLabel("Imię i nazwisko").fill("Ada Marlowe");
+  await page.getByRole("button", { name: "Wybierz profesję" }).click();
+  await page.getByRole("button", { name: "Archeolog", exact: true }).click();
+  await page.getByRole("button", { name: "Zatwierdź" }).click();
+  await page.getByLabel("Wiek").fill("29");
+  await next(page);
+  for (const name of [
+    "Wykształcenie",
+    "Inteligencja",
+    "Zręczność",
+    "Moc",
+    "Siła",
+    "Kondycja",
+    "Wygląd",
+    "Budowa Ciała",
+  ]) {
+    await page.getByRole("button", { name, exact: true }).click();
+  }
+  await next(page);
+
+  // The occupation's 80×4. Historia starts at 5, Wycena at 5, Archeologia at 1.
+  const points = page.getByRole("region", { name: "Pozostało" });
+  const historia = page.getByLabel("Historia: wartość");
+  await historia.click();
+  await page.keyboard.type("75");
+  await expect(points).toContainText("Pozostało250");
+  await page.keyboard.press("Enter");
+  await expect(historia).not.toBeFocused();
+  // The buttons go on from there.
+  await raise(page, "Historia", 5);
+  await expect(historia).toHaveValue("80");
+
+  // Below the base there is nothing to take; cleared, it is the base again.
+  const wycena = page.getByLabel("Wycena: wartość");
+  await wycena.fill("2");
+  await wycena.blur();
+  await expect(wycena).toHaveValue("5");
+  await wycena.fill("60");
+  await wycena.fill("");
+  await wycena.blur();
+  await expect(wycena).toHaveValue("5");
+  await expect(points).toContainText("Pozostało245");
+
+  // More than the points left: as high as they go.
+  const archeologia = page.getByLabel("Archeologia: wartość");
+  await archeologia.fill("999");
+  await expect(points).toContainText("Pozostało0");
+  await archeologia.blur();
+  await expect(archeologia).toHaveValue("246");
+  await expect(wycena).not.toBeEditable();
+  await next(page);
+
+  // The hobby's 70×2 on top: to 90 from the occupation's 80.
+  await expect(historia).toHaveValue("80");
+  await historia.fill("90");
+  await expect(points).toContainText("Pozostało130");
+});

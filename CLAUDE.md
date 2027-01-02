@@ -103,6 +103,8 @@ Product design and roadmap: [`docs/PLAN.md`](./docs/PLAN.md).
   `src/lib/rules/occupations.ts` allow) and the hobby ones (`spent`, INT×2, on anything).
   Majętność and Mity Cthulhu take neither (`GIVEN_IN_PLAY`); Majętność isn't shown in the creator at all. Weapons, history and belongings share one optional step; the portrait is optional too. The
   draft is kept after saving, so "Edytuj" reopens the creator on it.
+- Wherever points are handed out, the value box can be typed in (`ValueInput`): the
+  wanted value, cut down by the reducers to what the points left allow.
 - Until stage 2, `characterStore` keeps edits in IndexedDB
   (`@maat-apps/core/storage`) over the bundled sample; stage 2 swaps the
   backing for the data repository without changing the views.

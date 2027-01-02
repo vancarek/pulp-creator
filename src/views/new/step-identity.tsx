@@ -1,9 +1,8 @@
-import { useState } from "react";
-
 import { Lead, LeadLine } from "@/components/lead";
 import { PortraitUpload } from "@/components/sheet/portrait-upload";
 import { Sunburst } from "@/components/sunburst";
 import { Card } from "@/components/ui/card";
+import { useTypedNumber } from "@/hooks/use-typed-number";
 import { toEditorState } from "@/lib/new-character";
 
 import { SelectField, TextField } from "./fields";
@@ -12,10 +11,7 @@ import type { DraftStepProps } from "./step-props";
 
 const SEXES = ["Mężczyzna", "Kobieta"];
 
-/**
- * The age in whole years. What is typed stays as it is until the field is left:
- * dropping the dot of "12.5" on the way would make it 125.
- */
+/** The age in whole years. */
 function AgeField({
   age,
   onAge,
@@ -23,18 +19,14 @@ function AgeField({
   age: number;
   onAge: (age: number) => void;
 }) {
-  const [typed, setTyped] = useState<string | null>(null);
+  const { typed, type, leave } = useTypedNumber(onAge);
   return (
     <TextField
       label="Wiek"
       inputMode="numeric"
       value={typed ?? (age || "")}
-      onValue={(text) => {
-        const kept = text.replace(/[^\d.,-]/g, "").replace(/^(\d{3})\d+/, "$1");
-        setTyped(kept);
-        onAge(Number(/^\d*/.exec(kept)![0]));
-      }}
-      onBlur={() => setTyped(null)}
+      onValue={type}
+      onBlur={leave}
     />
   );
 }

@@ -16,6 +16,7 @@ import {
 
 import { ResetPoints } from "../edit/reset-points";
 import { SpecializationDialog } from "../edit/specialization-dialog";
+import { TypeHint } from "../edit/type-hint";
 import { PointsCounter } from "./points-counter";
 import { PickRow, SkillList } from "./skill-list";
 import { SkillRow } from "./skill-row";
@@ -73,6 +74,7 @@ export function StepWork({ draft, dispatch }: DraftStepProps) {
             ? "Punkty na hobby rozdasz w następnym kroku."
             : "Nie ma jej na liście, więc wybierz je razem z Mistrzem Gry."}
         </LeadLine>
+        <TypeHint />
       </Lead>
       <ResetPoints
         disabled={Object.values(draft.work).every((n) => !n)}

@@ -80,6 +80,8 @@ gracze rzucają na sesji; historię i ekwipunek wpisują wtedy sami.
 umiejętności) → uzbrojenie, historia i dobytek (opcjonalne). Potem warstwa Pulp: archetyp → cecha główna
 (rośnie do 90) → talenty → punkty archetypu → wysłanie karty. Szczęście na sesji.
 
+Punkty rozdaje się przyciskami albo wpisując w okienko wartość, do której umiejętność ma wzrosnąć.
+
 Na telefonie kroki z przyklejonym dolnym paskiem (punkty, Dalej/Wstecz), na komputerze formularz
 i podgląd karty na żywo obok siebie.
 

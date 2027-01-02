@@ -1,12 +1,12 @@
 import { ArrowCounterClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
-import { ValueBox } from "@/components/value-box";
+import { ValueInput } from "@/components/value-input";
 import { cn } from "@/lib/utils";
 
 import { SkillName } from "./skill-list";
 
-/** A skill to put points in: fives and ones either side of its value. */
+/** A skill to put points in: fives and ones either side of its value, or the value typed in. */
 export function SkillRow({
   name,
   base,
@@ -71,9 +71,12 @@ export function SkillRow({
       <div className="flex items-center justify-between gap-2 lg:gap-1">
         {step(-5)}
         {step(-1)}
-        <ValueBox
+        <ValueInput
+          label={`${name}: wartość`}
           value={base + spent}
-          size="lg"
+          // Nothing to add, nothing to take back.
+          readOnly={left <= 0 && spent === 0}
+          onValue={(value) => onSpend(value - base)}
           className="lg:h-10 lg:w-12 lg:text-xl"
         />
         {step(1)}
